@@ -1,0 +1,39 @@
+# Runs the CMS next to the landing page on the same VPS.
+# It joins the landing page's Compose network ("green-ridge_default") so that:
+#   - the landing page reads content from http://cms:8080 (never over the internet)
+#   - the CMS calls http://web:3000/api/revalidate after each publish
+#   - the existing Caddy proxies https://cms.<domain> to cms:8080
+name: green-ridge-cms
+
+services:
+  cms:
+    build: .
+    image: grt-cms:latest
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      CMS_DB_PATH: /data/cms.db
+      LOCAL_MEDIA_DIR: /data/media
+      TRUST_PROXY: "true"
+    volumes:
+      - cms_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [green-ridge]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  cms_data:
+
+networks:
+  green-ridge:
+    external: true
+    name: green-ridge_default

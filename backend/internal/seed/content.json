@@ -1,0 +1,1605 @@
+{
+  "entries": [
+    {
+      "collection": "company",
+      "slug": "",
+      "data": {
+        "name": "Green Ridge Technics",
+        "legalName": "PT Green Ridge Technics",
+        "email": "support@gr-tech.id",
+        "phone": "",
+        "address": {
+          "id": "Jl. Bintaro Raya Selatan No. 8, RT 012/RW 10, Kebayoran Lama Utara, Kebayoran Lama, Jakarta Selatan, DKI Jakarta 12240, Indonesia.",
+          "en": "Jl. Bintaro Raya Selatan No. 8, RT 012/RW 10, Kebayoran Lama Utara, Kebayoran Lama, South Jakarta, DKI Jakarta 12240, Indonesia.",
+          "ar": "Jl. Bintaro Raya Selatan No. 8, RT 012/RW 10, Kebayoran Lama Utara, Kebayoran Lama, جنوب جاكرتا، DKI Jakarta 12240، إندونيسيا.",
+          "zh": "印度尼西亚雅加达特区南雅加达 Kebayoran Lama 区 Kebayoran Lama Utara，Jl. Bintaro Raya Selatan No. 8，RT 012/RW 10，邮编 12240。"
+        },
+        "serviceAreas": [
+          "Jabodetabek",
+          "Batam"
+        ]
+      }
+    },
+    {
+      "collection": "home",
+      "slug": "",
+      "data": {
+        "heroImage": "/images/data-center.jpg",
+        "faq": [
+          {
+            "question": {
+              "id": "Apakah saya membutuhkan semua layanan?",
+              "en": "Do I need all of the services?",
+              "ar": "هل أحتاج إلى جميع الخدمات؟",
+              "zh": "我需要全部服务吗？"
+            },
+            "answer": {
+              "id": "Tidak selalu. Ruang lingkup dapat disesuaikan dengan kebutuhan proyek, mulai dari satu pengujian spesifik hingga dukungan commissioning yang menyeluruh.",
+              "en": "Not necessarily. The scope can be tailored to your project, from a specific test to comprehensive commissioning support.",
+              "ar": "ليس بالضرورة. يمكن تكييف النطاق مع مشروعكم، من اختبار محدد إلى دعم شامل للتكليف بالتشغيل.",
+              "zh": "不一定。工作范围可按项目需求调整，从单项测试到全面调试支持均可。"
+            }
+          },
+          {
+            "question": {
+              "id": "Kapan sebaiknya mulai berdiskusi?",
+              "en": "When should we start a conversation?",
+              "ar": "متى ينبغي أن نبدأ الحوار؟",
+              "zh": "何时开始沟通较合适？"
+            },
+            "answer": {
+              "id": "Sedini mungkin ketika kebutuhan proyek mulai terdefinisi. Diskusi awal membantu menyelaraskan rencana pengujian, dokumen, dan jadwal kerja.",
+              "en": "As soon as project requirements start taking shape. Early discussions help align testing plans, documentation, and schedules.",
+              "ar": "بمجرد أن تبدأ متطلبات المشروع في التبلور. تساعد المناقشات المبكرة على تنسيق خطط الاختبار والوثائق والجداول الزمنية.",
+              "zh": "项目需求开始明确时即可沟通。及早讨论有助于协调测试计划、文件与时间安排。"
+            }
+          },
+          {
+            "question": {
+              "id": "Apa yang perlu disiapkan untuk konsultasi awal?",
+              "en": "What should I prepare for an initial discussion?",
+              "ar": "ما الذي ينبغي تجهيزه للنقاش الأولي؟",
+              "zh": "初次沟通需要准备什么？"
+            },
+            "answer": {
+              "id": "Jenis fasilitas, lokasi, kebutuhan layanan, dan perkiraan jadwal merupakan awal yang baik. Gambar atau spesifikasi teknis dapat membantu memperjelas ruang lingkup.",
+              "en": "Facility type, location, service requirements, and an approximate schedule are a good starting point. Drawings or technical specifications can help define the scope.",
+              "ar": "نوع المنشأة وموقعها ومتطلبات الخدمة والجدول التقريبي بداية جيدة. ويمكن للرسومات والمواصفات الفنية المساعدة على تحديد النطاق.",
+              "zh": "设施类型、位置、所需服务与大致时间安排都是良好起点。图纸或技术规范可帮助明确工作范围。"
+            }
+          },
+          {
+            "question": {
+              "id": "Apa keluaran dari proses verifikasi?",
+              "en": "What does the verification process deliver?",
+              "ar": "ما مخرجات عملية التحقق؟",
+              "zh": "验证流程提供哪些交付内容？"
+            },
+            "answer": {
+              "id": "Keluaran disesuaikan dengan layanan yang disepakati, seperti catatan pengukuran, checklist inspeksi, daftar temuan, dan rekomendasi tindak lanjut.",
+              "en": "Deliverables match the agreed service, such as measurement records, inspection checklists, findings, and follow-up recommendations.",
+              "ar": "تتوافق المخرجات مع الخدمة المتفق عليها، مثل سجلات القياس وقوائم التفتيش والملاحظات وتوصيات المتابعة.",
+              "zh": "交付内容与约定服务一致，例如测量记录、检验清单、问题记录及后续行动建议。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "collection": "profile",
+      "slug": "",
+      "data": {
+        "image": "/images/profile-about.png",
+        "eyebrow": {
+          "id": "TENTANG KAMI",
+          "en": "ABOUT US",
+          "ar": "من نحن",
+          "zh": "关于我们"
+        },
+        "heading": {
+          "id": "Mitra tepercaya untuk sistem MEP Anda.",
+          "en": "Your trusted partner for MEP systems.",
+          "ar": "شريككم الموثوق لأنظمة الميكانيكا والكهرباء والسباكة.",
+          "zh": "您值得信赖的机电与给排水系统合作伙伴。"
+        },
+        "introduction": {
+          "id": "PT. Green Ridge Technics adalah perusahaan yang bergerak di bidang konsultansi manajemen, inspeksi, pengujian, dan commissioning untuk sistem Mechanical, Electrical, and Plumbing (MEP). Perusahaan berlokasi di Jl. Bintaro Raya Selatan No. 8, RT 012/RW 10, Kebayoran Lama Utara, Kecamatan Kebayoran Lama, Jakarta Selatan, DKI Jakarta, Indonesia.",
+          "en": "PT. Green Ridge Technics is a company specializing in management consultancy, inspection, testing, and commissioning services for Mechanical, Electrical, and Plumbing (MEP) systems. The company is located at Jl. Bintaro Raya Selatan No. 8, RT 012/RW 10, Kebayoran Lama Utara, Kebayoran Lama District, South Jakarta, DKI Jakarta, Indonesia.",
+          "ar": "تتخصص شركة PT. Green Ridge Technics في الاستشارات الإدارية والتفتيش والاختبار والتكليف بالتشغيل لأنظمة الميكانيكا والكهرباء والسباكة (MEP). يقع مقر الشركة في Jl. Bintaro Raya Selatan No. 8، RT 012/RW 10، Kebayoran Lama Utara، منطقة Kebayoran Lama، جنوب جاكرتا، جاكرتا، إندونيسيا.",
+          "zh": "PT. Green Ridge Technics 专注于机械、电气与给排水（MEP）系统的管理咨询、检验、测试及调试服务。公司位于印度尼西亚雅加达特区南雅加达 Kebayoran Lama 区 Kebayoran Lama Utara，Jl. Bintaro Raya Selatan No. 8，RT 012/RW 10。"
+        },
+        "principles": {
+          "id": "Dalam menjalankan bisnis, kami senantiasa menjunjung prinsip profesionalisme, transparansi, dan akuntabilitas di setiap proyek dan proses yang kami kerjakan. Didukung tim profesional yang terampil dan kompeten, kami berkomitmen menghadirkan pekerjaan yang teliti, menjaga standar kualitas tertinggi, dan memberikan hasil terbaik bagi klien.",
+          "en": "In conducting our business, we consistently uphold the principles of professionalism, transparency, and accountability throughout every project and process we undertake. Supported by a team of highly skilled and competent professionals, we are committed to delivering meticulous work, maintaining the highest standards of quality, and achieving the best possible results for our clients.",
+          "ar": "نلتزم في أعمالنا بمبادئ المهنية والشفافية والمساءلة في كل مشروع وكل إجراء ننفذه. وبفضل فريق من المتخصصين ذوي المهارات والكفاءات العالية، نلتزم بالعمل المتقن والمحافظة على أعلى معايير الجودة وتحقيق أفضل النتائج الممكنة لعملائنا.",
+          "zh": "在经营过程中，我们始终在每个项目和工作环节中坚持专业、透明和负责的原则。依托技能精湛、能力出众的专业团队，我们致力于细致落实工作、保持高标准质量，并为客户争取最佳成果。"
+        },
+        "commitment": {
+          "id": "Kami berkomitmen menjadi mitra bisnis tepercaya Anda, menghadirkan solusi yang andal dan nilai berkelanjutan bagi setiap proyek yang kami kerjakan.",
+          "en": "We are committed to being your trusted business partner, delivering reliable solutions and lasting value to every project we undertake.",
+          "ar": "نلتزم بأن نكون شريك أعمالكم الموثوق، ونقدم حلولاً يعتمد عليها وقيمة مستدامة لكل مشروع نتولاه.",
+          "zh": "我们致力于成为您值得信赖的业务伙伴，为承接的每个项目提供可靠的解决方案和长久价值。"
+        },
+        "visionLabel": {
+          "id": "VISI",
+          "en": "VISION",
+          "ar": "الرؤية",
+          "zh": "愿景"
+        },
+        "vision": {
+          "id": "Menjadi perusahaan yang profesional, andal, dan tepercaya dengan menjunjung standar lokal maupun global.",
+          "en": "To become a professional, reliable, and trusted company that upholds both local and global standards.",
+          "ar": "أن نصبح شركة مهنية وموثوقة وجديرة بالثقة، تلتزم بالمعايير المحلية والعالمية.",
+          "zh": "成为一家专业、可靠、值得信赖，并坚持本地与国际标准的公司。"
+        },
+        "missionLabel": {
+          "id": "MISI",
+          "en": "MISSION",
+          "ar": "الرسالة",
+          "zh": "使命"
+        },
+        "directorLabel": {
+          "id": "PERNYATAAN DIREKTUR",
+          "en": "DIRECTOR’S STATEMENT",
+          "ar": "كلمة المدير",
+          "zh": "董事致辞"
+        },
+        "directorTitle": {
+          "id": "Menciptakan nilai yang berarti.",
+          "en": "Creating meaningful value.",
+          "ar": "صناعة قيمة ذات معنى.",
+          "zh": "创造有意义的价值。"
+        },
+        "directorStatement": {
+          "id": "Membangun perusahaan yang menciptakan nilai yang berarti bagi masyarakat dan bisnis lain merupakan bagian tak terpisahkan dari visi dan misi saya bersama perusahaan ini. Melalui inovasi yang berkelanjutan dan komitmen untuk menjawab tantangan masa kini yang terus berkembang, PT. Green Ridge Technics terus tumbuh dan berkembang, berupaya menghadirkan solusi yang memenuhi beragam kebutuhan bisnis secara mudah diakses, efisien, dan profesional.",
+          "en": "Building a company that creates meaningful value for people and other businesses is an integral part of my vision and mission with this company. Through continuous innovation and a commitment to addressing today’s evolving challenges, PT. Green Ridge Technics continues to grow and develop, striving to deliver solutions that meet the diverse needs of businesses in an accessible, efficient, and professional manner.",
+          "ar": "إن بناء شركة تحقق قيمة ذات معنى للأفراد وللشركات الأخرى جزء لا يتجزأ من رؤيتي ورسالتي مع هذه الشركة. ومن خلال الابتكار المستمر والالتزام بمواجهة تحديات اليوم المتغيرة، تواصل PT. Green Ridge Technics نموها وتطورها، وتسعى إلى تقديم حلول تلبي احتياجات الأعمال المتنوعة بطريقة ميسرة وفعالة ومهنية.",
+          "zh": "建立一家能够为人们及其他企业创造有意义价值的公司，是我与公司共同愿景和使命中不可分割的一部分。通过持续创新，并致力于应对当今不断变化的挑战，PT. Green Ridge Technics 持续成长与发展，努力以便捷、高效和专业的方式提供满足各类企业需求的解决方案。"
+        },
+        "directorRole": {
+          "id": "Direktur",
+          "en": "Director",
+          "ar": "المدير",
+          "zh": "董事"
+        },
+        "missions": [
+          {
+            "id": "Memberikan layanan terbaik dan paling tepercaya kepada klien lokal maupun internasional.",
+            "en": "Delivering the Best and Most Trusted Services to both local and international clients",
+            "ar": "تقديم أفضل الخدمات وأكثرها موثوقية للعملاء المحليين والدوليين.",
+            "zh": "为本地和国际客户提供优质且值得信赖的服务。"
+          },
+          {
+            "id": "Mengembangkan dan memberdayakan sumber daya manusia berkualitas tinggi untuk menghadapi beragam tantangan masa depan.",
+            "en": "Developing and Empowering High-Quality Human Resources to meet the diverse challenges of the future",
+            "ar": "تطوير الموارد البشرية عالية الجودة وتمكينها لمواجهة تحديات المستقبل المتنوعة.",
+            "zh": "培养并赋能高素质人才，以应对未来的多样化挑战。"
+          },
+          {
+            "id": "Menciptakan kesempatan kerja yang luas dengan mengutamakan kemampuan, kompetensi, dan potensi sumber daya manusia.",
+            "en": "Creating Broad Employment Opportunities by prioritizing the capabilities, competencies, and potential of human resources",
+            "ar": "إتاحة فرص عمل واسعة مع إعطاء الأولوية لقدرات الموارد البشرية وكفاءاتها وإمكاناتها.",
+            "zh": "重视人才的能力、专业素养和潜力，创造广泛的就业机会。"
+          },
+          {
+            "id": "Menjunjung komitmen yang kuat terhadap standar profesional dan praktik terbaik untuk memastikan hasil optimal di setiap lini bisnis yang kami jalankan.",
+            "en": "Upholding a Strong Commitment to Professional Standards and Best Practices to ensure optimal results across every business line we operate",
+            "ar": "الالتزام القوي بالمعايير المهنية وأفضل الممارسات لضمان أفضل النتائج في كل قطاع من قطاعات أعمالنا.",
+            "zh": "坚持专业标准与最佳实践，确保公司各业务领域取得理想成果。"
+          }
+        ],
+        "directorName": "Muhammad Zikri Pratama"
+      }
+    },
+    {
+      "collection": "services",
+      "slug": "management",
+      "data": {
+        "number": "01",
+        "icon": "settings",
+        "name": {
+          "id": "Layanan Manajemen",
+          "en": "Management Services",
+          "ar": "خدمات الإدارة",
+          "zh": "管理服务"
+        },
+        "heading": {
+          "id": "Jasa Manajemen Proyek & Assessment MEP",
+          "en": "Project Management & MEP Assessment Services",
+          "ar": "خدمات إدارة المشروعات وتقييم أنظمة MEP",
+          "zh": "项目管理与 MEP 评估服务"
+        },
+        "tagline": {
+          "id": "Pengelolaan yang terarah untuk setiap tahap proyek.",
+          "en": "Focused management at every project stage.",
+          "ar": "إدارة موجهة في كل مرحلة من مراحل المشروع.",
+          "zh": "在项目各阶段提供有针对性的管理。"
+        },
+        "description": {
+          "id": "Konsultansi manajemen untuk perencanaan, pelaksanaan, dokumentasi commissioning, perhitungan engineering, dan penilaian MEP.",
+          "en": "Management consultancy for project delivery, commissioning coordination and documentation, engineering calculations, and MEP assessment.",
+          "ar": "استشارات إدارية لتنفيذ المشاريع وتنسيق التكليف بالتشغيل وتوثيقه والحسابات الهندسية وتقييم أنظمة MEP.",
+          "zh": "提供项目实施、调试协调与文件管理、工程计算及 MEP 评估方面的管理咨询。"
+        },
+        "seoDescription": {
+          "id": "Manajemen proyek dan commissioning, document control, engineering calculation, serta MEP assessment untuk proyek di Jabodetabek dan Batam.",
+          "en": "Project and commissioning management, document control, engineering calculation, and MEP assessment for projects in Jabodetabek and Batam.",
+          "ar": "إدارة المشروعات وأعمال التشغيل وضبط الوثائق والحسابات الهندسية وتقييم أنظمة MEP للمشروعات في جابوديتابيك وباتام.",
+          "zh": "为雅加达都市圈（Jabodetabek）与巴淡岛（Batam）的项目提供项目与调试管理、文件控制、工程计算及 MEP 评估服务。"
+        },
+        "image": "/images/engineering.jpg",
+        "scope": [
+          {
+            "id": "Penanganan manajemen proyek",
+            "en": "Project Management Handling",
+            "ar": "إدارة المشاريع",
+            "zh": "项目管理"
+          },
+          {
+            "id": "Penanganan manajemen commissioning",
+            "en": "Commissioning Management Handling",
+            "ar": "إدارة التكليف بالتشغيل",
+            "zh": "调试管理"
+          },
+          {
+            "id": "Pengendalian dokumen commissioning",
+            "en": "Commissioning Document Control Handling",
+            "ar": "ضبط وثائق التكليف بالتشغيل",
+            "zh": "调试文件控制管理"
+          },
+          {
+            "id": "Perhitungan engineering",
+            "en": "Engineering Calculation",
+            "ar": "الحسابات الهندسية",
+            "zh": "工程计算"
+          },
+          {
+            "id": "Penilaian MEP",
+            "en": "MEP Assessment",
+            "ar": "تقييم أنظمة MEP",
+            "zh": "MEP 评估"
+          }
+        ],
+        "deliverable": {
+          "id": "Dokumentasi pelaksanaan dan hasil layanan sesuai ruang lingkup serta kebutuhan proyek yang disepakati.",
+          "en": "Documentation of service activities and results in accordance with the agreed project scope and requirements.",
+          "ar": "توثيق أنشطة الخدمة ونتائجها وفق نطاق المشروع ومتطلباته المتفق عليها.",
+          "zh": "按约定的项目范围及要求记录服务实施情况与结果。"
+        },
+        "guide": {
+          "overview": {
+            "id": "Jasa manajemen proyek dan assessment MEP membantu pemilik proyek menata koordinasi pekerjaan, dokumen commissioning, dan evaluasi sistem. PT Green Ridge Technics menyediakan konsultansi manajemen sesuai tahap dan lingkup proyek yang disepakati.",
+            "en": "Project management and MEP assessment services help owners organize work coordination, commissioning documents, and system evaluation. PT Green Ridge Technics provides management consultancy for the agreed project stage and scope.",
+            "ar": "تساعد خدمات إدارة المشروعات وتقييم أنظمة MEP المالكين على تنظيم تنسيق الأعمال ووثائق التشغيل وتقييم الأنظمة. تقدم PT Green Ridge Technics استشارات إدارية وفق مرحلة المشروع والنطاق المتفق عليه.",
+            "zh": "项目管理与 MEP 评估服务帮助业主协调工作、管理调试文件并评估系统。PT Green Ridge Technics 根据约定的项目阶段和范围提供管理咨询。"
+          },
+          "when": {
+            "id": "Layanan ini relevan saat tanggung jawab antartim perlu diperjelas, dokumen commissioning perlu ditata, atau kondisi sistem MEP perlu dinilai sebelum menentukan tindak lanjut. Lingkup dapat difokuskan pada satu kebutuhan manajemen atau assessment tertentu.",
+            "en": "This service is useful when team responsibilities need clarification, commissioning documents need organizing, or MEP system condition needs assessment before deciding next steps. The scope can focus on a specific management or assessment requirement.",
+            "ar": "تفيد هذه الخدمة عند الحاجة إلى توضيح مسؤوليات الفرق أو تنظيم وثائق التشغيل أو تقييم حالة أنظمة MEP قبل تحديد الخطوات التالية. يمكن تركيز النطاق على متطلب محدد للإدارة أو التقييم.",
+            "zh": "当团队职责需要明确、调试文件需要整理，或需要先评估 MEP 系统状况再确定后续措施时，可考虑此服务。范围可针对特定管理或评估需求确定。"
+          },
+          "process": {
+            "id": "Pembahasan dimulai dari tujuan pemilik proyek, dokumen yang tersedia, jadwal, dan pembagian tanggung jawab. Kegiatan kemudian dapat mencakup koordinasi proyek atau commissioning, pengendalian dokumen, perhitungan engineering, dan assessment MEP sesuai lingkup. Temuan dan tindak lanjut dicatat untuk dibahas bersama tim proyek.",
+            "en": "The discussion starts with owner requirements, available documents, schedule, and responsibilities. Work may then include project or commissioning coordination, document control, engineering calculations, and MEP assessment within scope. Findings and follow-up items are recorded for review with the project team.",
+            "ar": "تبدأ المناقشة بمتطلبات المالك والوثائق المتاحة والجدول الزمني والمسؤوليات. وقد تشمل الأعمال تنسيق المشروع أو التشغيل وضبط الوثائق والحسابات الهندسية وتقييم MEP ضمن النطاق. تُسجّل النتائج وإجراءات المتابعة لمراجعتها مع فريق المشروع.",
+            "zh": "首先讨论业主需求、现有文件、进度与职责。工作可按范围包括项目或调试协调、文件控制、工程计算及 MEP 评估，并记录发现与后续事项供项目团队讨论。"
+          },
+          "outputs": {
+            "id": "Keluaran disepakati di awal dan dapat berupa catatan koordinasi, daftar status dokumen commissioning, hasil perhitungan engineering, atau laporan assessment MEP beserta rekomendasi tindak lanjut sesuai penugasan.",
+            "en": "Agreed outputs may include coordination records, commissioning document status lists, engineering calculation results, or an MEP assessment report with follow-up recommendations relevant to the assignment.",
+            "ar": "قد تشمل المخرجات المتفق عليها سجلات التنسيق وقوائم حالة وثائق التشغيل ونتائج الحسابات الهندسية أو تقرير تقييم MEP مع توصيات متابعة مرتبطة بالمهمة.",
+            "zh": "约定成果可包括协调记录、调试文件状态清单、工程计算结果，或 MEP 评估报告及与任务相关的后续建议。"
+          },
+          "prepare": {
+            "id": "Siapkan ringkasan proyek, gambar dan spesifikasi yang tersedia, daftar sistem, jadwal, serta kebutuhan pelaporan. Sebutkan apakah fokusnya manajemen proyek, manajemen commissioning, pengendalian dokumen, perhitungan, atau assessment.",
+            "en": "Prepare a project brief, available drawings and specifications, a system list, schedule, and reporting requirements. State whether the focus is project management, commissioning management, document control, calculations, or assessment.",
+            "ar": "جهّزوا ملخص المشروع والرسومات والمواصفات المتاحة وقائمة الأنظمة والجدول الزمني ومتطلبات التقارير. حددوا ما إذا كان التركيز على إدارة المشروع أو التشغيل أو ضبط الوثائق أو الحسابات أو التقييم.",
+            "zh": "请准备项目简介、现有图纸与技术规格、系统清单、进度及报告要求，并说明重点是项目管理、调试管理、文件控制、计算还是评估。"
+          },
+          "question": {
+            "id": "Apakah assessment MEP harus mencakup seluruh gedung?",
+            "en": "Does an MEP assessment have to cover the whole building?",
+            "ar": "هل يجب أن يشمل تقييم MEP المبنى بالكامل؟",
+            "zh": "MEP 评估必须覆盖整栋建筑吗？"
+          },
+          "answer": {
+            "id": "Tidak selalu. Sistem, area, tujuan pemeriksaan, dan kedalaman assessment dibahas terlebih dahulu. Batasan dokumen dan akses lokasi juga perlu diketahui agar hasil assessment dapat dipahami sesuai lingkupnya.",
+            "en": "Not necessarily. Systems, areas, assessment objectives, and depth are discussed first. Document and site-access limitations also need to be understood so that findings can be interpreted within the agreed scope.",
+            "ar": "ليس بالضرورة. تُناقش الأنظمة والمناطق وأهداف التقييم ومستوى تفصيله أولاً. كما يجب تحديد حدود الوثائق والوصول للموقع لفهم النتائج ضمن النطاق المتفق عليه.",
+            "zh": "不一定。需先讨论系统、区域、评估目标及深度，并明确文件与现场访问限制，以便在约定范围内理解评估结果。"
+          }
+        }
+      }
+    },
+    {
+      "collection": "services",
+      "slug": "inspection",
+      "data": {
+        "number": "02",
+        "icon": "scan",
+        "name": {
+          "id": "Layanan Inspeksi",
+          "en": "Inspection Services",
+          "ar": "خدمات التفتيش",
+          "zh": "检验服务"
+        },
+        "heading": {
+          "id": "Jasa Inspeksi Instalasi & Peralatan MEP",
+          "en": "MEP Installation & Equipment Inspection",
+          "ar": "فحص تركيبات ومعدات أنظمة MEP",
+          "zh": "MEP 安装与设备检验服务"
+        },
+        "tagline": {
+          "id": "Ketelitian pada setiap instalasi dan peralatan.",
+          "en": "Attention to every installation and item of equipment.",
+          "ar": "الدقة في كل تركيب وكل معدة.",
+          "zh": "关注每项安装和每台设备的细节。"
+        },
+        "description": {
+          "id": "Inspeksi instalasi perpipaan, pengelasan, kabel, serta peralatan mekanikal, elektrikal, dan proteksi kebakaran.",
+          "en": "Inspection of piping installations, welding, cable installations, and mechanical, electrical, and fire protection equipment.",
+          "ar": "فحص تركيبات الأنابيب واللحام والكابلات والمعدات الميكانيكية والكهربائية ومعدات الحماية من الحريق.",
+          "zh": "检验管道安装、焊接、电缆安装以及机械、电气和消防设备。"
+        },
+        "seoDescription": {
+          "id": "Inspeksi perpipaan, pengelasan, instalasi kabel, serta peralatan mechanical, electrical, dan fire untuk proyek di Jabodetabek dan Batam.",
+          "en": "Inspection of piping, welding, cable installations, and mechanical, electrical, and fire equipment for projects in Jabodetabek and Batam.",
+          "ar": "فحص الأنابيب واللحام وتركيبات الكابلات والمعدات الميكانيكية والكهربائية ومعدات الحريق للمشروعات في جابوديتابيك وباتام.",
+          "zh": "为雅加达都市圈（Jabodetabek）与巴淡岛（Batam）的项目提供管道、焊接、电缆安装及机械、电气和消防设备检验服务。"
+        },
+        "image": "/images/industrial.jpg",
+        "scope": [
+          {
+            "id": "Inspeksi instalasi perpipaan",
+            "en": "Piping Installation Inspection",
+            "ar": "فحص تركيبات الأنابيب",
+            "zh": "管道安装检验"
+          },
+          {
+            "id": "Inspeksi pengelasan",
+            "en": "Welding Inspection",
+            "ar": "فحص اللحام",
+            "zh": "焊接检验"
+          },
+          {
+            "id": "Inspeksi peralatan mekanikal",
+            "en": "Mechanical Equipment Inspection",
+            "ar": "فحص المعدات الميكانيكية",
+            "zh": "机械设备检验"
+          },
+          {
+            "id": "Inspeksi instalasi kabel",
+            "en": "Cable Installation Inspection",
+            "ar": "فحص تركيبات الكابلات",
+            "zh": "电缆安装检验"
+          },
+          {
+            "id": "Inspeksi peralatan elektrikal",
+            "en": "Electrical Equipment Inspection",
+            "ar": "فحص المعدات الكهربائية",
+            "zh": "电气设备检验"
+          },
+          {
+            "id": "Inspeksi peralatan proteksi kebakaran",
+            "en": "Equipment Fire Inspection",
+            "ar": "فحص معدات الحماية من الحريق",
+            "zh": "消防设备检验"
+          }
+        ],
+        "deliverable": {
+          "id": "Dokumentasi pelaksanaan dan hasil layanan sesuai ruang lingkup serta kebutuhan proyek yang disepakati.",
+          "en": "Documentation of service activities and results in accordance with the agreed project scope and requirements.",
+          "ar": "توثيق أنشطة الخدمة ونتائجها وفق نطاق المشروع ومتطلباته المتفق عليها.",
+          "zh": "按约定的项目范围及要求记录服务实施情况与结果。"
+        },
+        "guide": {
+          "overview": {
+            "id": "Jasa inspeksi MEP berfokus pada pemeriksaan instalasi dan peralatan terhadap dokumen serta kriteria pemeriksaan yang disepakati. Lingkup mencakup perpipaan, pengelasan, kabel, dan peralatan mekanikal, elektrikal, serta proteksi kebakaran.",
+            "en": "MEP inspection focuses on checking installations and equipment against agreed documents and inspection criteria. Scope includes piping, welding, cable installations, and mechanical, electrical, and fire protection equipment.",
+            "ar": "يركز فحص MEP على مراجعة التركيبات والمعدات وفق الوثائق ومعايير الفحص المتفق عليها. يشمل النطاق الأنابيب واللحام والكابلات والمعدات الميكانيكية والكهربائية ومعدات الحماية من الحريق.",
+            "zh": "MEP 检验依据约定文件与检查标准核查安装和设备，范围包括管道、焊接、电缆安装，以及机械、电气和消防设备。"
+          },
+          "when": {
+            "id": "Inspeksi dapat dibahas pada tahap pemasangan, sebelum pekerjaan tertutup, sebelum pengujian, atau saat temuan perlu diperiksa kembali. Waktu pemeriksaan sebaiknya mengikuti kesiapan area dan urutan pekerjaan agar bagian yang relevan dapat diakses.",
+            "en": "Inspection can be considered during installation, before work is concealed, before testing, or when findings need rechecking. Timing should follow area readiness and work sequence so relevant components remain accessible.",
+            "ar": "يمكن مناقشة الفحص أثناء التركيب أو قبل إخفاء الأعمال أو قبل الاختبارات أو عند الحاجة إلى إعادة التحقق من الملاحظات. يُفضّل تنسيق التوقيت مع جاهزية المنطقة وتسلسل الأعمال لإتاحة الوصول إلى الأجزاء المطلوبة.",
+            "zh": "可在安装期间、隐蔽工程封闭前、测试前或需复查问题时安排检验。时间应结合区域准备情况和施工顺序，确保可接近相关部件。"
+          },
+          "process": {
+            "id": "Tim proyek menyepakati objek inspeksi, gambar atau spesifikasi acuan, akses, dan kriteria pemeriksaan. Pemeriksaan dilaksanakan sesuai lingkup, lalu temuan dicatat beserta lokasi dan rujukan yang relevan. Pemeriksaan ulang atas tindak lanjut dapat dibahas sebagai bagian penugasan.",
+            "en": "The project team agrees inspection items, reference drawings or specifications, access, and inspection criteria. Checks follow the scope, with findings recorded alongside relevant locations and references. Reinspection of follow-up work can be discussed as part of the assignment.",
+            "ar": "يتفق فريق المشروع على عناصر الفحص والرسومات أو المواصفات المرجعية وإمكانية الوصول ومعايير الفحص. تُنفّذ الفحوص ضمن النطاق وتُسجّل الملاحظات مع المواقع والمراجع ذات الصلة. يمكن مناقشة إعادة الفحص ضمن المهمة.",
+            "zh": "项目团队先确定检验对象、参考图纸或规格、现场通行及检查标准，再按范围检查并记录问题、位置与相关依据。整改后的复查可在任务范围中讨论。"
+          },
+          "outputs": {
+            "id": "Keluaran dapat mencakup checklist inspeksi, catatan temuan dan lokasi, dokumentasi pendukung yang disepakati, serta daftar tindak lanjut. Format laporan dan kebutuhan pemeriksaan ulang ditetapkan sesuai kebutuhan proyek.",
+            "en": "Outputs may include inspection checklists, findings with locations, agreed supporting records, and follow-up lists. Report format and reinspection requirements are established around project needs.",
+            "ar": "قد تشمل المخرجات قوائم الفحص والملاحظات ومواقعها والسجلات الداعمة المتفق عليها وقوائم المتابعة. يُحدد تنسيق التقرير ومتطلبات إعادة الفحص وفق احتياجات المشروع.",
+            "zh": "成果可包括检查清单、问题及位置记录、约定的支持资料与后续事项清单。报告格式及复查需求根据项目要求确定。"
+          },
+          "prepare": {
+            "id": "Siapkan daftar instalasi atau peralatan, gambar dan spesifikasi acuan, lokasi, tahap pekerjaan, serta kebutuhan akses. Informasikan titik pemeriksaan yang terikat jadwal atau perlu dilakukan sebelum pekerjaan tertutup.",
+            "en": "Prepare an installation or equipment list, reference drawings and specifications, location, work stage, and access requirements. Identify time-sensitive inspection points and checks needed before work is concealed.",
+            "ar": "جهّزوا قائمة التركيبات أو المعدات والرسومات والمواصفات المرجعية والموقع ومرحلة العمل ومتطلبات الوصول. حددوا نقاط الفحص المرتبطة بموعد أو التي تسبق إخفاء الأعمال.",
+            "zh": "请准备安装或设备清单、参考图纸与规格、位置、施工阶段及访问要求，并注明受进度约束或需在隐蔽前完成的检查点。"
+          },
+          "question": {
+            "id": "Apa perbedaan inspeksi MEP dan pengujian sistem?",
+            "en": "How does MEP inspection differ from system testing?",
+            "ar": "ما الفرق بين فحص MEP واختبار الأنظمة؟",
+            "zh": "MEP 检验与系统测试有什么区别？"
+          },
+          "answer": {
+            "id": "Inspeksi memeriksa kondisi dan kesesuaian instalasi atau peralatan terhadap acuan yang disepakati. Pengujian menilai parameter atau respons sistem melalui prosedur uji. Keduanya dapat saling melengkapi dengan lingkup dan catatan hasil yang berbeda.",
+            "en": "Inspection checks the condition and conformity of installations or equipment against agreed references. Testing evaluates system parameters or responses through test procedures. They can complement each other with different scopes and records.",
+            "ar": "يفحص التفتيش حالة التركيبات أو المعدات ومدى مطابقتها للمراجع المتفق عليها. أما الاختبار فيقيّم معاملات النظام أو استجاباته وفق إجراءات اختبار. ويمكن أن يتكاملا مع اختلاف النطاق والسجلات.",
+            "zh": "检验核查安装或设备的状况及其与约定依据的符合性；测试通过试验程序评估系统参数或响应。两者可相互配合，但范围与结果记录不同。"
+          }
+        }
+      }
+    },
+    {
+      "collection": "services",
+      "slug": "testing",
+      "data": {
+        "number": "03",
+        "icon": "activity",
+        "name": {
+          "id": "Layanan Pengujian Sistem",
+          "en": "System Test Services",
+          "ar": "خدمات اختبار الأنظمة",
+          "zh": "系统测试服务"
+        },
+        "heading": {
+          "id": "Jasa Pengujian Sistem MEP & TAB",
+          "en": "MEP System Testing & TAB Services",
+          "ar": "اختبار أنظمة MEP وخدمات TAB",
+          "zh": "MEP 系统测试与 TAB 服务"
+        },
+        "tagline": {
+          "id": "Kinerja sistem dibuktikan melalui pengujian.",
+          "en": "System performance demonstrated through testing.",
+          "ar": "إثبات أداء الأنظمة بالاختبار.",
+          "zh": "通过测试验证系统性能。"
+        },
+        "description": {
+          "id": "Pengujian sistem perpipaan, peralatan mekanikal dan elektrikal, sistem proteksi kebakaran, kualitas udara, serta verifikasi parameter fasilitas.",
+          "en": "Testing for piping systems, mechanical and electrical equipment, fire protection, indoor air quality, and facility operating parameters.",
+          "ar": "اختبار أنظمة الأنابيب والمعدات الميكانيكية والكهربائية والحماية من الحريق وجودة الهواء الداخلي ومعايير تشغيل المرافق.",
+          "zh": "测试管道系统、机械与电气设备、消防设备、室内空气质量及设施运行参数。"
+        },
+        "seoDescription": {
+          "id": "Pengujian sistem MEP, TAB, kualitas udara dalam ruangan, room integrity, dan duct air leakage untuk fasilitas di Jabodetabek dan Batam.",
+          "en": "MEP system testing, TAB, indoor air quality, room integrity, and duct air leakage testing for facilities in Jabodetabek and Batam.",
+          "ar": "اختبار أنظمة MEP والاختبار والضبط والموازنة وجودة الهواء الداخلي وسلامة الغرف وتسرب مجاري الهواء في جابوديتابيك وباتام.",
+          "zh": "为雅加达都市圈（Jabodetabek）与巴淡岛（Batam）的设施提供 MEP 系统测试、TAB、室内空气质量、房间密封完整性及风管漏风测试。"
+        },
+        "image": "/images/engineering.jpg",
+        "scope": [
+          {
+            "id": "Uji tekanan sistem perpipaan",
+            "en": "Pressure Test for Piping System",
+            "ar": "اختبار ضغط أنظمة الأنابيب",
+            "zh": "管道系统压力测试"
+          },
+          {
+            "id": "Flushing sistem perpipaan",
+            "en": "Flushing for Piping System",
+            "ar": "غسل أنظمة الأنابيب",
+            "zh": "管道系统冲洗"
+          },
+          {
+            "id": "Pengujian peralatan mekanikal",
+            "en": "Equipment Mechanical Test",
+            "ar": "اختبار المعدات الميكانيكية",
+            "zh": "机械设备测试"
+          },
+          {
+            "id": "Pengujian kabel",
+            "en": "Cable Test",
+            "ar": "اختبار الكابلات",
+            "zh": "电缆测试"
+          },
+          {
+            "id": "Pengujian peralatan elektrikal",
+            "en": "Equipment Electrical Test",
+            "ar": "اختبار المعدات الكهربائية",
+            "zh": "电气设备测试"
+          },
+          {
+            "id": "Pengujian peralatan proteksi kebakaran",
+            "en": "Equipment Fire Test",
+            "ar": "اختبار معدات الحماية من الحريق",
+            "zh": "消防设备测试"
+          },
+          {
+            "id": "Kualitas udara dalam ruangan",
+            "en": "Indoor Air Quality",
+            "ar": "جودة الهواء الداخلي",
+            "zh": "室内空气质量"
+          },
+          {
+            "id": "Testing, Adjusting and Balancing",
+            "en": "Testing, Adjusting and Balancing",
+            "ar": "الاختبار والضبط والموازنة (TAB)",
+            "zh": "测试、调整与平衡（TAB）"
+          },
+          {
+            "id": "Pengujian pemutus sirkuit",
+            "en": "Breaker Test",
+            "ar": "اختبار قواطع الدائرة",
+            "zh": "断路器测试"
+          },
+          {
+            "id": "Room Integrity Test",
+            "en": "Room Integrity Test",
+            "ar": "اختبار إحكام الغرف",
+            "zh": "房间完整性测试"
+          },
+          {
+            "id": "Uji tekanan kebocoran udara ducting",
+            "en": "Duct Air Leakage Pressure Test",
+            "ar": "اختبار ضغط تسرب الهواء في مجاري الهواء",
+            "zh": "风管漏风压力测试"
+          },
+          {
+            "id": "Verifikasi transmitter",
+            "en": "Transmitter Verification",
+            "ar": "التحقق من أجهزة الإرسال",
+            "zh": "变送器验证"
+          }
+        ],
+        "deliverable": {
+          "id": "Dokumentasi pelaksanaan dan hasil layanan sesuai ruang lingkup serta kebutuhan proyek yang disepakati.",
+          "en": "Documentation of service activities and results in accordance with the agreed project scope and requirements.",
+          "ar": "توثيق أنشطة الخدمة ونتائجها وفق نطاق المشروع ومتطلباته المتفق عليها.",
+          "zh": "按约定的项目范围及要求记录服务实施情况与结果。"
+        },
+        "guide": {
+          "overview": {
+            "id": "Jasa pengujian sistem MEP membantu menilai parameter dan kinerja fasilitas melalui pengukuran serta prosedur uji yang disepakati. Lingkup meliputi pengujian mekanikal, elektrikal, proteksi kebakaran, perpipaan, TAB HVAC, dan parameter lingkungan sesuai kebutuhan.",
+            "en": "MEP system testing helps evaluate facility parameters and performance through agreed measurements and test procedures. Scope includes mechanical, electrical, fire protection, piping, HVAC TAB, and environmental parameters as required.",
+            "ar": "يساعد اختبار أنظمة MEP على تقييم معاملات المنشأة وأدائها عبر القياسات وإجراءات الاختبار المتفق عليها. يشمل النطاق الميكانيكا والكهرباء والحماية من الحريق والأنابيب وTAB للتكييف والمعاملات البيئية حسب الحاجة.",
+            "zh": "MEP 系统测试通过约定的测量和试验程序评估设施参数与性能，范围可包括机械、电气、消防、管道、HVAC TAB 及环境参数。"
+          },
+          "when": {
+            "id": "Pengujian dibutuhkan ketika pemilik atau tim proyek memerlukan data terukur untuk mengevaluasi kinerja sistem, menindaklanjuti masalah, atau mendukung proses serah terima. Kesiapan instalasi, utilitas, dan akses perlu diperiksa sebelum jadwal uji disepakati.",
+            "en": "Testing is useful when owners or project teams need measured data to evaluate system performance, investigate issues, or support handover. Installation readiness, utilities, and access should be checked before agreeing a test schedule.",
+            "ar": "تفيد الاختبارات عندما يحتاج المالك أو فريق المشروع إلى بيانات مقاسة لتقييم الأداء أو بحث المشكلات أو دعم التسليم. يجب مراجعة جاهزية التركيبات والمرافق والوصول قبل الاتفاق على جدول الاختبارات.",
+            "zh": "当业主或项目团队需要测量数据来评估系统性能、调查问题或支持移交时，可安排测试。确定测试计划前应检查安装、能源供应与现场访问条件。"
+          },
+          "process": {
+            "id": "Sistem, parameter, metode uji, dan kriteria penerimaan dibahas bersama tim proyek. Setelah kesiapan dan kebutuhan instrumen ditinjau, pengujian dilakukan sesuai lingkup dan hasilnya dicatat. Penyimpangan dan kebutuhan pengujian ulang dibahas berdasarkan hasil serta batasan kondisi uji.",
+            "en": "Systems, parameters, test methods, and acceptance criteria are discussed with the project team. After reviewing readiness and instrument requirements, testing follows the agreed scope and results are recorded. Deviations and retest needs are discussed against results and test-condition limitations.",
+            "ar": "تُناقش الأنظمة والمعاملات وطرق الاختبار ومعايير القبول مع فريق المشروع. بعد مراجعة الجاهزية ومتطلبات الأجهزة، تُنفّذ الاختبارات وتُسجّل النتائج ضمن النطاق. تُناقش الانحرافات والحاجة إلى إعادة الاختبار وفق النتائج وحدود ظروف الاختبار.",
+            "zh": "与项目团队讨论系统、参数、方法及验收标准，审查准备情况与仪器要求后，按约定范围测试并记录结果，再结合测试条件限制讨论偏差与复测需求。"
+          },
+          "outputs": {
+            "id": "Keluaran dapat berupa lembar hasil pengukuran, catatan kondisi dan metode uji, perbandingan terhadap kriteria yang disepakati, serta temuan untuk tindak lanjut. Jenis laporan mengikuti pengujian yang dipilih, misalnya TAB, uji tekanan, atau room integrity test.",
+            "en": "Outputs may include measurement sheets, test-condition and method records, comparisons with agreed criteria, and follow-up findings. Report type follows the selected tests, such as TAB, pressure testing, or room integrity testing.",
+            "ar": "قد تشمل المخرجات أوراق القياسات وسجلات ظروف الاختبار وطرقه والمقارنة بمعايير متفق عليها وملاحظات المتابعة. يتبع نوع التقرير الاختبارات المختارة، مثل TAB أو اختبار الضغط أو إحكام الغرف.",
+            "zh": "成果可包括测量记录、测试条件与方法记录、与约定标准的对比及后续问题。报告类型取决于所选测试，如 TAB、压力测试或房间密闭性测试。"
+          },
+          "prepare": {
+            "id": "Siapkan daftar sistem dan titik uji, gambar dan spesifikasi, parameter target, kondisi operasi, serta jadwal akses. Sampaikan kebutuhan penghentian operasi atau koordinasi dengan kontraktor dan pengelola fasilitas bila relevan.",
+            "en": "Prepare system and test-point lists, drawings and specifications, target parameters, operating conditions, and access schedules. Share any shutdown or coordination requirements involving contractors and facility operators.",
+            "ar": "جهّزوا قوائم الأنظمة ونقاط الاختبار والرسومات والمواصفات والمعاملات المستهدفة وظروف التشغيل ومواعيد الوصول. وضّحوا أي حاجة لإيقاف التشغيل أو التنسيق مع المقاولين ومشغلي المنشأة.",
+            "zh": "请准备系统与测试点清单、图纸和规格、目标参数、运行条件及访问时间，并说明停机或与承包商、设施运营方协调的需求。"
+          },
+          "question": {
+            "id": "Apa yang dimaksud dengan TAB pada sistem HVAC?",
+            "en": "What does TAB mean for an HVAC system?",
+            "ar": "ماذا يعني TAB لأنظمة التكييف؟",
+            "zh": "HVAC 系统中的 TAB 是什么？"
+          },
+          "answer": {
+            "id": "Testing, Adjusting and Balancing (TAB) adalah pengukuran, penyetelan, dan penyeimbangan distribusi udara atau air pada sistem HVAC terhadap target yang disepakati. Lingkupnya dibedakan dari pengujian kualitas udara dalam ruangan dan pengujian kebocoran ducting.",
+            "en": "Testing, Adjusting and Balancing (TAB) measures, adjusts, and balances air or water distribution in HVAC systems against agreed targets. Its scope differs from indoor air quality and duct air leakage testing.",
+            "ar": "يشمل TAB اختبار وضبط وموازنة توزيع الهواء أو الماء في أنظمة التكييف وفق أهداف متفق عليها. ويختلف نطاقه عن اختبارات جودة الهواء الداخلي وتسرب مجاري الهواء.",
+            "zh": "TAB 即测试、调整与平衡，依据约定目标测量、调整并平衡 HVAC 系统中的空气或水分配，其范围与室内空气质量及风管漏风测试不同。"
+          }
+        }
+      }
+    },
+    {
+      "collection": "services",
+      "slug": "commissioning",
+      "data": {
+        "number": "04",
+        "icon": "settings",
+        "name": {
+          "id": "Layanan Commissioning",
+          "en": "Commissioning Services",
+          "ar": "خدمات التكليف بالتشغيل",
+          "zh": "调试服务"
+        },
+        "heading": {
+          "id": "Jasa Commissioning Sistem MEP",
+          "en": "MEP Commissioning Services",
+          "ar": "خدمات تشغيل واختبار جاهزية أنظمة MEP",
+          "zh": "MEP 系统调试服务"
+        },
+        "tagline": {
+          "id": "Kesiapan sistem dari fungsi hingga integrasi.",
+          "en": "System readiness from function to integration.",
+          "ar": "جاهزية الأنظمة من الوظائف إلى التكامل.",
+          "zh": "从功能到集成，验证系统就绪情况。"
+        },
+        "description": {
+          "id": "Commissioning untuk sistem mekanikal, elektrikal, proteksi kebakaran, plumbing, dan Building Management System (BMS).",
+          "en": "Commissioning for mechanical, electrical, fire protection, plumbing, and Building Management Systems (BMS).",
+          "ar": "التكليف بالتشغيل للأنظمة الميكانيكية والكهربائية والحماية من الحريق والسباكة وأنظمة إدارة المباني (BMS).",
+          "zh": "为机械、电气、消防、给排水及楼宇管理系统（BMS）提供调试服务。"
+        },
+        "seoDescription": {
+          "id": "Commissioning sistem mechanical, electrical, fire, plumbing, dan BMS untuk fasilitas di Jabodetabek dan Batam.",
+          "en": "Commissioning of mechanical, electrical, fire, plumbing, and BMS systems for facilities in Jabodetabek and Batam.",
+          "ar": "أعمال تشغيل واختبار جاهزية الأنظمة الميكانيكية والكهربائية والحريق والسباكة وإدارة المباني BMS في جابوديتابيك وباتام.",
+          "zh": "为雅加达都市圈（Jabodetabek）与巴淡岛（Batam）的设施提供机械、电气、消防、给排水及楼宇管理系统 BMS 调试服务。"
+        },
+        "image": "/images/data-center.jpg",
+        "scope": [
+          {
+            "id": "Commissioning sistem mekanikal",
+            "en": "Commissioning for Mechanical System",
+            "ar": "التكليف بتشغيل الأنظمة الميكانيكية",
+            "zh": "机械系统调试"
+          },
+          {
+            "id": "Commissioning sistem elektrikal",
+            "en": "Commissioning for Electrical System",
+            "ar": "التكليف بتشغيل الأنظمة الكهربائية",
+            "zh": "电气系统调试"
+          },
+          {
+            "id": "Commissioning sistem proteksi kebakaran",
+            "en": "Commissioning for Fire System",
+            "ar": "التكليف بتشغيل أنظمة الحماية من الحريق",
+            "zh": "消防系统调试"
+          },
+          {
+            "id": "Commissioning sistem plumbing",
+            "en": "Commissioning for Plumbing System",
+            "ar": "التكليف بتشغيل أنظمة السباكة",
+            "zh": "给排水系统调试"
+          },
+          {
+            "id": "Commissioning sistem BMS",
+            "en": "Commissioning for BMS System",
+            "ar": "التكليف بتشغيل أنظمة إدارة المباني",
+            "zh": "楼宇管理系统调试"
+          }
+        ],
+        "deliverable": {
+          "id": "Dokumentasi pelaksanaan dan hasil layanan sesuai ruang lingkup serta kebutuhan proyek yang disepakati.",
+          "en": "Documentation of service activities and results in accordance with the agreed project scope and requirements.",
+          "ar": "توثيق أنشطة الخدمة ونتائجها وفق نطاق المشروع ومتطلباته المتفق عليها.",
+          "zh": "按约定的项目范围及要求记录服务实施情况与结果。"
+        },
+        "guide": {
+          "overview": {
+            "id": "Jasa commissioning MEP membantu memverifikasi fungsi dan interaksi sistem sebelum digunakan sesuai kebutuhan proyek. Lingkup PT Green Ridge Technics mencakup sistem mekanikal, elektrikal, proteksi kebakaran, plumbing, dan Building Management System (BMS).",
+            "en": "MEP commissioning helps verify system functions and interactions before use against project requirements. PT Green Ridge Technics covers mechanical, electrical, fire protection, plumbing, and Building Management System (BMS) commissioning.",
+            "ar": "يساعد تشغيل أنظمة MEP على التحقق من وظائف الأنظمة وتفاعلها قبل الاستخدام وفق متطلبات المشروع. يشمل نطاق PT Green Ridge Technics الأنظمة الميكانيكية والكهربائية والحماية من الحريق والسباكة وإدارة المباني BMS.",
+            "zh": "MEP 调试在投入使用前，依据项目需求验证系统功能与交互。PT Green Ridge Technics 的范围包括机械、电气、消防、给排水及楼宇管理系统（BMS）。"
+          },
+          "when": {
+            "id": "Commissioning sebaiknya direncanakan ketika kebutuhan operasi dan kriteria penerimaan mulai ditetapkan. Pelaksanaan verifikasi mengikuti kesiapan instalasi dan sistem, sehingga skenario uji, tanggung jawab, dan dokumen serah terima dapat dikoordinasikan sebelum fasilitas beroperasi.",
+            "en": "Commissioning should be planned as operating requirements and acceptance criteria are established. Verification follows installation and system readiness so test scenarios, responsibilities, and handover documents can be coordinated before operation.",
+            "ar": "يُفضّل التخطيط للتشغيل عند تحديد متطلبات التشغيل ومعايير القبول. يتبع التحقق جاهزية التركيبات والأنظمة لتنسيق سيناريوهات الاختبار والمسؤوليات ووثائق التسليم قبل تشغيل المنشأة.",
+            "zh": "建议在确定运行要求与验收标准时开始规划调试。验证工作结合安装与系统准备情况，以便在设施运行前协调测试场景、职责及移交文件。"
+          },
+          "process": {
+            "id": "Pembahasan mencakup fungsi yang diharapkan, urutan operasi, dokumen acuan, dan kesiapan sistem. Verifikasi kemudian dilakukan sesuai prosedur dan skenario yang disepakati; interaksi antarsistem diperiksa bila masuk lingkup. Hasil uji dan temuan dicatat untuk mendukung tindak lanjut serta serah terima.",
+            "en": "Discussion covers intended functions, operating sequences, reference documents, and system readiness. Verification then follows agreed procedures and scenarios; interactions are checked where included in scope. Test results and findings are recorded to support follow-up and handover.",
+            "ar": "تشمل المناقشة الوظائف المتوقعة وتسلسل التشغيل والوثائق المرجعية وجاهزية الأنظمة. ثم يجري التحقق وفق الإجراءات والسيناريوهات المتفق عليها، مع فحص التفاعلات بين الأنظمة إذا شملها النطاق. تُسجّل النتائج لدعم المتابعة والتسليم.",
+            "zh": "先讨论预期功能、运行顺序、参考文件及系统准备情况，再按约定程序与场景验证；范围包含时检查系统间交互，并记录测试结果与问题以支持后续处理及移交。"
+          },
+          "outputs": {
+            "id": "Keluaran dapat mencakup checklist kesiapan, catatan pengujian fungsional, hasil verifikasi integrasi sesuai lingkup, serta daftar temuan dan status tindak lanjut. Format dan kelengkapan dokumen commissioning disepakati bersama tim proyek.",
+            "en": "Outputs may include readiness checklists, functional test records, integration verification results within scope, and findings with follow-up status. The project team agrees the format and extent of commissioning documentation.",
+            "ar": "قد تشمل المخرجات قوائم الجاهزية وسجلات الاختبارات الوظيفية ونتائج التحقق من التكامل ضمن النطاق والملاحظات وحالة متابعتها. يتفق فريق المشروع على تنسيق وثائق التشغيل ومدى تفصيلها.",
+            "zh": "成果可包括准备检查清单、功能测试记录、范围内的集成验证结果及问题与跟进状态。调试文件的格式与详细程度由项目团队共同确定。"
+          },
+          "prepare": {
+            "id": "Siapkan daftar sistem, urutan operasi, gambar dan spesifikasi, hasil pengujian sebelumnya bila ada, serta target serah terima. Identifikasi pihak yang perlu hadir saat uji dan batasan operasi fasilitas.",
+            "en": "Prepare system lists, operating sequences, drawings and specifications, previous test results if available, and handover targets. Identify required test participants and facility operating constraints.",
+            "ar": "جهّزوا قوائم الأنظمة وتسلسل التشغيل والرسومات والمواصفات ونتائج الاختبارات السابقة إن توفرت وأهداف التسليم. حددوا المشاركين المطلوبين أثناء الاختبارات وقيود تشغيل المنشأة.",
+            "zh": "请准备系统清单、运行顺序、图纸与规格、已有测试结果及移交目标，并明确测试时需到场的人员与设施运行限制。"
+          },
+          "question": {
+            "id": "Apakah commissioning sama dengan menyalakan peralatan?",
+            "en": "Is commissioning the same as switching equipment on?",
+            "ar": "هل التشغيل التجريبي مجرد تشغيل المعدات؟",
+            "zh": "调试是否就是启动设备？"
+          },
+          "answer": {
+            "id": "Menyalakan peralatan hanya salah satu bagian dari kesiapan operasi. Commissioning memeriksa apakah fungsi dan respons sistem sesuai kriteria yang disepakati, termasuk interaksi dengan sistem lain bila relevan, lalu mendokumentasikan hasil serta temuan.",
+            "en": "Switching equipment on is only one part of operational readiness. Commissioning checks whether system functions and responses meet agreed criteria, including interactions with other systems where relevant, and documents results and findings.",
+            "ar": "تشغيل المعدات جزء واحد فقط من الجاهزية. يتحقق التشغيل التجريبي من مطابقة وظائف النظام واستجاباته للمعايير المتفق عليها، بما في ذلك التفاعل مع الأنظمة الأخرى عند الحاجة، ويوثق النتائج والملاحظات.",
+            "zh": "启动设备只是运行准备的一部分。调试核查系统功能和响应是否符合约定标准，在相关范围内检查与其他系统的交互，并记录结果及问题。"
+          }
+        }
+      }
+    },
+    {
+      "collection": "articles",
+      "slug": "commissioning-from-the-start",
+      "data": {
+        "title": {
+          "id": "Mengapa commissioning dimulai sebelum sistem dinyalakan?",
+          "en": "Why does commissioning begin before systems start?",
+          "ar": "لماذا يبدأ التكليف بالتشغيل قبل بدء عمل الأنظمة؟",
+          "zh": "为什么调试要在系统启动前开始？"
+        },
+        "excerpt": {
+          "id": "Mengenal peran verifikasi sejak tahap desain hingga serah terima fasilitas.",
+          "en": "Understanding verification from design development through facility handover.",
+          "ar": "فهم التحقق من تطوير التصميم حتى تسليم المنشأة.",
+          "zh": "理解从设计开发到设施交付的验证过程。"
+        },
+        "category": {
+          "id": "Commissioning",
+          "en": "Commissioning",
+          "ar": "التكليف بالتشغيل",
+          "zh": "调试"
+        },
+        "image": "/images/data-center.jpg",
+        "read": 4,
+        "publishedAt": "",
+        "paragraphs": [
+          {
+            "id": "Ketika sebuah fasilitas siap beroperasi, banyak keputusan penting sebenarnya telah dibuat berbulan-bulan sebelumnya. Kebutuhan pemilik, kapasitas sistem, dan strategi kontrol menentukan bagaimana fasilitas tersebut akan bekerja. Commissioning membantu menjaga hubungan antara keputusan desain dan kinerja aktual.",
+            "en": "By the time a facility is ready to operate, many important decisions have been made months earlier. Owner requirements, system capacities, and control strategies shape how it will perform. Commissioning helps connect those design decisions to actual performance.",
+            "ar": "عندما تصبح المنشأة جاهزة للتشغيل، تكون قرارات مهمة قد اتخذت قبل ذلك بأشهر. فمتطلبات المالك وسعات الأنظمة واستراتيجيات التحكم تحدد أداءها. ويساعد التكليف بالتشغيل على ربط هذه القرارات التصميمية بالأداء الفعلي.",
+            "zh": "设施准备投入运行时，许多重要决策早在数月前就已作出。业主需求、系统容量和控制策略都会影响其性能。调试有助于将这些设计决策与实际性能联系起来。"
+          },
+          {
+            "id": "Melibatkan proses commissioning lebih awal memberi kesempatan untuk meninjau kriteria penerimaan dan merencanakan pengujian. Tim dapat menyepakati dokumen yang diperlukan, pembagian tanggung jawab, dan urutan verifikasi sebelum jadwal konstruksi menjadi semakin padat.",
+            "en": "Starting the commissioning process early creates time to review acceptance criteria and plan testing. Teams can agree on required documents, responsibilities, and verification sequences before construction schedules become crowded.",
+            "ar": "يتيح البدء المبكر في عملية التكليف بالتشغيل وقتاً لمراجعة معايير القبول والتخطيط للاختبارات. ويمكن للفرق الاتفاق على الوثائق المطلوبة والمسؤوليات وتسلسل التحقق قبل ازدحام جداول الإنشاء.",
+            "zh": "及早启动调试流程，可为审查验收标准和规划测试留出时间。在施工日程趋于紧张之前，团队可以就所需文件、职责和验证顺序达成一致。"
+          },
+          {
+            "id": "Pada tahap instalasi, catatan inspeksi dan kesiapan peralatan menjadi dasar untuk pengujian fungsional. Pengujian kemudian menilai respons sistem terhadap skenario operasi yang telah disepakati, termasuk interaksi antarsistem jika masuk dalam ruang lingkup proyek.",
+            "en": "During installation, inspection records and equipment readiness checks establish the basis for functional testing. Tests then assess system responses to agreed operating scenarios, including interactions between systems when included in the project scope.",
+            "ar": "أثناء التركيب، تشكل سجلات التفتيش وفحوص جاهزية المعدات أساساً للاختبارات الوظيفية. ثم تقيم الاختبارات استجابة الأنظمة لسيناريوهات التشغيل المتفق عليها، بما فيها التفاعلات بين الأنظمة عندما تكون ضمن نطاق المشروع.",
+            "zh": "安装期间，检验记录和设备就绪检查为功能测试奠定基础。随后根据约定的运行场景评估系统响应；若项目范围包含系统间交互，也将对其进行测试。"
+          },
+          {
+            "id": "Hasil akhirnya adalah dokumentasi yang membantu pemilik memahami apa yang telah diverifikasi, temuan yang masih terbuka, dan langkah yang perlu dilakukan sebelum serah terima. Ruang lingkup setiap proyek tetap harus ditetapkan sesuai kebutuhan fasilitas.",
+            "en": "The result is documentation that helps owners understand what has been verified, which issues remain open, and what must happen before handover. Each project's scope should still be tailored to its facility requirements.",
+            "ar": "تتمثل النتيجة في وثائق تساعد المالكين على فهم ما تم التحقق منه، وما بقي من مسائل مفتوحة، وما يلزم قبل التسليم. ويجب تكييف نطاق كل مشروع مع متطلبات المنشأة.",
+            "zh": "最终形成的文件帮助业主了解已完成的验证、尚未解决的问题以及交付前的必要工作。各项目范围仍应依据设施需求进行调整。"
+          }
+        ]
+      }
+    },
+    {
+      "collection": "articles",
+      "slug": "understanding-tab",
+      "data": {
+        "title": {
+          "id": "Mengenal TAB: keseimbangan di balik kenyamanan gedung.",
+          "en": "Understanding TAB: the balance behind building comfort.",
+          "ar": "فهم TAB: التوازن وراء راحة المباني.",
+          "zh": "理解 TAB：建筑舒适度背后的平衡。"
+        },
+        "excerpt": {
+          "id": "Bagaimana pengukuran dan penyesuaian membantu sistem HVAC bekerja sesuai desain.",
+          "en": "How measurements and adjustments help HVAC systems perform as designed.",
+          "ar": "كيف تساعد القياسات والتعديلات أنظمة التدفئة والتهوية وتكييف الهواء على الأداء وفق التصميم.",
+          "zh": "测量与调整如何帮助暖通空调系统达到设计性能。"
+        },
+        "category": {
+          "id": "Wawasan Teknis",
+          "en": "Technical Insights",
+          "ar": "رؤى تقنية",
+          "zh": "技术洞见"
+        },
+        "image": "/images/engineering.jpg",
+        "read": 3,
+        "publishedAt": "",
+        "paragraphs": [
+          {
+            "id": "Testing, Adjusting, and Balancing atau TAB merupakan rangkaian pengukuran dan penyesuaian aliran udara maupun air pada sistem HVAC. Tujuannya adalah memahami distribusi aktual dan membandingkannya dengan kebutuhan desain yang telah disepakati.",
+            "en": "Testing, Adjusting, and Balancing, or TAB, is a sequence of air and water flow measurements and adjustments in HVAC systems. It helps establish actual distribution and compare it with agreed design requirements.",
+            "ar": "الاختبار والضبط والموازنة (TAB) سلسلة من قياسات تدفق الهواء والماء وتعديلاتها في أنظمة التدفئة والتهوية وتكييف الهواء. وتساعد على تحديد التوزيع الفعلي ومقارنته بمتطلبات التصميم المتفق عليها.",
+            "zh": "测试、调整与平衡（TAB）是对暖通空调系统中空气和水流进行测量与调整的一系列工作，有助于确定实际分配情况，并与约定的设计要求进行比较。"
+          },
+          {
+            "id": "Sebelum pengukuran, kesiapan sistem perlu ditinjau: apakah instalasi telah selesai, filter berada dalam kondisi yang tepat, dan pengaturan kontrol memungkinkan pengujian dilakukan. Kondisi-kondisi ini memengaruhi makna hasil yang dicatat.",
+            "en": "Before measurements begin, system readiness should be reviewed: installation completion, appropriate filter condition, and controls settings that allow testing. These conditions affect how recorded results should be interpreted.",
+            "ar": "قبل بدء القياسات، ينبغي مراجعة جاهزية الأنظمة، بما يشمل اكتمال التركيب وحالة المرشحات المناسبة وإعدادات التحكم التي تسمح بالاختبار. وتؤثر هذه الظروف في تفسير النتائج المسجلة.",
+            "zh": "测量开始前，应检查系统就绪情况，包括安装是否完成、过滤器状态是否适当，以及控制设置是否允许测试。这些条件会影响对记录结果的解读。"
+          },
+          {
+            "id": "Setelah pengukuran, penyesuaian dilakukan secara sistematis dan hasilnya diverifikasi kembali. Catatan akhir sebaiknya menyertakan kondisi pengujian, referensi desain, dan temuan yang memerlukan perhatian. Penilaian proyek harus dilakukan oleh personel yang sesuai dengan ruang lingkupnya.",
+            "en": "Following measurements, adjustments are made systematically and results are checked again. Final records should include test conditions, design references, and findings requiring attention. Project assessment should be carried out by personnel suited to the scope.",
+            "ar": "بعد القياس، تجرى التعديلات بصورة منهجية ثم تعاد مراجعة النتائج. وينبغي أن تتضمن السجلات النهائية ظروف الاختبار ومراجع التصميم والملاحظات التي تحتاج إلى اهتمام. ويجب أن يجري التقييم أفراد مؤهلون لنطاق العمل.",
+            "zh": "测量后，应系统地进行调整并复核结果。最终记录应包含测试条件、设计依据及需要关注的问题。项目评估应由适合该工作范围的人员执行。"
+          }
+        ]
+      }
+    },
+    {
+      "collection": "articles",
+      "slug": "efficient-building-systems",
+      "data": {
+        "title": {
+          "id": "Efisiensi energi berawal dari memahami sistem Anda.",
+          "en": "Energy efficiency starts with understanding your systems.",
+          "ar": "تبدأ كفاءة الطاقة بفهم أنظمتكم.",
+          "zh": "提高能效，从理解系统开始。"
+        },
+        "excerpt": {
+          "id": "Langkah awal membaca pola operasi dan menemukan peluang perbaikan.",
+          "en": "First steps in understanding operating patterns and identifying improvements.",
+          "ar": "الخطوات الأولى لفهم أنماط التشغيل وتحديد فرص التحسين.",
+          "zh": "理解运行模式并识别改进机会的第一步。"
+        },
+        "category": {
+          "id": "Keberlanjutan",
+          "en": "Sustainability",
+          "ar": "الاستدامة",
+          "zh": "可持续发展"
+        },
+        "image": "/images/building.jpg",
+        "read": 3,
+        "publishedAt": "",
+        "paragraphs": [
+          {
+            "id": "Upaya efisiensi energi sering diasosiasikan dengan penggantian peralatan. Padahal, memahami cara sistem yang ada beroperasi dapat menjadi titik awal yang berguna. Jadwal operasi, setpoint, dan interaksi kontrol perlu dilihat dalam konteks kebutuhan fasilitas.",
+            "en": "Energy efficiency is often associated with replacing equipment. Understanding how existing systems operate can be a useful starting point. Operating schedules, setpoints, and controls interactions should be considered in the context of facility requirements.",
+            "ar": "غالباً ما ترتبط كفاءة الطاقة باستبدال المعدات، لكن فهم كيفية تشغيل الأنظمة القائمة يمثل نقطة بداية مفيدة. وينبغي النظر في جداول التشغيل ونقاط الضبط وتفاعلات التحكم ضمن سياق متطلبات المنشأة.",
+            "zh": "提高能效常与更换设备联系在一起，但了解现有系统如何运行，也可以是有价值的起点。应结合设施需求考虑运行时间、设定值和控制交互。"
+          },
+          {
+            "id": "Pengumpulan data membantu membentuk baseline: gambaran kinerja pada kondisi tertentu. Baseline yang jelas memudahkan tim membandingkan perubahan, mengidentifikasi pola yang tidak biasa, dan menyusun prioritas investigasi lebih lanjut.",
+            "en": "Data collection helps establish a baseline: a picture of performance under particular conditions. A clear baseline makes it easier to compare changes, identify unusual patterns, and prioritize further investigation.",
+            "ar": "يساعد جمع البيانات على إنشاء خط أساس: صورة للأداء في ظروف محددة. ويسهل خط الأساس الواضح مقارنة التغييرات وتحديد الأنماط غير المعتادة وترتيب أولويات التحقيق.",
+            "zh": "数据采集有助于建立基准，即特定条件下的性能情况。清晰的基准便于比较变化、识别异常模式，并确定进一步调查的优先级。"
+          },
+          {
+            "id": "Peluang perbaikan harus dievaluasi bersama kebutuhan keandalan dan kenyamanan. Setiap rekomendasi memerlukan penilaian teknis yang sesuai, implementasi terencana, serta pemantauan untuk memahami hasilnya. Besarnya penghematan tidak dapat disimpulkan tanpa data fasilitas yang memadai.",
+            "en": "Improvement opportunities should be evaluated alongside reliability and comfort requirements. Recommendations need appropriate technical assessment, planned implementation, and monitoring to understand results. Savings cannot be established without sufficient facility data.",
+            "ar": "ينبغي تقييم فرص التحسين إلى جانب متطلبات الموثوقية والراحة. وتتطلب التوصيات تقييماً تقنياً مناسباً وتنفيذاً مخططاً ومراقبة لفهم النتائج. ولا يمكن تحديد مقدار التوفير دون بيانات كافية عن المنشأة.",
+            "zh": "改进机会应与可靠性和舒适度要求一并评估。建议需要适当的技术评估、有计划的实施和持续监测，才能了解结果。缺乏充分的设施数据时，无法确定节能幅度。"
+          }
+        ]
+      }
+    },
+    {
+      "collection": "careers",
+      "slug": "",
+      "data": {
+        "applyUrl": "https://bit.ly/KandidatJuniorComissioningEngineer_ProposalEngineer",
+        "datePosted": "2026-12-08",
+        "validThrough": "2027-02-06"
+      }
+    },
+    {
+      "collection": "jobs",
+      "slug": "proposal-engineer",
+      "data": {
+        "title": "Proposal Engineer",
+        "summary": {
+          "id": "Mendukung penyusunan proposal engineering serta testing & commissioning.",
+          "en": "Support engineering and testing & commissioning proposals.",
+          "ar": "دعم إعداد العروض الفنية للخدمات الهندسية وخدمات الاختبار والتشغيل.",
+          "zh": "支持工程及测试与调试服务的投标方案编制。"
+        },
+        "experience": {
+          "id": "Pengalaman 1–3 tahun",
+          "en": "1–3 years of experience",
+          "ar": "خبرة من سنة إلى 3 سنوات",
+          "zh": "1–3 年工作经验"
+        },
+        "monthsOfExperience": 12,
+        "tags": [
+          {
+            "id": "D3 / S1 · Teknik Mesin & Elektro",
+            "en": "D3 / Bachelor's · Mechanical & Electrical",
+            "ar": "دبلوم (D3) / بكالوريوس · ميكانيكا وكهرباء",
+            "zh": "大专（D3）/ 本科 · 机械与电气"
+          },
+          {
+            "id": "Pengalaman 1–3 tahun",
+            "en": "1–3 years of experience",
+            "ar": "خبرة من سنة إلى 3 سنوات",
+            "zh": "1–3 年工作经验"
+          },
+          {
+            "id": "Estimasi · BOQ · Tender",
+            "en": "Estimating · BOQ · Tendering",
+            "ar": "التقدير · جداول الكميات (BOQ) · المناقصات",
+            "zh": "估算 · 工程量清单（BOQ）· 投标"
+          }
+        ],
+        "responsibilities": [
+          {
+            "id": "Meninjau RFQ, dokumen tender, gambar, dan spesifikasi.",
+            "en": "Review RFQs, tender documents, drawings and specifications.",
+            "ar": "مراجعة طلبات عروض الأسعار (RFQ) ووثائق المناقصات والمخططات والمواصفات.",
+            "zh": "审阅询价文件（RFQ）、招标文件、图纸及技术规格。"
+          },
+          {
+            "id": "Menyusun proposal teknis dan komersial: lingkup, metodologi, jadwal, dan harga.",
+            "en": "Prepare technical and commercial proposals: scope, methodology, schedule and pricing.",
+            "ar": "إعداد العروض الفنية والتجارية: النطاق والمنهجية والجدول الزمني والتسعير.",
+            "zh": "编制技术与商务方案：范围、方法、进度及报价。"
+          },
+          {
+            "id": "Mengestimasi biaya tenaga kerja, peralatan, dan mobilisasi, serta durasi proyek.",
+            "en": "Estimate labor, equipment and mobilization costs, and project duration.",
+            "ar": "تقدير تكاليف العمالة والمعدات والتعبئة، ومدة المشروع.",
+            "zh": "估算人工、设备及进场动员费用，以及项目工期。"
+          },
+          {
+            "id": "Berkoordinasi dengan tim engineering dan operasional; mengevaluasi penawaran vendor.",
+            "en": "Coordinate with engineering and operations teams; evaluate vendor quotations.",
+            "ar": "التنسيق مع فرق الهندسة والعمليات؛ وتقييم عروض أسعار الموردين.",
+            "zh": "与工程及运营团队协作；评估供应商报价。"
+          },
+          {
+            "id": "Mengidentifikasi asumsi, pengecualian, dan potensi risiko proposal.",
+            "en": "Identify assumptions, exclusions and potential proposal risks.",
+            "ar": "تحديد الافتراضات والاستثناءات والمخاطر المحتملة في العرض.",
+            "zh": "识别方案中的假设条件、除外事项及潜在风险。"
+          },
+          {
+            "id": "Mengklarifikasi kebutuhan dengan klien, mengelola revisi, dan melakukan serah terima ke tim pelaksana.",
+            "en": "Clarify requirements with clients, manage revisions and hand over to the delivery team.",
+            "ar": "توضيح المتطلبات مع العملاء، وإدارة المراجعات، والتسليم إلى فريق التنفيذ.",
+            "zh": "与客户澄清需求、管理修订，并向执行团队移交。"
+          }
+        ],
+        "qualifications": [
+          {
+            "id": "Diploma (D3) atau sarjana (S1) Teknik Mesin atau Teknik Elektro, atau bidang terkait.",
+            "en": "Diploma (D3) or bachelor's degree in Mechanical or Electrical Engineering, or a related field.",
+            "ar": "دبلوم (D3) أو بكالوريوس في الهندسة الميكانيكية أو الكهربائية، أو مجال ذي صلة.",
+            "zh": "机械工程或电气工程专业大专（D3）或本科学历，或相关专业。"
+          },
+          {
+            "id": "Diutamakan berpengalaman 1–3 tahun sebagai Proposal/Tender Engineer atau Estimator.",
+            "en": "Preferably 1–3 years as a Proposal/Tender Engineer or Estimator.",
+            "ar": "يُفضَّل خبرة من سنة إلى 3 سنوات كمهندس عروض/مناقصات أو مقدّر تكاليف.",
+            "zh": "具有 1–3 年投标/方案工程师或造价估算员经验者优先。"
+          },
+          {
+            "id": "Memahami sistem MEP; mampu membaca gambar, spesifikasi, dan dokumen tender.",
+            "en": "Understand MEP systems; able to read drawings, specifications and tender documents.",
+            "ar": "فهم أنظمة MEP؛ والقدرة على قراءة المخططات والمواصفات ووثائق المناقصات.",
+            "zh": "了解 MEP 系统；能够阅读图纸、技术规格及招标文件。"
+          },
+          {
+            "id": "Mampu menyusun estimasi biaya dan BOQ; mahir Excel dan Word.",
+            "en": "Able to prepare cost estimates and BOQs; proficient in Excel and Word.",
+            "ar": "القدرة على إعداد تقديرات التكاليف وجداول الكميات؛ وإتقان Excel وWord.",
+            "zh": "能够编制成本估算及工程量清单；熟练使用 Excel 和 Word。"
+          },
+          {
+            "id": "Memahami dokumen teknis dan korespondensi dalam bahasa Inggris.",
+            "en": "Understand technical documents and correspondence in English.",
+            "ar": "فهم الوثائق الفنية والمراسلات باللغة الإنجليزية.",
+            "zh": "能够理解英文技术文件及往来函件。"
+          },
+          {
+            "id": "Teliti, komunikatif, dan terorganisasi; mampu memenuhi tenggat proposal.",
+            "en": "Detail-oriented, communicative and organized; able to meet proposal deadlines.",
+            "ar": "الاهتمام بالتفاصيل، ومهارات التواصل والتنظيم؛ والالتزام بمواعيد تسليم العروض.",
+            "zh": "细致、善于沟通、有条理；能够按时完成方案。"
+          }
+        ],
+        "advantages": [
+          {
+            "id": "HVAC · TAB",
+            "en": "HVAC · TAB",
+            "ar": "HVAC · TAB",
+            "zh": "HVAC · TAB"
+          },
+          {
+            "id": "AutoCAD",
+            "en": "AutoCAD",
+            "ar": "AutoCAD",
+            "zh": "AutoCAD"
+          },
+          {
+            "id": "Proposal jasa engineering / T&C",
+            "en": "Engineering / T&C service proposals",
+            "ar": "عروض الخدمات الهندسية / خدمات T&C",
+            "zh": "工程 / T&C 服务方案"
+          },
+          {
+            "id": "Proyek data center, gedung komersial, dan industri",
+            "en": "Data center, commercial building and industrial projects",
+            "ar": "مشاريع مراكز البيانات والمباني التجارية والمنشآت الصناعية",
+            "zh": "数据中心、商业建筑及工业项目"
+          }
+        ]
+      }
+    },
+    {
+      "collection": "jobs",
+      "slug": "junior-commissioning-engineer",
+      "data": {
+        "title": "Junior Commissioning Engineer",
+        "summary": {
+          "id": "Bangun karir di bidang Testing & Commissioning untuk sistem gedung.",
+          "en": "Build your career in Testing & Commissioning for building systems.",
+          "ar": "ابدأ مسيرتك المهنية في الاختبار والتشغيل لأنظمة المباني.",
+          "zh": "在建筑系统测试与调试领域开启职业生涯。"
+        },
+        "experience": {
+          "id": "Fresh graduate / pengalaman hingga 2 tahun",
+          "en": "Fresh graduates / up to 2 years' experience",
+          "ar": "حديثو التخرج / خبرة حتى سنتين",
+          "zh": "应届毕业生 / 最多 2 年经验"
+        },
+        "monthsOfExperience": 0,
+        "tags": [
+          {
+            "id": "D3 / S1 · Teknik Mesin & Elektro",
+            "en": "D3 / Bachelor's · Mechanical & Electrical",
+            "ar": "دبلوم (D3) / بكالوريوس · ميكانيكا وكهرباء",
+            "zh": "大专（D3）/ 本科 · 机械与电气"
+          },
+          {
+            "id": "Fresh graduate / pengalaman hingga 2 tahun",
+            "en": "Fresh graduates / up to 2 years' experience",
+            "ar": "حديثو التخرج / خبرة حتى سنتين",
+            "zh": "应届毕业生 / 最多 2 年经验"
+          },
+          {
+            "id": "Kerja lapangan & perjalanan dinas",
+            "en": "Site work & business travel",
+            "ar": "عمل ميداني وسفر للعمل",
+            "zh": "现场工作及出差"
+          }
+        ],
+        "responsibilities": [
+          {
+            "id": "Membantu inspeksi, pengujian, dan commissioning sistem mekanikal dan elektrikal.",
+            "en": "Assist with inspection, testing and commissioning of mechanical and electrical systems.",
+            "ar": "المساعدة في فحص واختبار وتشغيل الأنظمة الميكانيكية والكهربائية.",
+            "zh": "协助机械与电气系统的检查、测试及调试。"
+          },
+          {
+            "id": "Memeriksa instalasi terhadap gambar, spesifikasi, dan prosedur pengujian.",
+            "en": "Check installations against drawings, specifications and test procedures.",
+            "ar": "مطابقة التركيبات مع المخططات والمواصفات وإجراءات الاختبار.",
+            "zh": "对照图纸、技术规格及测试程序检查安装情况。"
+          },
+          {
+            "id": "Melakukan pengukuran dan mencatat hasil uji di bawah supervisi senior engineer.",
+            "en": "Take measurements and record test results under a senior engineer's supervision.",
+            "ar": "إجراء القياسات وتسجيل نتائج الاختبار تحت إشراف مهندس أول.",
+            "zh": "在高级工程师指导下进行测量并记录测试结果。"
+          },
+          {
+            "id": "Menyiapkan checklist, laporan uji, dan dokumentasi pekerjaan.",
+            "en": "Prepare checklists, test reports and work documentation.",
+            "ar": "إعداد قوائم التحقق وتقارير الاختبار ووثائق العمل.",
+            "zh": "编制检查表、测试报告及工作文档。"
+          },
+          {
+            "id": "Mencatat temuan teknis dan memantau tindakan perbaikan.",
+            "en": "Record technical findings and track corrective actions.",
+            "ar": "تسجيل الملاحظات الفنية ومتابعة الإجراءات التصحيحية.",
+            "zh": "记录技术发现并跟踪整改措施。"
+          },
+          {
+            "id": "Berkoordinasi dengan tim proyek, kontraktor, dan vendor sesuai prosedur HSE.",
+            "en": "Coordinate with project teams, contractors and vendors in line with HSE procedures.",
+            "ar": "التنسيق مع فرق المشروع والمقاولين والموردين وفق إجراءات الصحة والسلامة والبيئة (HSE).",
+            "zh": "按照 HSE 程序与项目团队、承包商及供应商协调。"
+          }
+        ],
+        "qualifications": [
+          {
+            "id": "Diploma (D3) atau sarjana (S1) Teknik Mesin atau Teknik Elektro, atau bidang terkait.",
+            "en": "Diploma (D3) or bachelor's degree in Mechanical or Electrical Engineering, or a related field.",
+            "ar": "دبلوم (D3) أو بكالوريوس في الهندسة الميكانيكية أو الكهربائية، أو مجال ذي صلة.",
+            "zh": "机械工程或电气工程专业大专（D3）或本科学历，或相关专业。"
+          },
+          {
+            "id": "Fresh graduate dipersilakan melamar, atau berpengalaman relevan hingga 2 tahun.",
+            "en": "Fresh graduates welcome, or up to 2 years of relevant experience.",
+            "ar": "نرحّب بحديثي التخرج، أو أصحاب خبرة ذات صلة حتى سنتين.",
+            "zh": "欢迎应届毕业生，或具有最多 2 年相关工作经验。"
+          },
+          {
+            "id": "Memahami sistem M&E gedung; mampu membaca gambar dan diagram teknik.",
+            "en": "Understand building M&E systems; able to read engineering drawings and diagrams.",
+            "ar": "فهم أنظمة المباني الميكانيكية والكهربائية (M&E)؛ والقدرة على قراءة المخططات والرسوم الهندسية.",
+            "zh": "了解建筑机电（M&E）系统；能够阅读工程图纸及系统图。"
+          },
+          {
+            "id": "Mahir Excel dan Word; memahami dokumen teknis berbahasa Inggris.",
+            "en": "Proficient in Excel and Word; understand technical documents in English.",
+            "ar": "إتقان Excel وWord؛ وفهم الوثائق الفنية باللغة الإنجليزية.",
+            "zh": "熟练使用 Excel 和 Word；能够理解英文技术文件。"
+          },
+          {
+            "id": "Teliti, komunikatif, dan proaktif; mampu bekerja dalam tim.",
+            "en": "Detail-oriented, communicative and proactive; able to work in a team.",
+            "ar": "الاهتمام بالتفاصيل، ومهارات التواصل، والمبادرة؛ والقدرة على العمل ضمن فريق.",
+            "zh": "细致、善于沟通、积极主动；具备团队合作能力。"
+          },
+          {
+            "id": "Bersedia bekerja di lapangan dan melakukan perjalanan dinas sesuai kebutuhan proyek.",
+            "en": "Willing to work on site and travel as required by projects.",
+            "ar": "الاستعداد للعمل في الموقع والسفر حسب متطلبات المشاريع.",
+            "zh": "愿意根据项目需要在现场工作并出差。"
+          }
+        ],
+        "advantages": [
+          {
+            "id": "HVAC · TAB · BMS",
+            "en": "HVAC · TAB · BMS",
+            "ar": "HVAC · TAB · BMS",
+            "zh": "HVAC · TAB · BMS"
+          },
+          {
+            "id": "AutoCAD",
+            "en": "AutoCAD",
+            "ar": "AutoCAD",
+            "zh": "AutoCAD"
+          },
+          {
+            "id": "Multimeter · clamp meter · anemometer · manometer",
+            "en": "Multimeter · clamp meter · anemometer · manometer",
+            "ar": "ملتيميتر · أميتر كلّابي · أنيمومتر · مانومتر",
+            "zh": "万用表 · 钳形表 · 风速仪 · 压力计"
+          },
+          {
+            "id": "Magang / kerja: proyek gedung, data center, dan T&C",
+            "en": "Internship / work: building, data center and T&C projects",
+            "ar": "تدريب / عمل: مشاريع المباني ومراكز البيانات وT&C",
+            "zh": "实习 / 工作经历：建筑、数据中心及 T&C 项目"
+          }
+        ]
+      }
+    },
+    {
+      "collection": "gallery",
+      "slug": "",
+      "data": {
+        "image": "/images/data-center.jpg",
+        "title": {
+          "id": "Infrastruktur digital",
+          "en": "Digital infrastructure",
+          "ar": "البنية التحتية الرقمية",
+          "zh": "数字基础设施"
+        },
+        "category": "facilities"
+      }
+    },
+    {
+      "collection": "gallery",
+      "slug": "",
+      "data": {
+        "image": "/images/engineering.jpg",
+        "title": {
+          "id": "Fokus pada setiap detail",
+          "en": "Focused on every detail",
+          "ar": "التركيز على كل تفصيل",
+          "zh": "关注每个细节"
+        },
+        "category": "engineering"
+      }
+    },
+    {
+      "collection": "gallery",
+      "slug": "",
+      "data": {
+        "image": "/images/building.jpg",
+        "title": {
+          "id": "Perspektif yang lebih luas",
+          "en": "A wider perspective",
+          "ar": "منظور أوسع",
+          "zh": "更广阔的视角"
+        },
+        "category": "facilities"
+      }
+    },
+    {
+      "collection": "gallery",
+      "slug": "",
+      "data": {
+        "image": "/images/industrial.jpg",
+        "title": {
+          "id": "Di balik kinerja sistem",
+          "en": "Behind system performance",
+          "ar": "خلف أداء الأنظمة",
+          "zh": "系统性能背后"
+        },
+        "category": "engineering"
+      }
+    },
+    {
+      "collection": "equipment",
+      "slug": "",
+      "data": {
+        "icon": "wind",
+        "name": {
+          "id": "Airflow Measurement",
+          "en": "Airflow Measurement",
+          "ar": "قياس تدفق الهواء",
+          "zh": "气流测量"
+        },
+        "detail": {
+          "id": "Instrumen untuk mengukur kecepatan dan volume aliran udara pada sistem ventilasi.",
+          "en": "Instruments for measuring air velocity and volume in ventilation systems.",
+          "ar": "أدوات لقياس سرعة الهواء وحجم تدفقه في أنظمة التهوية.",
+          "zh": "用于测量通风系统空气速度及流量的仪器。"
+        },
+        "examples": {
+          "id": "Airflow hood · Anemometer",
+          "en": "Airflow hood · Anemometer",
+          "ar": "غطاء قياس تدفق الهواء · مقياس سرعة الهواء",
+          "zh": "风量罩 · 风速计"
+        }
+      }
+    },
+    {
+      "collection": "equipment",
+      "slug": "",
+      "data": {
+        "icon": "gauge",
+        "name": {
+          "id": "Pressure Measurement",
+          "en": "Pressure Measurement",
+          "ar": "قياس الضغط",
+          "zh": "压力测量"
+        },
+        "detail": {
+          "id": "Pengukuran tekanan dan perbedaan tekanan untuk memahami kondisi operasi sistem.",
+          "en": "Pressure and differential pressure measurement to understand operating conditions.",
+          "ar": "قياس الضغط والضغط التفاضلي لفهم ظروف تشغيل الأنظمة.",
+          "zh": "通过压力及压差测量了解系统运行情况。"
+        },
+        "examples": {
+          "id": "Manometer diferensial · Pressure gauge",
+          "en": "Differential manometer · Pressure gauge",
+          "ar": "مقياس ضغط تفاضلي · مقياس ضغط",
+          "zh": "差压计 · 压力表"
+        }
+      }
+    },
+    {
+      "collection": "equipment",
+      "slug": "",
+      "data": {
+        "icon": "thermometer",
+        "name": {
+          "id": "Thermal Measurement",
+          "en": "Thermal Measurement",
+          "ar": "القياس الحراري",
+          "zh": "热工测量"
+        },
+        "detail": {
+          "id": "Pemantauan temperatur dan kelembapan untuk evaluasi lingkungan dan peralatan.",
+          "en": "Temperature and humidity monitoring for environmental and equipment evaluation.",
+          "ar": "مراقبة درجة الحرارة والرطوبة لتقييم البيئة والمعدات.",
+          "zh": "监测温度和湿度，以评估环境与设备。"
+        },
+        "examples": {
+          "id": "Thermohygrometer · Pencitraan termal",
+          "en": "Thermohygrometer · Thermal imaging",
+          "ar": "مقياس الحرارة والرطوبة · التصوير الحراري",
+          "zh": "温湿度计 · 热成像"
+        }
+      }
+    },
+    {
+      "collection": "equipment",
+      "slug": "",
+      "data": {
+        "icon": "zap",
+        "name": {
+          "id": "Electrical Measurement",
+          "en": "Electrical Measurement",
+          "ar": "القياسات الكهربائية",
+          "zh": "电气测量"
+        },
+        "detail": {
+          "id": "Kategori instrumen untuk evaluasi parameter kelistrikan sesuai ruang lingkup pengujian.",
+          "en": "Instrument categories for assessing electrical parameters within the agreed test scope.",
+          "ar": "فئات أدوات لتقييم المعايير الكهربائية ضمن نطاق الاختبار المتفق عليه.",
+          "zh": "用于在约定测试范围内评估电气参数的仪器类别。"
+        },
+        "examples": {
+          "id": "Power analyzer · Multimeter",
+          "en": "Power analyzer · Multimeter",
+          "ar": "محلل قدرة كهربائية · مقياس متعدد",
+          "zh": "功率分析仪 · 万用表"
+        }
+      }
+    },
+    {
+      "collection": "equipment",
+      "slug": "",
+      "data": {
+        "icon": "audio-lines",
+        "name": {
+          "id": "Environmental Measurement",
+          "en": "Environmental Measurement",
+          "ar": "القياسات البيئية",
+          "zh": "环境测量"
+        },
+        "detail": {
+          "id": "Evaluasi kondisi lingkungan kerja dan respons peralatan terhadap parameter operasi.",
+          "en": "Assessment of working environments and equipment response to operating parameters.",
+          "ar": "تقييم بيئات العمل واستجابة المعدات لمعايير التشغيل.",
+          "zh": "评估工作环境及设备对运行参数的响应。"
+        },
+        "examples": {
+          "id": "Sound level meter · Vibration meter",
+          "en": "Sound level meter · Vibration meter",
+          "ar": "مقياس مستوى الصوت · مقياس الاهتزاز",
+          "zh": "声级计 · 振动计"
+        }
+      }
+    },
+    {
+      "collection": "equipment",
+      "slug": "",
+      "data": {
+        "icon": "scan-line",
+        "name": {
+          "id": "Documentation & Tracking",
+          "en": "Documentation & Tracking",
+          "ar": "التوثيق والمتابعة",
+          "zh": "记录与跟踪"
+        },
+        "detail": {
+          "id": "Pencatatan terstruktur untuk pelacakan temuan, tindak lanjut, dan hasil verifikasi.",
+          "en": "Structured records for tracking findings, follow-up actions, and verification results.",
+          "ar": "سجلات منظمة لتتبع الملاحظات وإجراءات المتابعة ونتائج التحقق.",
+          "zh": "以结构化记录跟踪问题、后续行动及验证结果。"
+        },
+        "examples": {
+          "id": "Checklist digital · Register isu",
+          "en": "Digital checklists · Issue registers",
+          "ar": "قوائم تحقق رقمية · سجلات المسائل",
+          "zh": "电子检查清单 · 问题登记表"
+        }
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "",
+      "data": {
+        "home": {
+          "seoTitle": {
+            "id": "Jasa MEP di Jabodetabek & Batam",
+            "en": "MEP Services in Jabodetabek & Batam",
+            "ar": "خدمات أنظمة MEP في جابوديتابيك وباتام",
+            "zh": "雅加达都市圈与巴淡岛 MEP 服务"
+          },
+          "seoDescription": {
+            "id": "Jasa inspeksi, testing, commissioning, dan assessment MEP untuk proyek di Jabodetabek dan Batam. Diskusikan kebutuhan fasilitas Anda dengan Green Ridge Technics.",
+            "en": "MEP inspection, testing, commissioning, and assessment for projects in Jabodetabek and Batam. Discuss your facility requirements with Green Ridge Technics.",
+            "ar": "خدمات فحص واختبار وتشغيل وتقييم أنظمة MEP للمشروعات في جابوديتابيك وباتام. ناقشوا متطلبات منشأتكم مع Green Ridge Technics.",
+            "zh": "为雅加达都市圈与巴淡岛项目提供 MEP 检验、测试、调试与评估服务。与 Green Ridge Technics 讨论设施需求。"
+          }
+        },
+        "about": {
+          "eyebrow": {
+            "id": "TENTANG GREEN RIDGE",
+            "en": "ABOUT GREEN RIDGE",
+            "ar": "عن Green Ridge",
+            "zh": "关于 GREEN RIDGE"
+          },
+          "title": {
+            "id": "Mitra tepercaya untuk sistem MEP Anda.",
+            "en": "Your trusted partner for MEP systems.",
+            "ar": "شريككم الموثوق لأنظمة الميكانيكا والكهرباء والسباكة.",
+            "zh": "您值得信赖的机电与给排水系统合作伙伴。"
+          },
+          "description": {
+            "id": "Kami berkomitmen menjadi mitra bisnis tepercaya Anda, menghadirkan solusi yang andal dan nilai berkelanjutan bagi setiap proyek yang kami kerjakan.",
+            "en": "We are committed to being your trusted business partner, delivering reliable solutions and lasting value to every project we undertake.",
+            "ar": "نلتزم بأن نكون شريك أعمالكم الموثوق، ونقدم حلولاً يعتمد عليها وقيمة مستدامة لكل مشروع نتولاه.",
+            "zh": "我们致力于成为您值得信赖的业务伙伴，为承接的每个项目提供可靠的解决方案和长久价值。"
+          }
+        },
+        "services": {
+          "eyebrow": {
+            "id": "KEAHLIAN KAMI",
+            "en": "OUR EXPERTISE",
+            "ar": "خبراتنا",
+            "zh": "我们的专业领域"
+          },
+          "title": {
+            "id": "Jasa MEP: Manajemen, Inspeksi, Testing & Commissioning",
+            "en": "MEP Management, Inspection, Testing & Commissioning",
+            "ar": "إدارة وفحص واختبار وتشغيل أنظمة MEP",
+            "zh": "MEP 管理、检验、测试与调试"
+          },
+          "description": {
+            "id": "Jasa inspeksi, testing, commissioning, dan assessment MEP untuk proyek di Jabodetabek dan Batam. Diskusikan kebutuhan fasilitas Anda dengan Green Ridge Technics.",
+            "en": "MEP inspection, testing, commissioning, and assessment for projects in Jabodetabek and Batam. Discuss your facility requirements with Green Ridge Technics.",
+            "ar": "خدمات فحص واختبار وتشغيل وتقييم أنظمة MEP للمشروعات في جابوديتابيك وباتام. ناقشوا متطلبات منشأتكم مع Green Ridge Technics.",
+            "zh": "为雅加达都市圈与巴淡岛项目提供 MEP 检验、测试、调试与评估服务。与 Green Ridge Technics 讨论设施需求。"
+          }
+        },
+        "insights": {
+          "eyebrow": {
+            "id": "CATATAN GREEN RIDGE",
+            "en": "THE GREEN RIDGE JOURNAL",
+            "ar": "مجلة GREEN RIDGE",
+            "zh": "GREEN RIDGE 专栏"
+          },
+          "title": {
+            "id": "Perspektif baru.\nKeputusan lebih baik.",
+            "en": "Fresh perspectives.\nBetter decisions.",
+            "ar": "آفاق جديدة.\nقرارات أفضل.",
+            "zh": "全新视角。\n更好决策。"
+          },
+          "description": {
+            "id": "Ide dan pengetahuan seputar commissioning, kinerja sistem, dan masa depan fasilitas yang lebih efisien.",
+            "en": "Ideas and knowledge on commissioning, system performance, and a more efficient future for facilities.",
+            "ar": "أفكار ومعارف حول التكليف بالتشغيل وأداء الأنظمة ومستقبل مرافق أكثر كفاءة.",
+            "zh": "分享有关调试、系统性能及更高效设施未来的想法与知识。"
+          }
+        },
+        "gallery": {
+          "eyebrow": {
+            "id": "DI BALIK SISTEM",
+            "en": "BEHIND THE SYSTEMS",
+            "ar": "خلف الأنظمة",
+            "zh": "走进系统背后"
+          },
+          "title": {
+            "id": "Melihat lebih dekat.\nMemahami lebih dalam.",
+            "en": "A closer look.\nA deeper understanding.",
+            "ar": "نظرة أقرب.\nفهم أعمق.",
+            "zh": "近距离观察。\n更深入理解。"
+          },
+          "description": {
+            "id": "Mengenal lebih dekat lingkungan teknis dan bidang keahlian rekayasa Green Ridge Technics.",
+            "en": "A closer look at technical environments and the engineering disciplines of Green Ridge Technics.",
+            "ar": "نظرة أقرب على البيئات التقنية والتخصصات الهندسية لدى Green Ridge Technics.",
+            "zh": "深入了解技术环境与 Green Ridge Technics 的工程专业领域。"
+          }
+        },
+        "tools": {
+          "eyebrow": {
+            "id": "PERALATAN & TEKNOLOGI",
+            "en": "EQUIPMENT & TECHNOLOGY",
+            "ar": "المعدات والتقنيات",
+            "zh": "设备与技术"
+          },
+          "title": {
+            "id": "Pengukuran yang tepat.\nKeputusan yang terarah.",
+            "en": "The right measurements.\nWell-informed decisions.",
+            "ar": "قياسات دقيقة.\nقرارات مبنية على المعرفة.",
+            "zh": "准确测量。\n明智决策。"
+          },
+          "description": {
+            "id": "Kenali kategori instrumen yang mendukung pengujian dan verifikasi kinerja fasilitas.",
+            "en": "Explore instrument categories that support facility performance testing and verification.",
+            "ar": "تعرفوا على فئات الأدوات التي تدعم اختبار أداء المرافق والتحقق منه.",
+            "zh": "了解支持设施性能测试和验证的仪器类别。"
+          }
+        },
+        "certifications": {
+          "eyebrow": {
+            "id": "KUALITAS & KOMPETENSI",
+            "en": "QUALITY & COMPETENCE",
+            "ar": "الجودة والكفاءة",
+            "zh": "质量与能力"
+          },
+          "title": {
+            "id": "Mutu & Kompetensi untuk Layanan MEP",
+            "en": "Quality & Competency for MEP Services",
+            "ar": "الجودة والكفاءة لخدمات MEP",
+            "zh": "MEP 服务质量与专业能力"
+          },
+          "description": {
+            "id": "Kebutuhan dokumentasi, kompetensi personel, dan ketertelusuran pengujian untuk inspeksi, testing, dan commissioning MEP. Diskusikan persyaratan evaluasi penyedia jasa untuk proyek Anda.",
+            "en": "Documentation, personnel competency, and test traceability requirements for MEP inspection, testing, and commissioning. Discuss the supplier evaluation requirements for your project.",
+            "ar": "متطلبات الوثائق وكفاءة العاملين وقابلية تتبع الاختبارات لخدمات فحص واختبار وتشغيل MEP. ناقشوا متطلبات تقييم مقدم الخدمة لمشروعكم.",
+            "zh": "了解 MEP 检验、测试与调试的文件、人员能力及测试可追溯性要求，并讨论项目供应商评估需求。"
+          }
+        },
+        "careers": {
+          "eyebrow": {
+            "id": "KARIR DI GREEN RIDGE",
+            "en": "CAREERS AT GREEN RIDGE",
+            "ar": "العمل في GREEN RIDGE",
+            "zh": "加入 GREEN RIDGE"
+          },
+          "title": {
+            "id": "Bangun keahlian.\nBeri dampak nyata.",
+            "en": "Build your expertise.\nMake a real difference.",
+            "ar": "طوروا خبراتكم.\nواصنعوا أثراً حقيقياً.",
+            "zh": "提升专业能力。\n创造实际价值。"
+          },
+          "description": {
+            "id": "Untuk mereka yang ingin memahami cara kerja sistem, memperhatikan detail, dan tumbuh bersama tim.",
+            "en": "For people who want to understand how systems work, care about the details, and grow with a team.",
+            "ar": "لمن يرغبون في فهم آلية عمل الأنظمة، والاهتمام بالتفاصيل، والنمو مع الفريق.",
+            "zh": "欢迎希望理解系统运作、关注细节并与团队共同成长的人才。"
+          }
+        },
+        "contact": {
+          "eyebrow": {
+            "id": "MULAI PERCAKAPAN",
+            "en": "START A CONVERSATION",
+            "ar": "ابدأوا الحوار",
+            "zh": "开启交流"
+          },
+          "title": {
+            "id": "Proyek hebat dimulai\ndari percakapan.",
+            "en": "Great projects begin\nwith a conversation.",
+            "ar": "المشاريع المتميزة تبدأ\nبحوار.",
+            "zh": "出色项目始于\n一次交流。"
+          },
+          "description": {
+            "id": "Ceritakan kebutuhan fasilitas Anda. Mari susun langkah berikutnya bersama.",
+            "en": "Tell us what your facility needs. Let's work out the next steps together.",
+            "ar": "أخبرونا باحتياجات منشأتكم، ولنحدد الخطوات التالية معاً.",
+            "zh": "告诉我们您的设施需求，让我们共同制定下一步计划。"
+          }
+        },
+        "privacy": {
+          "eyebrow": {
+            "id": "INFORMASI WEBSITE",
+            "en": "WEBSITE INFORMATION",
+            "ar": "معلومات الموقع",
+            "zh": "网站信息"
+          },
+          "title": {
+            "id": "Privasi & penggunaan data.",
+            "en": "Privacy & data use.",
+            "ar": "الخصوصية واستخدام البيانات.",
+            "zh": "隐私与数据使用。"
+          },
+          "description": {
+            "id": "Bagaimana informasi ditangani di website ini.",
+            "en": "How information is handled on this website.",
+            "ar": "كيفية التعامل مع المعلومات على هذا الموقع.",
+            "zh": "本网站如何处理信息。"
+          }
+        }
+      }
+    }
+  ],
+  "mediaAlt": {
+    "/images/profile-about.png": {
+      "id": "Dokumentasi teknis dari profil perusahaan",
+      "en": "Technical documentation from the company profile",
+      "ar": "وثائق فنية من الملف التعريفي للشركة",
+      "zh": "公司简介中的技术文档"
+    },
+    "/images/data-center.jpg": {
+      "id": "Lorong server pada fasilitas data center modern",
+      "en": "Server aisle inside a modern data center",
+      "ar": "ممر خوادم داخل مركز بيانات حديث",
+      "zh": "现代数据中心内部的服务器通道"
+    },
+    "/images/building.jpg": {
+      "id": "Fasad kaca gedung komersial modern",
+      "en": "Glass facade of a modern commercial building",
+      "ar": "واجهة زجاجية لمبنى تجاري حديث",
+      "zh": "现代商业建筑的玻璃幕墙"
+    },
+    "/images/engineering.jpg": {
+      "id": "Pekerjaan teknis dan peralatan rekayasa",
+      "en": "Technical work and engineering equipment",
+      "ar": "أعمال فنية ومعدات هندسية",
+      "zh": "技术工作与工程设备"
+    },
+    "/images/industrial.jpg": {
+      "id": "Pipa dan menara proses pada fasilitas industri",
+      "en": "Process towers and pipework at an industrial facility",
+      "ar": "أبراج معالجة وأنابيب في منشأة صناعية",
+      "zh": "工业设施中的工艺塔与管道"
+    }
+  }
+}

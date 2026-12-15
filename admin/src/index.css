@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #172d26;
+  --color-forest: #183f32;
+  --color-forest-dark: #102d25;
+  --color-lime: #c9ef95;
+  --color-muted: #66746d;
+  --color-paper: #f8f9f5;
+  --color-line: #e2e7df;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", "Noto Sans SC", sans-serif;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(16 45 37 / 0.45);
+  }
+}

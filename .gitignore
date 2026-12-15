@@ -1,0 +1,12 @@
+node_modules/
+.env
+bin/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+# Built admin panel; the folder is kept so go:embed compiles.
+backend/web/dist/*
+!backend/web/dist/.gitkeep
+*.tsbuildinfo
+.DS_Store

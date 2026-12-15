@@ -1,0 +1,8 @@
+**/node_modules
+**/.env
+**/*.db
+**/*.db-*
+backend/data
+backend/web/dist/*
+!backend/web/dist/.gitkeep
+.git
