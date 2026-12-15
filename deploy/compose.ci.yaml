@@ -1,0 +1,48 @@
+# Installed root-owned at /etc/green-ridge-cms-ci/compose.yaml by deploy/setup-ci.sh.
+# Same project, service, volume and network as the manual deployment (compose.yaml),
+# so the existing database and images in green-ridge-cms_cms_data stay in use.
+# The image is always pulled by digest in ci-deploy.sh; Compose never pulls or builds.
+name: green-ridge-cms
+
+services:
+  cms:
+    image: ${APP_IMAGE:?Deployment script must supply APP_IMAGE}
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    env_file:
+      # Root-owned copy of /opt/green-ridge-cms/.env (mode 600).
+      - path: /etc/green-ridge-cms-ci/cms.env
+        required: true
+    environment:
+      CMS_DB_PATH: /data/cms.db
+      LOCAL_MEDIA_DIR: /data/media
+      TRUST_PROXY: "true"
+    volumes:
+      - cms_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [green-ridge]
+    # Shorter than the image's HEALTHCHECK so `up --wait` finishes quickly.
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/grt-cms", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  cms_data:
+
+networks:
+  green-ridge:
+    external: true
+    name: green-ridge_default

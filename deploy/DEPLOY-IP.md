@@ -12,6 +12,8 @@ Panduan ini menjalankan CMS di VPS yang sama dengan landing page, tanpa domain. 
 - Let's Encrypt hanya menerbitkan sertifikat untuk alamat IP yang berlaku 6 hari (profil `shortlived`). Caddy memperpanjangnya otomatis. Fitur ini butuh Caddy versi 2.10 atau lebih baru; konfigurasinya sudah diuji dengan Caddy 2.11.7.
 - Landing page belum membaca konten dari CMS. Langkah untuk menyambungkannya ada di bagian [Nanti: sambungkan landing page](#nanti-sambungkan-landing-page).
 
+> **Deploy otomatis:** panduan ini adalah deploy pertama yang dilakukan manual. Setelah CMS berjalan, pasang CI/CD dengan mengikuti [CI-CD.md](CI-CD.md). Sesudah itu, setiap push ke `main` di-deploy otomatis oleh GitHub Actions, dan environment CMS dibaca dari `/etc/green-ridge-cms-ci/cms.env`, bukan lagi dari `.env` di bawah.
+
 Semua perintah di bawah dijalankan sebagai user `deploy` di VPS, kecuali kalau disebut lain.
 
 ## 1. Ambil kode
@@ -116,7 +118,8 @@ sudo docker compose up -d --force-recreate --no-deps caddy
 
 | Tugas | Perintah (di `/opt/green-ridge-cms`) |
 |---|---|
-| Update ke versi terbaru | `git pull --ff-only && sudo docker compose up -d --build --wait` |
+| Update ke versi terbaru | Otomatis lewat GitHub Actions setelah [CI/CD](CI-CD.md) dipasang. Sebelum itu: `git pull --ff-only && sudo docker compose up -d --build --wait` |
+| Rollback atau restore database (setelah CI/CD) | Lihat [CI-CD.md](CI-CD.md#7-rollback-manual) |
 | Backup database dan gambar | `sudo sh deploy/backup.sh`, hasilnya di `backups/cms-<tanggal>.tar.gz` |
 | Unduh backup ke Mac (jalankan di Mac) | `scp -i ~/.ssh/green_ridge_vps 'deploy@187.124.139.202:/opt/green-ridge-cms/backups/cms-*.tar.gz' .` |
 | Lihat log | `sudo docker compose logs -f cms` |
@@ -124,6 +127,7 @@ sudo docker compose up -d --force-recreate --no-deps caddy
 
 - **Gambar hanya ada di VPS**, di dalam volume `green-ridge-cms_cms_data`. Simpan backup secara rutin di luar VPS.
 - **Jangan jalankan `docker compose down -v`**, karena perintah itu menghapus database dan semua gambar.
+- **Setelah CI/CD aktif**, jangan jalankan `docker compose up` di `/opt/green-ridge-cms`, karena perintah itu mengganti image dari CI dengan build lokal. Setiap langkah di bawah yang menyuruh mengubah `.env` lalu menjalankan `sudo docker compose up -d` dilakukan dengan cara di [CI-CD.md → Mengubah environment CMS](CI-CD.md#mengubah-environment-cms).
 
 ## Nanti: pindah ke domain `cms.greenridgetechnics.com`
 

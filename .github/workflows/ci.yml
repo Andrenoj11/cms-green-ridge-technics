@@ -1,0 +1,227 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 2 * * 1"
+
+permissions:
+  contents: read
+
+# Never interrupt an in-progress production deployment.
+concurrency:
+  group: grt-cms-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+
+      - name: gofmt
+        working-directory: backend
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "::error::Run gofmt on:"
+            echo "$unformatted"
+            exit 1
+          fi
+      - name: go vet
+        working-directory: backend
+        run: go vet ./...
+      - name: go test
+        working-directory: backend
+        run: go test ./...
+      - name: govulncheck
+        working-directory: backend
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+      - name: npm ci (admin)
+        working-directory: admin
+        run: npm ci
+      - name: npm audit (admin)
+        working-directory: admin
+        run: npm audit --audit-level=high
+      - name: Build admin panel
+        working-directory: admin
+        run: npm run build
+
+      - name: Lint deployment scripts
+        run: shellcheck deploy/*.sh
+      - name: Test deployment failure and recovery paths
+        run: >-
+          docker run --rm -e GRT_DEPLOY_TEST_CONTAINER=1
+          -v "$GITHUB_WORKSPACE:/workspace:ro"
+          node:22-bookworm-slim node /workspace/tests/ci-deploy.test.mjs
+      - name: Validate deployment Compose file
+        run: |
+          sudo install -d /etc/green-ridge-cms-ci
+          sudo touch /etc/green-ridge-cms-ci/cms.env
+          APP_IMAGE=grt-cms:ci docker compose --env-file /dev/null -p green-ridge-cms -f deploy/compose.ci.yaml config --quiet
+
+      - name: Build production Docker image
+        run: >-
+          docker build --pull
+          --label org.opencontainers.image.source=https://github.com/Andrenoj11/cms-green-ridge-technics
+          --label org.opencontainers.image.revision=${{ github.sha }}
+          -t grt-cms:ci .
+      - name: Test production container
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Same hardening as production: read-only root, tmpfs /tmp, no capabilities.
+          docker run -d --name grt-cms-ci -p 127.0.0.1:8080:8080 \
+            --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true \
+            -v grt-cms-ci-data:/data \
+            -e STORAGE_DRIVER=local \
+            -e CMS_PUBLIC_URL=http://localhost:8080 \
+            -e SECURE_COOKIES=false \
+            grt-cms:ci
+          wait_ready() {
+            for _ in {1..30}; do
+              if curl --fail --silent http://127.0.0.1:8080/healthz > /dev/null; then
+                return 0
+              fi
+              sleep 1
+            done
+            echo '::error::CMS did not become healthy'
+            return 1
+          }
+          expect_200() {
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:8080$1")
+            [ "$code" = 200 ] || { echo "::error::GET $1 returned $code"; return 1; }
+            echo "GET $1 -> 200"
+          }
+          wait_ready
+          expect_200 /healthz
+          expect_200 /
+          expect_200 /api/public/content
+          docker exec grt-cms-ci grt-cms healthcheck
+
+          # Seed the embedded landing page content (no -assets: image paths stay as-is).
+          docker exec grt-cms-ci grt-cms seed | tee /tmp/seed.log
+          grep -E '^Seeded and published [1-9][0-9]* entries\.$' /tmp/seed.log
+          # The same backup command the deployment script runs before switching images.
+          docker exec grt-cms-ci grt-cms backup /data/ci-backup.db
+
+          # Public content is cached in memory: restart, which also proves the data persists.
+          docker restart grt-cms-ci
+          wait_ready
+          expect_200 /api/public/content
+          curl --fail --silent http://127.0.0.1:8080/api/public/content \
+            | jq -e '.singletons.company.name == "Green Ridge Technics" and (.collections | length) > 0'
+
+      - name: Export tested image
+        if: github.repository == 'Andrenoj11/cms-green-ridge-technics' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: docker save grt-cms:ci | gzip > /tmp/grt-cms-image.tar.gz
+      - name: Store tested image for publishing
+        if: github.repository == 'Andrenoj11/cms-green-ridge-technics' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: production-image
+          path: /tmp/grt-cms-image.tar.gz
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+      - name: Container logs
+        if: failure()
+        run: docker logs grt-cms-ci || true
+      - name: Stop test container
+        if: always()
+        run: |
+          docker rm -f grt-cms-ci || true
+          docker volume rm grt-cms-ci-data || true
+
+  publish:
+    needs: verify
+    if: github.repository == 'Andrenoj11/cms-green-ridge-technics' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      packages: write
+    outputs:
+      digest: ${{ steps.publish.outputs.digest }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: production-image
+          path: /tmp/grt-cms-artifact
+      - name: Publish the tested image
+        id: publish
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+          COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repository=ghcr.io/andrenoj11/cms-green-ridge-technics
+          image="$repository:$COMMIT_SHA"
+          docker load -i /tmp/grt-cms-artifact/grt-cms-image.tar.gz
+          docker tag grt-cms:ci "$image"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+          docker push "$image"
+          reference=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image")
+          digest="${reference##*@}"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+          # shellcheck disable=SC2016 # backticks are Markdown, not a command
+          printf 'Published `%s@%s`\n' "$repository" "$digest" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove registry credentials
+        if: always()
+        run: docker logout ghcr.io
+
+  deploy:
+    needs: publish
+    if: vars.VPS_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: prod
+    permissions: {}
+    steps:
+      - name: Deploy by immutable image digest
+        env:
+          IMAGE_DIGEST: ${{ needs.publish.outputs.digest }}
+          VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_PORT: ${{ vars.VPS_PORT || '22' }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE_DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          [[ -n "$VPS_HOST" && -n "$VPS_SSH_KEY" && -n "$VPS_KNOWN_HOSTS" ]]
+          [[ "$VPS_PORT" =~ ^[0-9]+$ ]]
+          key_dir=$(mktemp -d)
+          trap 'rm -rf "$key_dir"' EXIT
+          printf '%s\n' "$VPS_SSH_KEY" > "$key_dir/key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$key_dir/known_hosts"
+          chmod 600 "$key_dir/key" "$key_dir/known_hosts"
+          printf '%s\n' "$IMAGE_DIGEST" | ssh -T \
+            -i "$key_dir/key" -p "$VPS_PORT" \
+            -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$key_dir/known_hosts" \
+            -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+            "grt-cms-ci@$VPS_HOST"
+      - name: Check public HTTPS
+        run: curl --fail --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors --max-time 20 -o /dev/null https://187.124.139.202/healthz

@@ -69,13 +69,15 @@ CMS_API_URL=http://localhost:8080 REVALIDATE_SECRET=<sama dengan CMS> npm start
 
 Lalu jalankan CMS dengan `REVALIDATE_URL=http://localhost:3000/api/revalidate REVALIDATE_SECRET=<secret>`.
 
-Test: `make test` (Go vet + test, typecheck admin).
+Test: `make test` (Go vet + test, typecheck admin). Di GitHub, workflow [CI/CD](.github/workflows/ci.yml) menjalankan pemeriksaan lengkap di setiap push dan pull request.
 
 ## Deploy ke VPS
 
 CMS berjalan di VPS yang sama dengan landing page dan bergabung ke jaringan Docker `green-ridge_default` milik landing page.
 
 > **Belum punya domain untuk CMS?** Ikuti [deploy/DEPLOY-IP.md](deploy/DEPLOY-IP.md). CMS bisa diakses lewat `https://<IP VPS>` dengan sertifikat Let's Encrypt, dan gambar disimpan di VPS tanpa perlu R2. Langkah di bawah ini untuk setup dengan domain dan R2.
+
+> **Deploy otomatis (CI/CD):** setelah deploy manual pertama, GitHub Actions bisa men-test, mem-publish image ke GHCR, dan men-deploy setiap push ke `main` ke VPS, lengkap dengan backup database dan rollback otomatis. Langkah setup, rollback, dan restore ada di [deploy/CI-CD.md](deploy/CI-CD.md).
 
 ### 1. Cloudflare R2
 
