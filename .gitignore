@@ -10,3 +10,4 @@ backend/web/dist/*
 !backend/web/dist/.gitkeep
 *.tsbuildinfo
 .DS_Store
+backups/

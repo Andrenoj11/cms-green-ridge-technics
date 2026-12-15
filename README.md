@@ -35,7 +35,7 @@ Konten disimpan sebagai JSON per entri dan divalidasi oleh **satu skema** di [ba
 
 ```
 backend/
-  cmd/grt-cms/          main: serve, seed, user create, backup, healthcheck
+  cmd/grt-cms/          main: serve, seed, user create, backup, media-rebase, healthcheck
   internal/schema/      model konten + validasi + fallback bahasa  ← ubah di sini untuk menambah field
   internal/api/         handler HTTP (auth, entri, media, pengguna, publik)
   internal/store/       query SQLite
@@ -74,6 +74,8 @@ Test: `make test` (Go vet + test, typecheck admin).
 ## Deploy ke VPS
 
 CMS berjalan di VPS yang sama dengan landing page dan bergabung ke jaringan Docker `green-ridge_default` milik landing page.
+
+> **Belum punya domain untuk CMS?** Ikuti [deploy/DEPLOY-IP.md](deploy/DEPLOY-IP.md). CMS bisa diakses lewat `https://<IP VPS>` dengan sertifikat Let's Encrypt, dan gambar disimpan di VPS tanpa perlu R2. Langkah di bawah ini untuk setup dengan domain dan R2.
 
 ### 1. Cloudflare R2
 
@@ -123,7 +125,8 @@ Tanpa `CMS_API_URL`, landing page tetap memakai konten bawaan di `lib/content.ts
 
 | Tugas | Perintah |
 |---|---|
-| Backup database (aman saat CMS berjalan) | `docker compose exec cms grt-cms backup /data/backup-$(date +%F).db` lalu `docker compose cp cms:/data/backup-….db .` |
+| Backup database dan gambar lokal (aman saat CMS berjalan) | `sudo sh deploy/backup.sh`, hasilnya di `backups/cms-<tanggal>.tar.gz` |
+| Pindah alamat gambar (misalnya dari IP ke domain) | `docker compose exec cms grt-cms media-rebase -from https://LAMA/files -to https://BARU/files`, lalu `docker compose restart cms` |
 | Tambah user lewat CLI | `docker compose exec -e CMS_NEW_PASSWORD='…' cms grt-cms user create -email nama@gr-tech.id -name "Nama" -role editor` |
 | Lihat log | `docker compose logs -f cms` |
 | Status sinkron ke website | Dashboard → kartu **Sinkron ke website** |

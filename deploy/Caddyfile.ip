@@ -1,0 +1,17 @@
+# Append this block to /opt/green-ridge/deploy/Caddyfile (the landing page's Caddy,
+# which owns ports 80 and 443). Let's Encrypt only issues IP-address certificates
+# with the 6-day "shortlived" profile; Caddy renews them automatically.
+# Requires Caddy 2.10 or newer.
+
+187.124.139.202 {
+	tls {
+		issuer acme {
+			profile shortlived
+		}
+	}
+	encode zstd gzip
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy cms:8080
+}

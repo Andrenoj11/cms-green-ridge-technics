@@ -44,7 +44,7 @@ func (s *Store) ListMedia(ctx context.Context, query string, limit, offset int) 
 	where, args := "", []any{}
 	if q := strings.TrimSpace(query); q != "" {
 		where = ` WHERE m.filename LIKE ? ESCAPE '\' OR m.alt LIKE ? ESCAPE '\'`
-		like := "%" + strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(q) + "%"
+		like := "%" + likeEscape(q) + "%"
 		args = append(args, like, like)
 	}
 	page := MediaPage{Items: []Media{}}
@@ -115,4 +115,38 @@ func (s *Store) UpdateMediaAlt(ctx context.Context, id int64, alt map[string]str
 func (s *Store) DeleteMedia(ctx context.Context, id int64) error {
 	_, err := s.DB.ExecContext(ctx, `DELETE FROM media WHERE id = ?`, id)
 	return err
+}
+
+// RebaseMediaURL replaces the URL prefix from with to in every media row and in
+// every draft and published entry, for moving images to a new address (for
+// example from https://<ip>/files/ to https://cms.<domain>/files/). Both
+// prefixes should end in "/" so that only whole path segments match.
+func (s *Store) RebaseMediaURL(ctx context.Context, from, to string) (media, entries int64, err error) {
+	tx, err := s.DB.BeginTx(ctx, nil)
+	if err != nil {
+		return 0, 0, err
+	}
+	defer tx.Rollback()
+	res, err := tx.ExecContext(ctx,
+		`UPDATE media SET url = ? || substr(url, ?) WHERE substr(url, 1, ?) = ?`,
+		to, len(from)+1, len(from), from)
+	if err != nil {
+		return 0, 0, err
+	}
+	media, _ = res.RowsAffected()
+	pattern := "%" + likeEscape(from) + "%"
+	res, err = tx.ExecContext(ctx,
+		`UPDATE entries SET draft = replace(draft, ?1, ?2), published = replace(published, ?1, ?2)
+		 WHERE draft LIKE ?3 ESCAPE '\' OR published LIKE ?3 ESCAPE '\'`,
+		from, to, pattern)
+	if err != nil {
+		return 0, 0, err
+	}
+	entries, _ = res.RowsAffected()
+	return media, entries, tx.Commit()
+}
+
+// likeEscape escapes the LIKE wildcards in s, for use with ESCAPE '\'.
+func likeEscape(s string) string {
+	return strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(s)
 }

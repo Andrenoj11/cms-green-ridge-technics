@@ -8,6 +8,8 @@
 //	                             import the landing page's current content and publish it
 //	grt-cms backup /data/backups/cms-2026-12-14.db
 //	                             write a consistent copy of the database (safe while running)
+//	grt-cms media-rebase -from https://1.2.3.4/files -to https://cms.example.com/files
+//	                             rewrite stored image URLs after the media address changes
 //	grt-cms healthcheck          exit 0 when the local server is healthy (for Docker)
 package main
 
@@ -86,10 +88,12 @@ func run(args []string) error {
 		return seedCmd(args)
 	case "backup":
 		return backupCmd(args)
+	case "media-rebase":
+		return mediaRebaseCmd(args)
 	case "healthcheck":
 		return healthcheck()
 	case "-h", "--help", "help":
-		fmt.Println("usage: grt-cms [serve | user create | seed | backup FILE | healthcheck]")
+		fmt.Println("usage: grt-cms [serve | user create | seed | backup FILE | media-rebase | healthcheck]")
 		return nil
 	}
 	return fmt.Errorf("unknown command %q", cmd)
@@ -268,6 +272,42 @@ func backupCmd(args []string) error {
 		return err
 	}
 	fmt.Println("Backup written to", args[0])
+	return nil
+}
+
+func mediaRebaseCmd(args []string) error {
+	fs := flag.NewFlagSet("media-rebase", flag.ContinueOnError)
+	from := fs.String("from", "", "old image base URL, e.g. https://1.2.3.4/files")
+	to := fs.String("to", "", "new image base URL, e.g. https://cms.example.com/files")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	clean := func(u string) string { return strings.TrimRight(strings.TrimSpace(u), "/") + "/" }
+	f, t := clean(*from), clean(*to)
+	for _, u := range []string{f, t} {
+		if !strings.HasPrefix(u, "https://") && !strings.HasPrefix(u, "http://") {
+			return errors.New("usage: grt-cms media-rebase -from https://OLD/files -to https://NEW/files")
+		}
+	}
+	if f == t {
+		return errors.New("-from and -to are the same")
+	}
+	ctx := context.Background()
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	database, err := db.Open(ctx, cfg.DatabasePath)
+	if err != nil {
+		return err
+	}
+	defer database.Close()
+	media, entries, err := store.New(database).RebaseMediaURL(ctx, f, t)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Updated %d media and %d entries from %s to %s\n", media, entries, f, t)
+	fmt.Println("Restart the server so the public content is rebuilt.")
 	return nil
 }
 
