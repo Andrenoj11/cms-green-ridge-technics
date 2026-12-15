@@ -187,21 +187,15 @@ var Definition = Schema{
 			},
 		},
 		{
-			Key: "careers", Label: "Pengaturan Karier", Kind: KindSingleton, Icon: "settings",
-			Description: "Tautan lamaran dan masa berlaku lowongan (untuk data JobPosting Google).",
-			Fields: []Field{
-				{Key: "applyUrl", Label: "Tautan lamaran", Type: String, Format: "url", Required: true},
-				{Key: "datePosted", Label: "Tanggal diposting", Type: Date, Required: true},
-				{Key: "validThrough", Label: "Berlaku sampai", Type: Date, Required: true},
-			},
-		},
-		{
 			Key: "jobs", Label: "Lowongan", Kind: KindCollection, Icon: "briefcase", HasSlug: true,
 			SlugHelp:    "Dipakai sebagai anchor: /id/careers#<slug>.",
 			TitleField:  "title",
-			Description: "Posisi terbuka di halaman Karier. Kosongkan (unpublish semua) untuk menampilkan \"belum ada lowongan\".",
+			Description: "Posisi terbuka di halaman Karier, masing-masing dengan tautan lamaran dan masa berlakunya sendiri. Kosongkan (unpublish semua) untuk menampilkan \"belum ada lowongan\".",
 			Fields: []Field{
 				{Key: "title", Label: "Nama posisi", Type: String, Required: true},
+				{Key: "applyUrl", Label: "Tautan lamaran", Type: String, Format: "url", Required: true, Help: "Formulir atau halaman lamaran khusus posisi ini. Tujuan tombol \"Lamar\"."},
+				{Key: "datePosted", Label: "Tanggal diposting", Type: Date, Required: true, Help: "Dipakai di data JobPosting Google."},
+				{Key: "validThrough", Label: "Berlaku sampai", Type: Date, Required: true, Help: "Hari terakhir lamaran diterima. Dipakai di data JobPosting Google."},
 				long("summary", "Ringkasan", true),
 				text("experience", "Pengalaman", true),
 				{Key: "monthsOfExperience", Label: "Pengalaman minimum (bulan)", Type: Number, Integer: true, Min: f(0), Max: f(600)},
