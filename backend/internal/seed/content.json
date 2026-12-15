@@ -871,19 +871,13 @@
       }
     },
     {
-      "collection": "careers",
-      "slug": "",
-      "data": {
-        "applyUrl": "https://bit.ly/KandidatJuniorComissioningEngineer_ProposalEngineer",
-        "datePosted": "2026-12-08",
-        "validThrough": "2027-02-06"
-      }
-    },
-    {
       "collection": "jobs",
       "slug": "proposal-engineer",
       "data": {
         "title": "Proposal Engineer",
+        "applyUrl": "https://bit.ly/KandidatJuniorComissioningEngineer_ProposalEngineer",
+        "datePosted": "2026-12-08",
+        "validThrough": "2027-02-06",
         "summary": {
           "id": "Mendukung penyusunan proposal engineering serta testing & commissioning.",
           "en": "Support engineering and testing & commissioning proposals.",
@@ -1026,6 +1020,9 @@
       "slug": "junior-commissioning-engineer",
       "data": {
         "title": "Junior Commissioning Engineer",
+        "applyUrl": "https://bit.ly/KandidatJuniorComissioningEngineer_ProposalEngineer",
+        "datePosted": "2026-12-08",
+        "validThrough": "2027-02-06",
         "summary": {
           "id": "Bangun karir di bidang Testing & Commissioning untuk sistem gedung.",
           "en": "Build your career in Testing & Commissioning for building systems.",

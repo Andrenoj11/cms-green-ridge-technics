@@ -24,7 +24,7 @@ Konten disimpan sebagai JSON per entri dan divalidasi oleh **satu skema** di [ba
 
 ## Fitur
 
-- **Konten yang bisa diedit:** Info Perusahaan, Beranda (foto hero + FAQ), Tentang Kami, Layanan, Insights, Pengaturan Karier, Lowongan, Galeri, Peralatan, serta Judul Halaman & SEO.
+- **Konten yang bisa diedit:** Info Perusahaan, Beranda (foto hero + FAQ), Tentang Kami, Layanan, Insights, Lowongan (tautan lamaran dan masa berlaku per posisi), Galeri, Peralatan, serta Judul Halaman & SEO.
 - **Empat bahasa:** ada tab ID / EN / AR (kanan-ke-kiri) / ZH. Teks Indonesia tampil sebagai acuan saat menerjemahkan, dan ada penanda jumlah teks yang belum diterjemahkan. Teks yang kosong di situs otomatis memakai versi Indonesia.
 - **Draft & publish:** Simpan draft tidak mengubah situs. Publish memvalidasi field wajib, lalu situs diperbarui dalam beberapa detik. Tersedia juga Unpublish, Batalkan perubahan, dan pengaturan urutan.
 - **Media:** upload dengan drag & drop. Gambar otomatis diperkecil (maks. 2400 px), dikompres, dan metadata EXIF/GPS-nya dihapus. Ada teks alt per bahasa. Gambar yang masih dipakai tidak bisa dihapus.
