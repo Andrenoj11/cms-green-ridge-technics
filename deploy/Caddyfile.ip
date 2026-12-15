@@ -2,6 +2,16 @@
 # which owns ports 80 and 443). Let's Encrypt only issues IP-address certificates
 # with the 6-day "shortlived" profile; Caddy renews them automatically.
 # Requires Caddy 2.10 or newer.
+#
+# The Caddyfile ALSO needs this global option as its very first block:
+#
+#   {
+#   	default_sni 187.124.139.202
+#   }
+#
+# Clients send no SNI for an IP address, and behind Docker's NAT Caddy cannot
+# tell which public IP was dialed, so without it the TLS handshake fails with
+# "tlsv1 alert internal error". See DEPLOY-IP.md step 4.
 
 187.124.139.202 {
 	tls {

@@ -9,7 +9,7 @@ Panduan ini menjalankan CMS di VPS yang sama dengan landing page, tanpa domain. 
 ## Cara kerjanya
 
 - Port 80 dan 443 di VPS sudah dipakai oleh Caddy milik landing page. Karena itu CMS **tidak membuka port sendiri**. Sebagai gantinya, satu blok tambahan di Caddyfile landing page meneruskan semua permintaan ke alamat IP itu ke container `cms`.
-- Let's Encrypt hanya menerbitkan sertifikat untuk alamat IP yang berlaku 6 hari (profil `shortlived`). Caddy memperpanjangnya otomatis. Fitur ini butuh Caddy versi 2.10 atau lebih baru; konfigurasinya sudah diuji dengan Caddy 2.11.7.
+- Let's Encrypt hanya menerbitkan sertifikat untuk alamat IP yang berlaku 6 hari (profil `shortlived`). Caddy memperpanjangnya otomatis. Fitur ini butuh Caddy versi 2.10 atau lebih baru, dan opsi global `default_sni` (lihat langkah 4). Konfigurasinya sudah diuji dengan Caddy 2.11.7.
 - Landing page belum membaca konten dari CMS. Langkah untuk menyambungkannya ada di bagian [Nanti: sambungkan landing page](#nanti-sambungkan-landing-page).
 
 > **Deploy otomatis:** panduan ini adalah deploy pertama yang dilakukan manual. Setelah CMS berjalan, pasang CI/CD dengan mengikuti [CI-CD.md](CI-CD.md). Sesudah itu, setiap push ke `main` di-deploy otomatis oleh GitHub Actions, dan environment CMS dibaca dari `/etc/green-ridge-cms-ci/cms.env`, bukan lagi dari `.env` di bawah.
@@ -74,35 +74,59 @@ sudo docker compose ps
 
 ## 4. Tambahkan blok CMS ke Caddy landing page
 
-Simpan cadangan Caddyfile, tambahkan blok CMS, lalu cek konfigurasinya sebelum dipakai:
+Caddyfile landing page perlu dua tambahan:
+
+- **Opsi global `default_sni 187.124.139.202` di paling atas file.** Browser tidak mengirim nama server (SNI) saat membuka alamat IP. Karena Caddy berjalan di dalam Docker, Caddy juga tidak tahu IP publik mana yang dituju. Tanpa opsi ini, sertifikat IP memang terbit, tapi koneksi gagal dengan `tlsv1 alert internal error`. Domain seperti `www.…` selalu mengirim SNI, jadi tidak terpengaruh.
+- **Blok situs dari [Caddyfile.ip](Caddyfile.ip) di paling bawah.**
+
+Semua perintah memakai path lengkap. Susun file baru dari cadangan, lalu validasi dengan image Caddy yang sedang dipakai (tanpa `docker compose pull`, supaya versinya tidak berubah):
 
 ```sh
-cd /opt/green-ridge
-cp deploy/Caddyfile ~/Caddyfile.sebelum-cms
-cat /opt/green-ridge-cms/deploy/Caddyfile.ip >> deploy/Caddyfile
-sudo docker compose pull caddy
-sudo docker run --rm -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
-  -e SITE_DOMAIN="$(grep '^SITE_DOMAIN=' .env | cut -d= -f2)" \
+cp /opt/green-ridge/deploy/Caddyfile ~/Caddyfile.sebelum-cms
+{ printf '{\n\tdefault_sni 187.124.139.202\n}\n\n'; cat ~/Caddyfile.sebelum-cms; cat /opt/green-ridge-cms/deploy/Caddyfile.ip; } > ~/Caddyfile.baru
+grep -c 187.124.139.202 ~/Caddyfile.baru      # harus 2
+sudo docker run --rm -v "$HOME/Caddyfile.baru:/etc/caddy/Caddyfile:ro" \
+  -e SITE_DOMAIN="$(grep '^SITE_DOMAIN=' /opt/green-ridge/.env | cut -d= -f2)" \
   caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
 
-Kalau hasilnya **`Valid configuration`**, pasang ulang Caddy:
+Kalau ini file landing page pertama yang punya blok global, pastikan `~/Caddyfile.sebelum-cms` belum diawali `{`. Opsi global hanya boleh ada di satu blok paling atas.
+
+Kalau hasilnya **`Valid configuration`**, pasang file baru lalu muat ulang Caddy:
 
 ```sh
-sudo docker compose up -d --force-recreate --no-deps caddy
-sudo docker compose logs --tail=80 caddy | grep -i -E 'certificate obtained|error'
+cat ~/Caddyfile.baru > /opt/green-ridge/deploy/Caddyfile
+sudo docker exec green-ridge-caddy-1 grep -c 187.124.139.202 /etc/caddy/Caddyfile
 ```
 
-Landing page bisa terputus 1–2 detik saat Caddy dipasang ulang. Di log harus ada baris `certificate obtained successfully` untuk `187.124.139.202`.
+- **Kalau hasilnya `2`**, Caddy sudah melihat file baru. Reload tanpa downtime:
+  ```sh
+  sudo docker exec green-ridge-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+  ```
+- **Kalau hasilnya `0`**, Caddyfile dipasang ke container sebagai satu file, dan container masih memegang versi lama dari sebelum file itu diganti (misalnya oleh `git pull`). Buat ulang container Caddy. Landing page bisa terputus 1–2 detik:
+  ```sh
+  cd /opt/green-ridge && sudo docker compose up -d --force-recreate --no-deps caddy
+  ```
 
-**Kalau ada masalah**, kembalikan Caddyfile lama:
+Lalu cek:
 
 ```sh
-cp ~/Caddyfile.sebelum-cms deploy/Caddyfile
-sudo docker compose up -d --force-recreate --no-deps caddy
+sleep 30
+sudo docker logs --since 3m green-ridge-caddy-1 2>&1 | grep -iE 'certificate obtained|"level":"error"'
+curl -sS -o /dev/null -w 'CMS: %{http_code}\n' https://187.124.139.202/healthz
+curl -sS -o /dev/null -w 'Landing: %{http_code}\n' https://www.greenridgetechnics.com/id
 ```
 
-> Blok ini baru ada di VPS, belum di repo landing page. Masukkan blok yang sama ke `deploy/Caddyfile` saat perubahan landing page di-commit. Kalau tidak, `git pull` di `/opt/green-ridge` bisa menolak karena ada perubahan lokal.
+Hasil yang benar: `certificate obtained successfully` untuk `187.124.139.202`, `CMS: 200`, dan `Landing: 200`.
+
+**Kalau ada masalah**, kembalikan Caddyfile lama dengan cara yang sama (reload, atau recreate kalau perlu):
+
+```sh
+cat ~/Caddyfile.sebelum-cms > /opt/green-ridge/deploy/Caddyfile
+sudo docker exec green-ridge-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+```
+
+> Perubahan ini baru ada di VPS, belum di repo landing page. Masukkan blok global dan blok CMS yang sama ke `deploy/Caddyfile` saat perubahan landing page di-commit. Kalau tidak, `git pull` di `/opt/green-ridge` bisa menolak karena ada perubahan lokal, atau malah menghapus konfigurasi CMS.
 
 ## 5. Login pertama
 
@@ -132,7 +156,7 @@ sudo docker compose up -d --force-recreate --no-deps caddy
 ## Nanti: pindah ke domain `cms.greenridgetechnics.com`
 
 1. Buat record DNS `A` untuk `cms` yang mengarah ke `187.124.139.202`.
-2. Di `/opt/green-ridge/deploy/Caddyfile`, ganti baris `187.124.139.202 {` menjadi `cms.{$SITE_DOMAIN} {`. Blok `tls { … }` di bawahnya boleh dihapus. Lalu pasang ulang Caddy seperti di langkah 4.
+2. Di `/opt/green-ridge/deploy/Caddyfile`, ganti baris `187.124.139.202 {` menjadi `cms.{$SITE_DOMAIN} {`. Blok `tls { … }` di bawahnya dan blok global `default_sni` di paling atas boleh dihapus. Lalu muat ulang Caddy seperti di langkah 4.
 3. Ubah `CMS_PUBLIC_URL=https://cms.greenridgetechnics.com` di `.env`.
 4. Perbarui URL gambar yang sudah tersimpan:
    ```sh
