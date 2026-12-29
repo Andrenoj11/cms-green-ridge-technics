@@ -2,8 +2,10 @@ package seed
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/gr-tech/grt-cms/internal/db"
@@ -127,5 +129,44 @@ func TestImportRejectsMistakesBeforeChanging(t *testing.T) {
 		if n, _ := st.CountEntries(ctx); n != before || *uploads != 0 {
 			t.Errorf("%s: changed the database", name)
 		}
+	}
+}
+
+func TestImportDevelopmentOnly(t *testing.T) {
+	ctx := context.Background()
+	st, opt, _, save := importSetup(t, importJSON)
+	production := func() (out []string) {
+		all, _ := st.AllEntries(ctx)
+		for _, e := range all {
+			if data, slug, ok := e.PublishedData(); ok {
+				raw, _ := json.Marshal(data)
+				out = append(out, e.Collection+slug+string(raw))
+			}
+		}
+		return out
+	}
+	before := production()
+	opt.Dev = true
+	if err := Import(ctx, st, save, opt); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(before, production()) {
+		t.Error("the import changed production")
+	}
+	dev := map[string]string{}
+	for _, key := range []string{"credentials", "gallery"} {
+		c, _ := schema.Find(key)
+		list, _ := st.ListEntries(ctx, key)
+		for _, e := range list {
+			dev[schema.Title(c, e.Data)] = e.DevStatus
+		}
+	}
+	for title, want := range map[string]string{"SBU": "published", "SKK": "draft", "Foto baru": "published", "Infrastruktur digital": "draft"} {
+		if dev[title] != want {
+			t.Errorf("%s: development status %q, want %q", title, dev[title], want)
+		}
+	}
+	if p, _ := st.Singleton(ctx, "profile"); !p.Pending || p.DevStatus != "published" {
+		t.Errorf("profile: %s %v", p.DevStatus, p.Pending)
 	}
 }

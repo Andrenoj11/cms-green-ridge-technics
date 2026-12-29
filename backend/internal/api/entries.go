@@ -3,6 +3,7 @@ package api
 import (
 	"errors"
 	"net/http"
+	"slices"
 	"time"
 
 	"github.com/gr-tech/grt-cms/internal/schema"
@@ -31,6 +32,8 @@ type entrySummary struct {
 	Title     string  `json:"title"`
 	Image     string  `json:"image"`
 	Status    string  `json:"status"`
+	DevStatus string  `json:"devStatus"`
+	Pending   bool    `json:"pending"`
 	Position  int     `json:"position"`
 	UpdatedAt string  `json:"updatedAt"`
 	UpdatedBy string  `json:"updatedBy"`
@@ -53,7 +56,7 @@ func (s *Server) listEntries(w http.ResponseWriter, r *http.Request, _ store.Use
 	for _, e := range entries {
 		out = append(out, entrySummary{
 			ID: e.ID, Slug: e.Slug, Title: schema.Title(c, e.Data), Image: schema.ImageOf(c, e.Data),
-			Status: e.Status, Position: e.Position, UpdatedAt: e.UpdatedAt, UpdatedBy: e.UpdatedBy, Published: e.PublishedAt,
+			Status: e.Status, DevStatus: e.DevStatus, Pending: e.Pending, Position: e.Position, UpdatedAt: e.UpdatedAt, UpdatedBy: e.UpdatedBy, Published: e.PublishedAt,
 			Expired: schema.Expired(c, e.Data, today),
 		})
 	}
@@ -182,8 +185,35 @@ func (s *Server) saveEntry(w http.ResponseWriter, r *http.Request, u store.User)
 	s.respondEntry(w, r, e.ID)
 }
 
+// Sites an entry can be published to. Production always includes development,
+// so the development site never falls behind.
+const (
+	development = "development"
+	production  = "production"
+	everywhere  = "all"
+)
+
+var siteNames = map[string]string{development: "Development", production: "Production", everywhere: "Development dan Production"}
+
+// targetOf reads ?target=, which must be one of allowed; the first is the default.
+func targetOf(w http.ResponseWriter, r *http.Request, allowed ...string) (string, bool) {
+	t := r.URL.Query().Get("target")
+	if t == "" {
+		return allowed[0], true
+	}
+	if !slices.Contains(allowed, t) {
+		fail(w, http.StatusBadRequest, "Tujuan publish tidak dikenal.")
+		return "", false
+	}
+	return t, true
+}
+
 // publishEntry publishes the request body when given, otherwise the stored draft.
 func (s *Server) publishEntry(w http.ResponseWriter, r *http.Request, u store.User) {
+	target, ok := targetOf(w, r, production, development)
+	if !ok {
+		return
+	}
 	e, c, ok := s.loadEntry(w, r)
 	if !ok {
 		return
@@ -199,7 +229,11 @@ func (s *Server) publishEntry(w http.ResponseWriter, r *http.Request, u store.Us
 		failFields(w, errs)
 		return
 	}
-	err := s.store.Publish(r.Context(), e.ID, slugFor(c, body.Slug), data, u.ID)
+	publish := s.store.Publish
+	if target == development {
+		publish = s.store.PublishDev
+	}
+	err := publish(r.Context(), e.ID, slugFor(c, body.Slug), data, u.ID)
 	if errors.Is(err, store.ErrConflict) {
 		failFields(w, schema.Errors{"slug": "Slug sudah dipakai entri lain."})
 		return
@@ -208,12 +242,16 @@ func (s *Server) publishEntry(w http.ResponseWriter, r *http.Request, u store.Us
 		internal(w, r, err)
 		return
 	}
-	s.store.Audit(r.Context(), &u, "entry.publish", c.Label+": "+titleOr(c, data, body.Slug), "")
-	s.contentChanged()
+	s.store.Audit(r.Context(), &u, "entry.publish", c.Label+": "+titleOr(c, data, body.Slug), siteNames[target])
+	s.contentChanged(target == production)
 	s.respondEntry(w, r, e.ID)
 }
 
 func (s *Server) unpublishEntry(w http.ResponseWriter, r *http.Request, u store.User) {
+	target, ok := targetOf(w, r, everywhere, production, development)
+	if !ok {
+		return
+	}
 	e, c, ok := s.loadEntry(w, r)
 	if !ok {
 		return
@@ -222,29 +260,51 @@ func (s *Server) unpublishEntry(w http.ResponseWriter, r *http.Request, u store.
 		fail(w, http.StatusBadRequest, "Konten tunggal tidak bisa di-unpublish.")
 		return
 	}
-	if err := s.store.Unpublish(r.Context(), e.ID, u.ID); err != nil {
-		internal(w, r, err)
-		return
+	if target != development {
+		if err := s.store.Unpublish(r.Context(), e.ID, u.ID); err != nil {
+			internal(w, r, err)
+			return
+		}
 	}
-	s.store.Audit(r.Context(), &u, "entry.unpublish", c.Label+": "+titleOr(c, e.Data, e.Slug), "")
-	s.contentChanged()
+	if target != production {
+		if err := s.store.UnpublishDev(r.Context(), e.ID, u.ID); err != nil {
+			internal(w, r, err)
+			return
+		}
+	}
+	s.store.Audit(r.Context(), &u, "entry.unpublish", c.Label+": "+titleOr(c, e.Data, e.Slug), siteNames[target])
+	s.contentChanged(target != development)
 	s.respondEntry(w, r, e.ID)
 }
 
+// discardDraft resets the draft to the version on the given site.
 func (s *Server) discardDraft(w http.ResponseWriter, r *http.Request, u store.User) {
+	target, ok := targetOf(w, r, production, development)
+	if !ok {
+		return
+	}
 	e, c, ok := s.loadEntry(w, r)
 	if !ok {
 		return
 	}
-	if e.Status != "changed" {
+	status := e.Status
+	if target == development {
+		status = e.DevStatus
+	}
+	if status != "changed" {
 		fail(w, http.StatusBadRequest, "Tidak ada perubahan draft untuk dibatalkan.")
 		return
 	}
-	if err := s.store.DiscardDraft(r.Context(), e.ID, u.ID); err != nil {
+	err := s.store.DiscardDraft(r.Context(), e.ID, target == development, u.ID)
+	if errors.Is(err, store.ErrConflict) {
+		fail(w, http.StatusConflict, "Slug versi sebelumnya sudah dipakai entri lain.")
+		return
+	}
+	if err != nil {
 		internal(w, r, err)
 		return
 	}
-	s.store.Audit(r.Context(), &u, "entry.discard", c.Label+": "+titleOr(c, e.Data, e.Slug), "")
+	s.store.Audit(r.Context(), &u, "entry.discard", c.Label+": "+titleOr(c, e.Data, e.Slug), siteNames[target])
 	s.respondEntry(w, r, e.ID)
 }
 
@@ -262,8 +322,8 @@ func (s *Server) deleteEntry(w http.ResponseWriter, r *http.Request, u store.Use
 		return
 	}
 	s.store.Audit(r.Context(), &u, "entry.delete", c.Label+": "+titleOr(c, e.Data, e.Slug), "")
-	if e.Status != "draft" {
-		s.contentChanged()
+	if e.Status != "draft" || e.DevStatus != "draft" {
+		s.contentChanged(e.Status != "draft")
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
@@ -290,8 +350,8 @@ func (s *Server) reorder(w http.ResponseWriter, r *http.Request, u store.User) {
 		internal(w, r, err)
 		return
 	}
-	s.store.Audit(r.Context(), &u, "entry.reorder", c.Label, "")
-	s.contentChanged()
+	s.store.Audit(r.Context(), &u, "entry.reorder", c.Label, siteNames[development])
+	s.contentChanged(false)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -314,8 +374,13 @@ func titleOr(c schema.Collection, data map[string]any, fallback string) string {
 	return c.Label
 }
 
-// contentChanged drops the cached public bundle and asks the landing page to refresh.
-func (s *Server) contentChanged() {
-	s.bundle.invalidate()
-	s.notify.Notify()
+// contentChanged drops the cached content and asks the development site to
+// refresh, and production too when it is affected.
+func (s *Server) contentChanged(production bool) {
+	s.devBundle.invalidate()
+	s.notifyDev.Notify()
+	if production {
+		s.bundle.invalidate()
+		s.notify.Notify()
+	}
 }

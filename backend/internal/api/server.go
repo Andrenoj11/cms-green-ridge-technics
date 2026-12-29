@@ -21,17 +21,20 @@ type Server struct {
 	cfg        config.Config
 	store      *store.Store
 	storage    storage.Storage
-	notify     *revalidate.Notifier
+	notify     *revalidate.Notifier // production
+	notifyDev  *revalidate.Notifier // development
 	admin      fs.FS
-	bundle     *bundleCache
+	bundle     *bundleCache // production
+	devBundle  *bundleCache // development
 	ipLimit    *limiter
 	emailLimit *limiter
 }
 
-func New(cfg config.Config, st *store.Store, sto storage.Storage, n *revalidate.Notifier, admin fs.FS) *Server {
+func New(cfg config.Config, st *store.Store, sto storage.Storage, n, dev *revalidate.Notifier, admin fs.FS) *Server {
 	return &Server{
-		cfg: cfg, store: st, storage: sto, notify: n, admin: admin,
+		cfg: cfg, store: st, storage: sto, notify: n, notifyDev: dev, admin: admin,
 		bundle:     &bundleCache{},
+		devBundle:  &bundleCache{},
 		ipLimit:    newLimiter(30, 15*time.Minute),
 		emailLimit: newLimiter(8, 15*time.Minute),
 	}
@@ -44,6 +47,8 @@ func (s *Server) Handler() http.Handler {
 
 	// Public, read-only content for the landing page.
 	mux.HandleFunc("GET /api/public/content", s.publicContent)
+	// The same for the development site; needs DEVELOPMENT_TOKEN.
+	mux.HandleFunc("GET /api/development/content", s.developmentContent)
 
 	mux.HandleFunc("POST /api/auth/login", s.login)
 	mux.HandleFunc("POST /api/auth/logout", s.logout)
@@ -63,6 +68,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/entries/{id}/unpublish", s.withUser(s.unpublishEntry))
 	mux.HandleFunc("POST /api/entries/{id}/discard", s.withUser(s.discardDraft))
 	mux.HandleFunc("DELETE /api/entries/{id}", s.withUser(s.deleteEntry))
+
+	mux.HandleFunc("GET /api/release", s.withUser(s.listPending))
+	mux.HandleFunc("POST /api/release", s.withUser(s.release))
 
 	mux.HandleFunc("GET /api/media", s.withUser(s.listMedia))
 	mux.HandleFunc("POST /api/media", s.withUser(s.uploadMedia))

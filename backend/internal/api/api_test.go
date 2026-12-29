@@ -37,7 +37,7 @@ func setup(t *testing.T) *env {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { database.Close() })
-	cfg := config.Config{StorageDriver: "local", LocalMediaDir: filepath.Join(dir, "media"), MediaPublicURL: "http://cms.test/files", MaxUploadBytes: 1 << 20, MaxImageWidth: 800}
+	cfg := config.Config{StorageDriver: "local", LocalMediaDir: filepath.Join(dir, "media"), MediaPublicURL: "http://cms.test/files", MaxUploadBytes: 1 << 20, MaxImageWidth: 800, DevToken: devToken}
 	cfg.SessionTTL, cfg.IdleTimeout = 3600e9, 3600e9
 	sto, err := storage.New(cfg)
 	if err != nil {
@@ -45,7 +45,7 @@ func setup(t *testing.T) *env {
 	}
 	st := store.New(database)
 	admin := fstest.MapFS{"index.html": {Data: []byte("<!doctype html><title>admin</title>")}}
-	s := New(cfg, st, sto, revalidate.New("", ""), admin)
+	s := New(cfg, st, sto, revalidate.New("", "", ""), revalidate.New("", "", ""), admin)
 	srv := httptest.NewServer(s.Handler())
 	t.Cleanup(srv.Close)
 	for _, u := range []struct{ email, role string }{{"admin@test.id", "admin"}, {"editor@test.id", "editor"}} {

@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Award,
   Briefcase, Building2, FileText, Gauge, History, Home, Images, Info, KeyRound, LayoutDashboard, LogOut, Menu,
-  Newspaper, Settings, UsersRound, Wrench, X, type LucideIcon,
+  Newspaper, Rocket, Settings, UsersRound, Wrench, X, type LucideIcon,
 } from "lucide-react";
 import { api, meQuery, schemaQuery } from "../lib/api";
 import { cn } from "../lib/utils";
@@ -67,7 +67,7 @@ export function AppShell() {
         </div>
       </div>
       <div className="flex-1 overflow-y-auto">
-        <div className="pt-3"><NavItem to="/" icon={LayoutDashboard} exact onClick={close}>Dashboard</NavItem></div>
+        <div className="pt-3"><NavItem to="/" icon={LayoutDashboard} exact onClick={close}>Dashboard</NavItem><NavItem to="/release" icon={Rocket} onClick={close}>Rilis ke Production</NavItem></div>
         <Section title="Halaman">
           {singletons.map(c => <NavItem key={c.key} to="/s/$collection" params={{ collection: c.key }} icon={collectionIcons[c.icon] ?? FileText} onClick={close}>{c.label}</NavItem>)}
         </Section>

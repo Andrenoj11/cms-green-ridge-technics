@@ -10,6 +10,7 @@ const labels: Record<string, string> = {
   "entry.save": "menyimpan draft",
   "entry.publish": "mempublish",
   "entry.unpublish": "menarik dari situs",
+  "entry.release": "merilis ke Production",
   "entry.discard": "membatalkan perubahan",
   "entry.delete": "menghapus",
   "entry.reorder": "mengubah urutan",
@@ -21,6 +22,7 @@ const labels: Record<string, string> = {
   "user.delete": "menghapus pengguna",
   "user.bootstrap": "membuat admin pertama",
   seed: "mengimpor konten awal",
+  import: "mengimpor",
 };
 export const actionLabel = (a: string) => labels[a] ?? a;
 

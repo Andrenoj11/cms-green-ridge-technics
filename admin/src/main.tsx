@@ -10,6 +10,7 @@ import { LoginPage } from "./routes/login";
 import { DashboardPage } from "./routes/dashboard";
 import { CollectionPage, EntryPage, SingletonPage } from "./routes/collection";
 import { MediaPage } from "./routes/media";
+import { ReleasePage } from "./routes/release";
 import { UsersPage } from "./routes/users";
 import { AuditPage } from "./routes/audit";
 import { AccountPage } from "./routes/account";
@@ -63,6 +64,7 @@ const routeTree = rootRoute.addChildren([
     createRoute({ getParentRoute: () => appRoute, path: "/c/$collection/$id", component: EntryPage }),
     createRoute({ getParentRoute: () => appRoute, path: "/s/$collection", component: SingletonPage }),
     createRoute({ getParentRoute: () => appRoute, path: "/media", component: MediaPage }),
+    createRoute({ getParentRoute: () => appRoute, path: "/release", component: ReleasePage }),
     createRoute({ getParentRoute: () => appRoute, path: "/users", beforeLoad: adminOnly, component: UsersPage }),
     createRoute({ getParentRoute: () => appRoute, path: "/audit", beforeLoad: adminOnly, component: AuditPage }),
     createRoute({ getParentRoute: () => appRoute, path: "/account", component: AccountPage }),

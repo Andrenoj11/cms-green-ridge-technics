@@ -34,10 +34,14 @@ func (s *Server) dashboard(w http.ResponseWriter, r *http.Request, u store.User)
 		stats[c.Key] = st
 		order = append(order, st)
 	}
+	pending := 0
 	for _, e := range entries {
 		st, ok := stats[e.Collection]
 		if !ok {
 			continue
+		}
+		if e.Pending {
+			pending++
 		}
 		st.Total++
 		switch e.Status {
@@ -58,9 +62,13 @@ func (s *Server) dashboard(w http.ResponseWriter, r *http.Request, u store.User)
 		Collections []*collectionStats `json:"collections"`
 		MediaCount  int                `json:"mediaCount"`
 		Storage     string             `json:"storage"`
+		Pending     int                `json:"pending"` // entries that differ between development and production
 		Revalidate  revalidate.Status  `json:"revalidate"`
+		Development revalidate.Status  `json:"development"`
+		DevEnabled  bool               `json:"developmentEnabled"`
 		Recent      []store.AuditEntry `json:"recent"`
-	}{Collections: order, MediaCount: media.Total, Storage: s.cfg.StorageDriver, Revalidate: s.notify.Status()}
+	}{Collections: order, MediaCount: media.Total, Storage: s.cfg.StorageDriver, Pending: pending,
+		Revalidate: s.notify.Status(), Development: s.notifyDev.Status(), DevEnabled: s.cfg.DevToken != ""}
 	if u.Role == "admin" {
 		if resp.Recent, err = s.store.ListAudit(r.Context(), 0, 8); err != nil {
 			internal(w, r, err)

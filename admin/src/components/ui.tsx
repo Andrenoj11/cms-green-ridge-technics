@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { CheckCircle2, Loader2, TriangleAlert, X } from "lucide-react";
-import { cn } from "../lib/utils";
+import type { EntryStatus } from "../lib/types";
+import { cn, statusInfo } from "../lib/utils";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "lime";
 const buttonStyles: Record<ButtonVariant, string> = {
@@ -77,6 +78,17 @@ const badgeTones = {
 };
 export function Badge({ tone = "gray", children, className }: { tone?: keyof typeof badgeTones; children: ReactNode; className?: string }) {
   return <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium", badgeTones[tone], className)}>{children}</span>;
+}
+
+/** Where an entry is live: one badge per site. */
+export function SiteBadges({ status, devStatus, className }: { status: EntryStatus; devStatus: EntryStatus; className?: string }) {
+  const dev = statusInfo[devStatus], live = statusInfo[status];
+  return (
+    <span className={cn("flex flex-wrap gap-1.5", className)}>
+      <Badge tone={dev.tone}>Development: {dev.label}</Badge>
+      <Badge tone={live.tone}>Production: {live.label}</Badge>
+    </span>
+  );
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {

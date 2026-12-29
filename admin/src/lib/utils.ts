@@ -26,9 +26,9 @@ export function slugify(s: string) {
 }
 
 export const statusInfo: Record<EntryStatus, { label: string; tone: "gray" | "green" | "amber" }> = {
-  draft: { label: "Draft", tone: "gray" },
+  draft: { label: "Belum tayang", tone: "gray" },
   published: { label: "Tayang", tone: "green" },
-  changed: { label: "Ada perubahan belum tayang", tone: "amber" },
+  changed: { label: "Berbeda dari draft", tone: "amber" },
 };
 
 export function emptyValue(field: Field, locales: string[]): unknown {

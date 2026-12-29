@@ -42,6 +42,7 @@ type ImportOptions struct {
 	Dir    string
 	DryRun bool
 	Force  bool
+	Dev    bool // change the development site only
 	Log    func(format string, v ...any)
 }
 
@@ -122,6 +123,11 @@ func Import(ctx context.Context, st *store.Store, save SaveFile, opt ImportOptio
 		return nil, nil
 	}
 
+	publish, site := st.Publish, "tayang"
+	if opt.Dev {
+		publish, site = st.PublishDev, "tayang di Development"
+	}
+
 	var steps []func() error
 	for _, item := range f.Entries {
 		c, ok := schema.Find(item.Collection)
@@ -149,7 +155,7 @@ func Import(ctx context.Context, st *store.Store, save SaveFile, opt ImportOptio
 			continue
 		}
 		steps = append(steps, func() error {
-			state := "tayang"
+			state := site
 			if item.Draft {
 				state = "draft"
 			}
@@ -165,7 +171,7 @@ func Import(ctx context.Context, st *store.Store, save SaveFile, opt ImportOptio
 			if err != nil || item.Draft {
 				return err
 			}
-			return st.Publish(ctx, e.ID, slug, data, 0)
+			return publish(ctx, e.ID, slug, data, 0)
 		})
 	}
 	for _, item := range f.Updates {
@@ -184,11 +190,14 @@ func Import(ctx context.Context, st *store.Store, save SaveFile, opt ImportOptio
 		}
 		// Unpublished edits by an editor stay unpublished: the change then joins their draft.
 		live := e.Status == "published"
+		if opt.Dev {
+			live = e.DevStatus == "published"
+		}
 		if _, err := prepare(c, merge(e.Data, item.Data), live, check); err != nil {
 			return fmt.Errorf("%s: %w", label, err)
 		}
 		steps = append(steps, func() error {
-			state := "tayang"
+			state := site
 			if !live {
 				state = "disimpan sebagai draft karena ada perubahan yang belum tayang"
 			}
@@ -201,7 +210,7 @@ func Import(ctx context.Context, st *store.Store, save SaveFile, opt ImportOptio
 				return fmt.Errorf("%s: %w", label, err)
 			}
 			if live {
-				return st.Publish(ctx, e.ID, e.Slug, data, 0)
+				return publish(ctx, e.ID, e.Slug, data, 0)
 			}
 			return st.SaveDraft(ctx, e.ID, e.Slug, data, 0)
 		})
@@ -215,15 +224,24 @@ func Import(ctx context.Context, st *store.Store, save SaveFile, opt ImportOptio
 		if err != nil {
 			return err
 		}
-		if e == nil || e.Status == "draft" {
+		if e == nil || (e.DevStatus == "draft" && (opt.Dev || e.Status == "draft")) {
 			continue
 		}
 		steps = append(steps, func() error {
-			opt.Log("turunkan %s: %s (tetap ada sebagai draft)", c.Key, item.Title)
+			if opt.Dev {
+				opt.Log("turunkan %s: %s (dari Development saja)", c.Key, item.Title)
+			} else {
+				opt.Log("turunkan %s: %s (tetap ada sebagai draft)", c.Key, item.Title)
+			}
 			if opt.DryRun {
 				return nil
 			}
-			return st.Unpublish(ctx, e.ID, 0)
+			if !opt.Dev {
+				if err := st.Unpublish(ctx, e.ID, 0); err != nil {
+					return err
+				}
+			}
+			return st.UnpublishDev(ctx, e.ID, 0)
 		})
 	}
 

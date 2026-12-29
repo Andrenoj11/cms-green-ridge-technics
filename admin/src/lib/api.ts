@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import type { AuditEntry, Dashboard, Entry, EntrySummary, Media, Schema, User } from "./types";
+import type { AuditEntry, Dashboard, Entry, EntrySummary, Media, PendingRelease, Schema, User } from "./types";
 
 export class ApiError extends Error {
   status: number;
@@ -55,6 +55,7 @@ export const qk = {
   singleton: (collection: string) => ["singleton", collection] as const,
   media: (q: string, type: MediaType) => ["media", type, q] as const,
   users: ["users"] as const,
+  release: ["release"] as const,
 };
 
 export const meQuery = queryOptions({
@@ -80,6 +81,7 @@ export const mediaQuery = (q: string, type: MediaType = "") => queryOptions({
   queryKey: qk.media(q, type),
   queryFn: () => api.get<{ items: Media[]; total: number }>(`/api/media?limit=200&type=${type}&q=${encodeURIComponent(q)}`),
 });
+export const releaseQuery = queryOptions({ queryKey: qk.release, queryFn: () => api.get<PendingRelease>("/api/release"), staleTime: 0 });
 export const usersQuery = queryOptions({ queryKey: qk.users, queryFn: () => api.get<User[]>("/api/users") });
 export const auditPage = (before: number) => api.get<AuditEntry[]>(`/api/audit?before=${before}`);
 

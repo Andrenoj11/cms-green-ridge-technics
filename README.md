@@ -26,7 +26,8 @@ Konten disimpan sebagai JSON per entri dan divalidasi oleh **satu skema** di [ba
 
 - **Konten yang bisa diedit:** Info Perusahaan, Beranda (foto hero + FAQ), Tentang Kami, Layanan, Insights, Lowongan (tautan lamaran dan masa berlaku per posisi), Galeri, Peralatan, Sertifikat & Legalitas, serta Judul Halaman & SEO.
 - **Empat bahasa:** ada tab ID / EN / AR (kanan-ke-kiri) / ZH. Teks Indonesia tampil sebagai acuan saat menerjemahkan, dan ada penanda jumlah teks yang belum diterjemahkan. Teks yang kosong di situs otomatis memakai versi Indonesia.
-- **Draft & publish:** Simpan draft tidak mengubah situs. Publish memvalidasi field wajib, lalu situs diperbarui dalam beberapa detik. Tersedia juga Unpublish, Batalkan perubahan, dan pengaturan urutan.
+- **Development dan Production:** Simpan draft tidak mengubah situs mana pun. **Publish ke Development** hanya mengubah landing page development (Vercel). **Publish ke Production** mengubah situs utama dan development. Keduanya memvalidasi field wajib. Entri bisa ditarik dari salah satu situs atau keduanya.
+- **Rilis ke Production:** daftar semua konten dan urutan yang berbeda antara kedua situs. Pilih yang sudah dicek, lalu rilis bersamaan. Mengubah urutan langsung berlaku di Development, dan baru berlaku di Production setelah dirilis.
 - **Media:** upload dengan drag & drop. Gambar otomatis diperkecil (maks. 2400 px), dikompres, dan metadata EXIF/GPS-nya dihapus. Ada teks alt per bahasa. Gambar yang masih dipakai tidak bisa dihapus.
 - **Sertifikat (PDF):** upload PDF, isi penerbit dan masa berlaku, lalu publish. Sertifikat yang kedaluwarsa otomatis hilang dari situs dan ditandai **Kedaluwarsa** di CMS. PDF milik entri draft tidak ikut di API publik.
 - **Pengguna & peran:** **Admin** bisa mengelola semua konten, pengguna, dan log. **Editor** bisa mengedit dan mempublish konten serta media. Tersedia log aktivitas (siapa mengubah apa, kapan).
@@ -145,4 +146,6 @@ Gambar di R2 tidak perlu di-backup terpisah karena R2 sudah redundan. Kalau mema
 
 ## API publik
 
-`GET /api/public/content` mengembalikan semua konten yang sudah dipublish dalam satu JSON (`singletons`, `collections`, `media` beserta alt-nya). Respons ini mendukung ETag dan `Cache-Control: max-age=60`. Draft tidak pernah ikut di respons ini.
+`GET /api/public/content` mengembalikan semua konten yang sudah dipublish dalam satu JSON (`singletons`, `collections`, `media` beserta alt-nya). Respons ini mendukung ETag dan `Cache-Control: max-age=60`. Draft dan konten yang baru ada di Development tidak pernah ikut di respons ini, tetapi alamat gambar yang diunggah tetap tercantum di `media`.
+
+`GET /api/development/content` mengembalikan format yang sama untuk landing page development. Wajib memakai header `Authorization: Bearer <DEVELOPMENT_TOKEN>`. Tanpa `DEVELOPMENT_TOKEN` di CMS, endpoint ini mati.
