@@ -36,6 +36,11 @@ type Config struct {
 	RevalidateURL    string
 	RevalidateSecret string
 
+	// The development site (Vercel). The token unlocks its content and is also
+	// sent when asking that site to refresh. Without a token it is switched off.
+	DevToken         string
+	DevRevalidateURL string
+
 	// Creates the first admin when the users table is empty.
 	BootstrapAdminEmail    string
 	BootstrapAdminPassword string
@@ -64,6 +69,8 @@ func Load() (Config, error) {
 		R2Endpoint:             env("R2_ENDPOINT", ""),
 		RevalidateURL:          env("REVALIDATE_URL", ""),
 		RevalidateSecret:       env("REVALIDATE_SECRET", ""),
+		DevToken:               env("DEVELOPMENT_TOKEN", ""),
+		DevRevalidateURL:       env("DEVELOPMENT_REVALIDATE_URL", ""),
 		BootstrapAdminEmail:    env("ADMIN_EMAIL", ""),
 		BootstrapAdminPassword: env("ADMIN_PASSWORD", ""),
 		BootstrapAdminName:     env("ADMIN_NAME", "Administrator"),
@@ -110,6 +117,12 @@ func Load() (Config, error) {
 	}
 	if c.RevalidateURL != "" && len(c.RevalidateSecret) < 16 {
 		return c, errors.New("REVALIDATE_SECRET must be at least 16 characters when REVALIDATE_URL is set")
+	}
+	if c.DevToken != "" && len(c.DevToken) < 32 {
+		return c, errors.New("DEVELOPMENT_TOKEN must be at least 32 characters")
+	}
+	if c.DevRevalidateURL != "" && c.DevToken == "" {
+		return c, errors.New("DEVELOPMENT_REVALIDATE_URL requires DEVELOPMENT_TOKEN")
 	}
 	return c, nil
 }

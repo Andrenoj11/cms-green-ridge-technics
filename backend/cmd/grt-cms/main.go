@@ -49,11 +49,12 @@ func main() {
 }
 
 type app struct {
-	cfg     config.Config
-	store   *store.Store
-	storage storage.Storage
-	notify  *revalidate.Notifier
-	server  *api.Server
+	cfg       config.Config
+	store     *store.Store
+	storage   storage.Storage
+	notify    *revalidate.Notifier
+	notifyDev *revalidate.Notifier
+	server    *api.Server
 }
 
 func setup(ctx context.Context) (*app, func(), error) {
@@ -71,8 +72,9 @@ func setup(ctx context.Context) (*app, func(), error) {
 		return nil, nil, err
 	}
 	st := store.New(database)
-	n := revalidate.New(cfg.RevalidateURL, cfg.RevalidateSecret)
-	return &app{cfg: cfg, store: st, storage: sto, notify: n, server: api.New(cfg, st, sto, n, web.Admin())},
+	n := revalidate.New("production", cfg.RevalidateURL, cfg.RevalidateSecret)
+	dev := revalidate.New("development", cfg.DevRevalidateURL, cfg.DevToken)
+	return &app{cfg: cfg, store: st, storage: sto, notify: n, notifyDev: dev, server: api.New(cfg, st, sto, n, dev, web.Admin())},
 		func() { database.Close() }, nil
 }
 
@@ -115,6 +117,7 @@ func serve() error {
 		return err
 	}
 	go a.notify.Run(ctx)
+	go a.notifyDev.Run(ctx)
 	go func() {
 		t := time.NewTicker(time.Hour)
 		defer t.Stop()
@@ -261,11 +264,12 @@ func importCmd(args []string) error {
 	dir := fs.String("dir", "", "folder with import.json and its files")
 	dry := fs.Bool("dry-run", false, "check everything and print the plan without changing anything")
 	force := fs.Bool("force", false, "run again even if this import was already done")
+	dev := fs.Bool("development", false, "change the development site only; production stays as it is")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if *dir == "" {
-		return errors.New("usage: grt-cms import -dir FOLDER [-dry-run] [-force]")
+		return errors.New("usage: grt-cms import -dir FOLDER [-development] [-dry-run] [-force]")
 	}
 	ctx := context.Background()
 	a, closeDB, err := setup(ctx)
@@ -274,10 +278,16 @@ func importCmd(args []string) error {
 	}
 	defer closeDB()
 	log := func(format string, v ...any) { fmt.Printf(format+"\n", v...) }
-	if err := seed.Import(ctx, a.store, a.saveFile, seed.ImportOptions{Dir: *dir, DryRun: *dry, Force: *force, Log: log}); err != nil {
+	if err := seed.Import(ctx, a.store, a.saveFile, seed.ImportOptions{Dir: *dir, DryRun: *dry, Force: *force, Dev: *dev, Log: log}); err != nil {
 		return err
 	}
-	if !*dry && a.cfg.RevalidateURL != "" {
+	if *dry {
+		return nil
+	}
+	if err := a.notifyDev.SendNow(ctx); err != nil {
+		fmt.Fprintln(os.Stderr, "warning: development site revalidation failed:", err)
+	}
+	if !*dev {
 		if err := a.notify.SendNow(ctx); err != nil {
 			fmt.Fprintln(os.Stderr, "warning: landing page revalidation failed:", err)
 		}

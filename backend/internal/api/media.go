@@ -190,7 +190,7 @@ func (s *Server) updateMedia(w http.ResponseWriter, r *http.Request, u store.Use
 		return
 	}
 	s.store.Audit(r.Context(), &u, "media.update", m.Filename, "")
-	s.contentChanged()
+	s.contentChanged(true) // alt texts are shared by both sites
 	writeJSON(w, http.StatusOK, m)
 }
 

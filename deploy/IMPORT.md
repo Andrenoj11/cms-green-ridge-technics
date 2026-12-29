@@ -43,6 +43,7 @@ Isi folder `import/company-profile-2026/` (hanya ada di Mac, tidak ikut ke Git k
 
 ## Perilaku
 
+- Dengan `-development`, impor hanya mengubah landing page development. Production tetap sama sampai kontennya dirilis lewat menu **Rilis ke Production**.
 - Semua isian dan file diperiksa lebih dulu. Kalau ada yang salah, tidak ada yang diubah.
 - Entri dengan slug atau judul yang sama dilewati.
 - Kalau sebuah entri punya perubahan yang belum dipublish, pembaruan ikut masuk ke draft itu dan tidak langsung tayang.

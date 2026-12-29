@@ -125,7 +125,7 @@ func (s *Store) DeleteMedia(ctx context.Context, id int64) error {
 }
 
 // RebaseMediaURL replaces the URL prefix from with to in every media row and in
-// every draft and published entry, for moving images to a new address (for
+// every draft, development and production entry, for moving images to a new address (for
 // example from https://<ip>/files/ to https://cms.<domain>/files/). Both
 // prefixes should end in "/" so that only whole path segments match.
 func (s *Store) RebaseMediaURL(ctx context.Context, from, to string) (media, entries int64, err error) {
@@ -143,8 +143,8 @@ func (s *Store) RebaseMediaURL(ctx context.Context, from, to string) (media, ent
 	media, _ = res.RowsAffected()
 	pattern := "%" + likeEscape(from) + "%"
 	res, err = tx.ExecContext(ctx,
-		`UPDATE entries SET draft = replace(draft, ?1, ?2), published = replace(published, ?1, ?2)
-		 WHERE draft LIKE ?3 ESCAPE '\' OR published LIKE ?3 ESCAPE '\'`,
+		`UPDATE entries SET draft = replace(draft, ?1, ?2), published = replace(published, ?1, ?2), dev = replace(dev, ?1, ?2)
+		 WHERE draft LIKE ?3 ESCAPE '\' OR published LIKE ?3 ESCAPE '\' OR dev LIKE ?3 ESCAPE '\'`,
 		from, to, pattern)
 	if err != nil {
 		return 0, 0, err

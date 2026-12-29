@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, ImageIcon, Plus } from "lucide-react";
 import { ApiError, api, entriesQuery, entryQuery, qk, schemaQuery, singletonQuery } from "../lib/api";
 import type { EntrySummary } from "../lib/types";
-import { formatDate, statusInfo } from "../lib/utils";
+import { formatDate } from "../lib/utils";
 import { EntryEditor } from "../components/entry-editor";
-import { Badge, Button, Card, ErrorState, PageHeader, Spinner, useToast } from "../components/ui";
+import { Badge, Button, Card, ErrorState, PageHeader, SiteBadges, Spinner, useToast } from "../components/ui";
 
 function useCollection(key: string) {
   const { data: schema } = useQuery(schemaQuery);
@@ -31,7 +31,10 @@ export function CollectionPage() {
       if (c?.prev) qc.setQueryData(qk.entries(key), c.prev);
       toast("error", e instanceof ApiError ? e.message : "Gagal mengubah urutan.");
     },
-    onSuccess: () => toast("success", "Urutan disimpan."),
+    onSuccess: () => {
+      toast("success", "Urutan disimpan di Development.");
+      void qc.invalidateQueries({ queryKey: qk.release });
+    },
   });
 
   if (!collection || collection.kind !== "collection") return <ErrorState error={new Error("Koleksi tidak ditemukan.")} />;
@@ -57,7 +60,6 @@ export function CollectionPage() {
         <Card>
           <ul className="divide-y divide-line">
             {q.data.map((e, i) => {
-              const st = statusInfo[e.status];
               const preview = /^https?:\/\//.test(e.image);
               return (
                 <li key={e.id} className="flex items-center gap-3 px-3 py-3 sm:px-4">
@@ -78,14 +80,14 @@ export function CollectionPage() {
                     </p>
                   </Link>
                   {e.expired && <Badge tone="red">Kedaluwarsa</Badge>}
-                  <Badge tone={st.tone} className="hidden sm:inline-flex">{st.label}</Badge>
+                  <SiteBadges status={e.status} devStatus={e.devStatus} className="hidden justify-end sm:flex" />
                 </li>
               );
             })}
           </ul>
         </Card>
       )}
-      {q.data && q.data.length > 1 && <p className="mt-3 text-xs text-muted">Urutan di sini sama dengan urutan tampil di website.</p>}
+      {q.data && q.data.length > 1 && <p className="mt-3 text-xs text-muted">Urutan ini langsung berlaku di Development. Untuk Production, terapkan lewat <Link to="/release" className="text-forest underline">Rilis ke Production</Link>.</p>}
     </div>
   );
 }

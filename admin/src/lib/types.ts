@@ -61,7 +61,12 @@ export interface Entry {
   slug: string;
   position: number;
   data: Data;
+  /** Draft compared with production. */
   status: EntryStatus;
+  /** Draft compared with the development site. */
+  devStatus: EntryStatus;
+  /** Development and production differ. */
+  pending: boolean;
   createdAt: string;
   updatedAt: string;
   publishedAt: string | null;
@@ -74,7 +79,12 @@ export interface EntrySummary {
   slug: string;
   title: string;
   image: string;
+  /** Draft compared with production. */
   status: EntryStatus;
+  /** Draft compared with the development site. */
+  devStatus: EntryStatus;
+  /** Development and production differ. */
+  pending: boolean;
   position: number;
   updatedAt: string;
   updatedBy: string;
@@ -105,11 +115,36 @@ export interface AuditEntry {
   createdAt: string;
 }
 
+export interface SyncStatus {
+  configured: boolean;
+  lastOk: string | null;
+  lastError: string;
+  lastTried: string | null;
+}
+
+export interface PendingEntry {
+  id: number;
+  collection: string;
+  label: string;
+  title: string;
+  image: string;
+  change: "new" | "changed" | "removed";
+  devAt: string | null;
+}
+
+export interface PendingRelease {
+  entries: PendingEntry[];
+  orders: { collection: string; label: string }[];
+}
+
 export interface Dashboard {
   collections: { key: string; total: number; published: number; draft: number; changed: number }[];
   mediaCount: number;
   storage: string;
-  revalidate: { configured: boolean; lastOk: string | null; lastError: string; lastTried: string | null };
+  pending: number;
+  revalidate: SyncStatus;
+  development: SyncStatus;
+  developmentEnabled: boolean;
   recent: AuditEntry[] | null;
 }
 

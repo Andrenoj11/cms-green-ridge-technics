@@ -3,9 +3,12 @@ package api
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
 	"net/http"
+	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -41,7 +44,8 @@ func (b *bundleCache) invalidate() {
 	b.mu.Unlock()
 }
 
-func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
+// buildBundle collects the content of the development or the production site.
+func (s *Server) buildBundle(ctx context.Context, dev bool) (Bundle, error) {
 	b := Bundle{
 		GeneratedAt: time.Now().UTC().Format(time.RFC3339),
 		Locales:     schema.Locales,
@@ -58,6 +62,9 @@ func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
 	if err != nil {
 		return b, err
 	}
+	if !dev {
+		sort.SliceStable(entries, func(i, j int) bool { return entries[i].LivePosition() < entries[j].LivePosition() })
+	}
 	liveFiles := map[string]bool{}
 	for _, e := range entries {
 		c, ok := schema.Find(e.Collection)
@@ -65,6 +72,9 @@ func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
 			continue
 		}
 		data, slug, live := e.PublishedData()
+		if dev {
+			data, slug, live = e.DevData()
+		}
 		if !live {
 			continue
 		}
@@ -108,17 +118,41 @@ func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
 }
 
 func (s *Server) publicContent(w http.ResponseWriter, r *http.Request) {
+	s.serveBundle(w, r, false)
+}
+
+// developmentContent may hold content that is not public yet, so it needs the token.
+func (s *Server) developmentContent(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	if s.cfg.DevToken == "" {
+		fail(w, http.StatusNotFound, "Konten development belum diaktifkan.")
+		return
+	}
+	token, _ := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+	got, want := sha256.Sum256([]byte(token)), sha256.Sum256([]byte(s.cfg.DevToken))
+	if subtle.ConstantTimeCompare(got[:], want[:]) != 1 {
+		fail(w, http.StatusUnauthorized, "Token tidak valid.")
+		return
+	}
+	s.serveBundle(w, r, true)
+}
+
+func (s *Server) serveBundle(w http.ResponseWriter, r *http.Request, dev bool) {
+	cache := s.bundle
+	if dev {
+		cache = s.devBundle
+	}
 	// CLI commands (seed, import) change content from another process and log it.
 	version, err := s.store.LastAuditID(r.Context())
 	if err != nil {
 		internal(w, r, err)
 		return
 	}
-	s.bundle.mu.Lock()
-	body, etag, cached := s.bundle.body, s.bundle.etag, s.bundle.version
-	s.bundle.mu.Unlock()
+	cache.mu.Lock()
+	body, etag, cached := cache.body, cache.etag, cache.version
+	cache.mu.Unlock()
 	if body == nil || cached != version {
-		b, err := s.buildBundle(r.Context())
+		b, err := s.buildBundle(r.Context(), dev)
 		if err != nil {
 			internal(w, r, err)
 			return
@@ -130,13 +164,15 @@ func (s *Server) publicContent(w http.ResponseWriter, r *http.Request) {
 		}
 		sum := sha256.Sum256(raw)
 		body, etag = raw, `"`+hex.EncodeToString(sum[:12])+`"`
-		s.bundle.mu.Lock()
-		s.bundle.body, s.bundle.etag, s.bundle.version = body, etag, version
-		s.bundle.mu.Unlock()
+		cache.mu.Lock()
+		cache.body, cache.etag, cache.version = body, etag, version
+		cache.mu.Unlock()
 	}
 	w.Header().Set("ETag", etag)
-	w.Header().Set("Cache-Control", "public, max-age=60, stale-while-revalidate=600")
-	w.Header().Set("Access-Control-Allow-Origin", "*")
+	if !dev {
+		w.Header().Set("Cache-Control", "public, max-age=60, stale-while-revalidate=600")
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+	}
 	if r.Header.Get("If-None-Match") == etag {
 		w.WriteHeader(http.StatusNotModified)
 		return

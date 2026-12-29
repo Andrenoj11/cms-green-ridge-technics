@@ -20,6 +20,7 @@ type Status struct {
 }
 
 type Notifier struct {
+	site        string // for the log
 	url, secret string
 	client      *http.Client
 	trigger     chan struct{}
@@ -27,9 +28,10 @@ type Notifier struct {
 	status      Status
 }
 
-func New(url, secret string) *Notifier {
+func New(site, url, secret string) *Notifier {
 	return &Notifier{
-		url: url, secret: secret,
+		site: site,
+		url:  url, secret: secret,
 		client:  &http.Client{Timeout: 15 * time.Second},
 		trigger: make(chan struct{}, 1),
 		status:  Status{Configured: url != ""},
@@ -102,9 +104,9 @@ func (n *Notifier) send(ctx context.Context) {
 	}
 	n.mu.Unlock()
 	if err != nil {
-		slog.Error("revalidate landing page", "err", err)
+		slog.Error("revalidate landing page", "site", n.site, "err", err)
 	} else {
-		slog.Info("landing page revalidated")
+		slog.Info("landing page revalidated", "site", n.site)
 	}
 }
 

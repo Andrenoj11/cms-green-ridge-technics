@@ -80,3 +80,35 @@ func TestJobApplyLinksMigration(t *testing.T) {
 		t.Errorf("careers row must be kept for rollbacks, count=%d err=%v", n, err)
 	}
 }
+
+// Sites that are live before 003 must look the same on both sites after it.
+func TestDevelopmentStartsAsProduction(t *testing.T) {
+	ctx := context.Background()
+	database, err := Open(ctx, filepath.Join(t.TempDir(), "cms.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer database.Close()
+	for _, q := range []string{
+		`ALTER TABLE entries DROP COLUMN dev`, `ALTER TABLE entries DROP COLUMN dev_slug`,
+		`ALTER TABLE entries DROP COLUMN dev_at`, `ALTER TABLE entries DROP COLUMN published_position`,
+		`DELETE FROM schema_migrations WHERE name = '003_development.sql'`,
+		`INSERT INTO entries (collection, slug, position, draft, published, published_slug, published_at, created_at, updated_at) VALUES
+			('articles', 'new-slug', 3, '{"a":2}', '{"a":1}', 'old-slug', 'then', 'now', 'now'),
+			('credentials', 'personal', 0, '{"secret":1}', NULL, NULL, NULL, 'now', 'now')`,
+	} {
+		if _, err := database.ExecContext(ctx, q); err != nil {
+			t.Fatalf("%s: %v", q, err)
+		}
+	}
+	if err := migrate(ctx, database); err != nil {
+		t.Fatal(err)
+	}
+	var same, hidden int
+	_ = database.QueryRowContext(ctx, `SELECT COUNT(*) FROM entries WHERE slug = 'new-slug' AND draft = '{"a":2}' AND published = '{"a":1}'
+		AND dev = published AND dev_slug = 'old-slug' AND dev_at = 'then' AND published_position = 3`).Scan(&same)
+	_ = database.QueryRowContext(ctx, `SELECT COUNT(*) FROM entries WHERE slug = 'personal' AND dev IS NULL AND published IS NULL`).Scan(&hidden)
+	if same != 1 || hidden != 1 {
+		t.Errorf("live entry copied: %d, draft kept hidden: %d", same, hidden)
+	}
+}
