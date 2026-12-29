@@ -24,18 +24,19 @@ Konten disimpan sebagai JSON per entri dan divalidasi oleh **satu skema** di [ba
 
 ## Fitur
 
-- **Konten yang bisa diedit:** Info Perusahaan, Beranda (foto hero + FAQ), Tentang Kami, Layanan, Insights, Lowongan (tautan lamaran dan masa berlaku per posisi), Galeri, Peralatan, serta Judul Halaman & SEO.
+- **Konten yang bisa diedit:** Info Perusahaan, Beranda (foto hero + FAQ), Tentang Kami, Layanan, Insights, Lowongan (tautan lamaran dan masa berlaku per posisi), Galeri, Peralatan, Sertifikat & Legalitas, serta Judul Halaman & SEO.
 - **Empat bahasa:** ada tab ID / EN / AR (kanan-ke-kiri) / ZH. Teks Indonesia tampil sebagai acuan saat menerjemahkan, dan ada penanda jumlah teks yang belum diterjemahkan. Teks yang kosong di situs otomatis memakai versi Indonesia.
 - **Draft & publish:** Simpan draft tidak mengubah situs. Publish memvalidasi field wajib, lalu situs diperbarui dalam beberapa detik. Tersedia juga Unpublish, Batalkan perubahan, dan pengaturan urutan.
 - **Media:** upload dengan drag & drop. Gambar otomatis diperkecil (maks. 2400 px), dikompres, dan metadata EXIF/GPS-nya dihapus. Ada teks alt per bahasa. Gambar yang masih dipakai tidak bisa dihapus.
+- **Sertifikat (PDF):** upload PDF, isi penerbit dan masa berlaku, lalu publish. Sertifikat yang kedaluwarsa otomatis hilang dari situs dan ditandai **Kedaluwarsa** di CMS. PDF milik entri draft tidak ikut di API publik.
 - **Pengguna & peran:** **Admin** bisa mengelola semua konten, pengguna, dan log. **Editor** bisa mengedit dan mempublish konten serta media. Tersedia log aktivitas (siapa mengubah apa, kapan).
-- **Keamanan:** Argon2id, rate limit login, proteksi CSRF (`http.CrossOriginProtection`), CSP ketat, upload hanya JPG/PNG/WebP/GIF (SVG ditolak), dan validasi semua input di server.
+- **Keamanan:** Argon2id, rate limit login, proteksi CSRF (`http.CrossOriginProtection`), CSP ketat, upload hanya JPG/PNG/WebP/GIF dan PDF tanpa skrip (SVG ditolak), dan validasi semua input di server.
 
 ## Struktur
 
 ```
 backend/
-  cmd/grt-cms/          main: serve, seed, user create, backup, media-rebase, healthcheck
+  cmd/grt-cms/          main: serve, seed, import, user create, backup, media-rebase, healthcheck
   internal/schema/      model konten + validasi + fallback bahasa  ← ubah di sini untuk menambah field
   internal/api/         handler HTTP (auth, entri, media, pengguna, publik)
   internal/store/       query SQLite
@@ -129,6 +130,7 @@ Tanpa `CMS_API_URL`, landing page tetap memakai konten bawaan di `lib/content.ts
 |---|---|
 | Backup database dan gambar lokal (aman saat CMS berjalan) | `sudo sh deploy/backup.sh`, hasilnya di `backups/cms-<tanggal>.tar.gz` |
 | Pindah alamat gambar (misalnya dari IP ke domain) | `docker compose exec cms grt-cms media-rebase -from https://LAMA/files -to https://BARU/files`, lalu `docker compose restart cms` |
+| Impor konten yang sudah disiapkan | Lihat [deploy/IMPORT.md](deploy/IMPORT.md) |
 | Tambah user lewat CLI | `docker compose exec -e CMS_NEW_PASSWORD='…' cms grt-cms user create -email nama@gr-tech.id -name "Nama" -role editor` |
 | Lihat log | `docker compose logs -f cms` |
 | Status sinkron ke website | Dashboard → kartu **Sinkron ke website** |

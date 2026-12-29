@@ -1,6 +1,7 @@
 package api
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -26,7 +27,7 @@ func (s *Server) listMedia(w http.ResponseWriter, r *http.Request, _ store.User)
 		limit = 60
 	}
 	offset, _ := strconv.Atoi(q.Get("offset"))
-	page, err := s.store.ListMedia(r.Context(), q.Get("q"), limit, max(offset, 0))
+	page, err := s.store.ListMedia(r.Context(), q.Get("q"), q.Get("type"), limit, max(offset, 0))
 	if err != nil {
 		internal(w, r, err)
 		return
@@ -43,7 +44,7 @@ func cleanName(filename string) string {
 		base = strings.Trim(base[:60], "-")
 	}
 	if base == "" {
-		base = "image"
+		base = "file"
 	}
 	return base
 }
@@ -54,10 +55,42 @@ type UserError struct{ Err error }
 func (e UserError) Error() string { return e.Err.Error() }
 func (e UserError) Unwrap() error { return e.Err }
 
-// SaveImage processes and stores an image, then records it in the media library.
-func (s *Server) SaveImage(ctx context.Context, input []byte, filename string, alt map[string]string, userID int64) (store.Media, error) {
-	img, err := imaging.Process(input, s.cfg.MaxImageWidth)
-	if err != nil {
+const pdfMime = "application/pdf"
+
+var pdfHeader = []byte("%PDF-")
+
+// checkPDF accepts complete PDF files that do not run scripts or programs when opened.
+func checkPDF(b []byte) error {
+	if !bytes.Contains(b[max(0, len(b)-2048):], []byte("%%EOF")) {
+		return errors.New("PDF rusak atau tidak lengkap")
+	}
+	for _, name := range []string{"/JavaScript", "/JS", "/Launch"} {
+		for rest := b; ; {
+			i := bytes.Index(rest, []byte(name))
+			if i < 0 {
+				break
+			}
+			rest = rest[i+len(name):]
+			// A longer name such as /JSomething, or random bytes in a compressed stream, is not a match.
+			if len(rest) > 0 && bytes.IndexByte([]byte(" \r\n\t(<[/"), rest[0]) >= 0 {
+				return errors.New("PDF berisi skrip atau perintah otomatis. Simpan ulang sebagai PDF biasa (Print → Save as PDF)")
+			}
+		}
+	}
+	return nil
+}
+
+// SaveMedia stores an uploaded image (resized and re-encoded) or PDF (unchanged)
+// and records it in the media library.
+func (s *Server) SaveMedia(ctx context.Context, input []byte, filename string, alt map[string]string, userID int64) (store.Media, error) {
+	var img imaging.Result
+	var err error
+	if bytes.HasPrefix(input, pdfHeader) {
+		if err := checkPDF(input); err != nil {
+			return store.Media{}, UserError{err}
+		}
+		img = imaging.Result{Data: input, Mime: pdfMime, Ext: "pdf"}
+	} else if img, err = imaging.Process(input, s.cfg.MaxImageWidth); err != nil {
 		return store.Media{}, UserError{err}
 	}
 	rnd := make([]byte, 6)
@@ -92,7 +125,7 @@ func (s *Server) uploadMedia(w http.ResponseWriter, r *http.Request, u store.Use
 			fail(w, http.StatusRequestEntityTooLarge, fmt.Sprintf("File maksimal %d MB.", s.cfg.MaxUploadBytes>>20))
 			return
 		}
-		fail(w, http.StatusBadRequest, "Pilih file gambar untuk diunggah.")
+		fail(w, http.StatusBadRequest, "Pilih file untuk diunggah.")
 		return
 	}
 	defer file.Close()
@@ -111,7 +144,7 @@ func (s *Server) uploadMedia(w http.ResponseWriter, r *http.Request, u store.Use
 			alt[loc] = v
 		}
 	}
-	m, err := s.SaveImage(r.Context(), data, header.Filename, alt, u.ID)
+	m, err := s.SaveMedia(r.Context(), data, header.Filename, alt, u.ID)
 	var userErr UserError
 	if errors.As(err, &userErr) {
 		fail(w, http.StatusUnprocessableEntity, userErr.Error())
@@ -192,7 +225,7 @@ func (s *Server) deleteMedia(w http.ResponseWriter, r *http.Request, u store.Use
 			c, _ := schema.Find(e.Collection)
 			list = append(list, usage{ID: e.ID, Collection: e.Collection, Label: c.Label, Title: titleOr(c, e.Data, e.Slug)})
 		}
-		writeJSON(w, http.StatusConflict, apiError{Error: "Gambar masih dipakai. Ganti dulu di konten berikut sebelum menghapus.", Extra: list})
+		writeJSON(w, http.StatusConflict, apiError{Error: "File masih dipakai. Ganti dulu di konten berikut sebelum menghapus.", Extra: list})
 		return
 	}
 	if err := s.storage.Delete(r.Context(), m.StorageKey); err != nil {

@@ -82,7 +82,7 @@ func normalizeValue(fd Field, v any, path string, strict bool, errs Errors) any 
 	}
 
 	switch fd.Type {
-	case String, Textarea, Image, Date, Select:
+	case String, Textarea, Image, File, Date, Select:
 		s, ok := v.(string)
 		if v != nil && !ok {
 			errs.add(path, "Harus berupa teks.")
@@ -205,6 +205,12 @@ func checkText(fd Field, s, path string, errs Errors) string {
 		if !strings.HasPrefix(s, "/") && !strings.HasPrefix(s, "https://") && !strings.HasPrefix(s, "http://") {
 			errs.add(path, "Gambar harus dipilih dari Media.")
 		}
+	case File:
+		if !strings.HasPrefix(s, "https://") && !strings.HasPrefix(s, "http://") {
+			errs.add(path, "PDF harus dipilih dari Media.")
+		} else if !strings.HasSuffix(strings.ToLower(s), ".pdf") {
+			errs.add(path, "File harus berupa PDF.")
+		}
 	}
 	switch fd.Format {
 	case "email":
@@ -244,6 +250,41 @@ func ImageOf(c Collection, data map[string]any) string {
 	}
 	s, _ := data[c.ImageField].(string)
 	return s
+}
+
+// Expired reports whether the entry's expiry date is before today (YYYY-MM-DD).
+func Expired(c Collection, data map[string]any, today string) bool {
+	if c.ExpiryField == "" {
+		return false
+	}
+	s, _ := data[c.ExpiryField].(string)
+	return s != "" && s < today
+}
+
+// FilesIn lists the file URLs used in data.
+func FilesIn(fields []Field, data map[string]any) []string {
+	var out []string
+	var walk func(fd Field, v any)
+	walk = func(fd Field, v any) {
+		switch fd.Type {
+		case File:
+			if s, _ := v.(string); s != "" {
+				out = append(out, s)
+			}
+		case Group:
+			m, _ := v.(map[string]any)
+			out = append(out, FilesIn(fd.Fields, m)...)
+		case List:
+			items, _ := v.([]any)
+			for _, item := range items {
+				walk(*fd.Of, item)
+			}
+		}
+	}
+	for _, fd := range fields {
+		walk(fd, data[fd.Key])
+	}
+	return out
 }
 
 // WithFallback fills empty translations with the default locale (then English)

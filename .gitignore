@@ -11,3 +11,5 @@ backend/web/dist/*
 *.tsbuildinfo
 .DS_Store
 backups/
+# Prepared content for `grt-cms import`; it can hold personal documents.
+import/

@@ -28,8 +28,8 @@ type File struct {
 	MediaAlt map[string]map[string]string `json:"mediaAlt"`
 }
 
-// SaveImage uploads an image to the media library and returns its URL.
-type SaveImage func(ctx context.Context, data []byte, filename string, alt map[string]string) (string, error)
+// SaveFile uploads an image or PDF to the media library and returns its URL.
+type SaveFile func(ctx context.Context, data []byte, filename string, alt map[string]string) (string, error)
 
 type Options struct {
 	File      string // optional path; defaults to the embedded content.json
@@ -37,7 +37,7 @@ type Options struct {
 	Force     bool   // seed even when the database already has entries
 }
 
-func Run(ctx context.Context, st *store.Store, save SaveImage, opt Options) (int, error) {
+func Run(ctx context.Context, st *store.Store, save SaveFile, opt Options) (int, error) {
 	raw := embedded
 	if opt.File != "" {
 		b, err := os.ReadFile(opt.File)
@@ -86,7 +86,7 @@ func Run(ctx context.Context, st *store.Store, save SaveImage, opt Options) (int
 		if len(errs) > 0 {
 			return count, fmt.Errorf("%s/%s invalid: %v", item.Collection, item.Slug, errs)
 		}
-		if err := replaceImages(c.Fields, data, upload); err != nil {
+		if err := replaceMedia(c.Fields, data, upload); err != nil {
 			return count, err
 		}
 		slug := item.Slug
@@ -106,10 +106,10 @@ func Run(ctx context.Context, st *store.Store, save SaveImage, opt Options) (int
 	return count, nil
 }
 
-func replaceImages(fields []schema.Field, data map[string]any, upload func(string) (string, error)) error {
+func replaceMedia(fields []schema.Field, data map[string]any, upload func(string) (string, error)) error {
 	for _, fd := range fields {
 		switch fd.Type {
-		case schema.Image:
+		case schema.Image, schema.File:
 			if s, _ := data[fd.Key].(string); s != "" {
 				url, err := upload(s)
 				if err != nil {
@@ -119,7 +119,7 @@ func replaceImages(fields []schema.Field, data map[string]any, upload func(strin
 			}
 		case schema.Group:
 			if m, ok := data[fd.Key].(map[string]any); ok {
-				if err := replaceImages(fd.Fields, m, upload); err != nil {
+				if err := replaceMedia(fd.Fields, m, upload); err != nil {
 					return err
 				}
 			}
@@ -129,7 +129,7 @@ func replaceImages(fields []schema.Field, data map[string]any, upload func(strin
 				wrapped := map[string]any{"v": item}
 				of := *fd.Of
 				of.Key = "v"
-				if err := replaceImages([]schema.Field{of}, wrapped, upload); err != nil {
+				if err := replaceMedia([]schema.Field{of}, wrapped, upload); err != nil {
 					return err
 				}
 				items[i] = wrapped["v"]

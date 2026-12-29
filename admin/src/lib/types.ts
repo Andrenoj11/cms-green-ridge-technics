@@ -1,7 +1,7 @@
 export type Locale = string;
 export type Localized = Record<Locale, string>;
 
-export type FieldType = "string" | "textarea" | "number" | "date" | "select" | "image" | "boolean" | "list" | "group";
+export type FieldType = "string" | "textarea" | "number" | "date" | "select" | "image" | "file" | "boolean" | "list" | "group";
 
 export interface Field {
   key: string;
@@ -79,6 +79,7 @@ export interface EntrySummary {
   updatedAt: string;
   updatedBy: string;
   publishedAt: string | null;
+  expired?: boolean;
 }
 
 export interface Media {

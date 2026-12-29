@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Award,
   Briefcase, Building2, FileText, Gauge, History, Home, Images, Info, KeyRound, LayoutDashboard, LogOut, Menu,
   Newspaper, Settings, UsersRound, Wrench, X, type LucideIcon,
 } from "lucide-react";
@@ -10,7 +11,7 @@ import { cn } from "../lib/utils";
 import { ErrorState, Spinner } from "./ui";
 
 export const collectionIcons: Record<string, LucideIcon> = {
-  building: Building2, home: Home, info: Info, wrench: Wrench, newspaper: Newspaper, settings: Settings,
+  award: Award, building: Building2, home: Home, info: Info, wrench: Wrench, newspaper: Newspaper, settings: Settings,
   briefcase: Briefcase, images: Images, gauge: Gauge, "file-text": FileText,
 };
 

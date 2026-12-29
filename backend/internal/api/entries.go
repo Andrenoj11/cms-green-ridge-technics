@@ -3,6 +3,7 @@ package api
 import (
 	"errors"
 	"net/http"
+	"time"
 
 	"github.com/gr-tech/grt-cms/internal/schema"
 	"github.com/gr-tech/grt-cms/internal/store"
@@ -21,6 +22,9 @@ func collectionOf(w http.ResponseWriter, key string, kind schema.Kind) (schema.C
 	return c, true
 }
 
+// jakarta is the time zone in which expiry dates end (UTC+7, no daylight saving).
+var jakarta = time.FixedZone("WIB", 7*3600)
+
 type entrySummary struct {
 	ID        int64   `json:"id"`
 	Slug      string  `json:"slug"`
@@ -31,6 +35,7 @@ type entrySummary struct {
 	UpdatedAt string  `json:"updatedAt"`
 	UpdatedBy string  `json:"updatedBy"`
 	Published *string `json:"publishedAt"`
+	Expired   bool    `json:"expired,omitempty"`
 }
 
 func (s *Server) listEntries(w http.ResponseWriter, r *http.Request, _ store.User) {
@@ -44,10 +49,12 @@ func (s *Server) listEntries(w http.ResponseWriter, r *http.Request, _ store.Use
 		return
 	}
 	out := make([]entrySummary, 0, len(entries))
+	today := time.Now().In(jakarta).Format(time.DateOnly)
 	for _, e := range entries {
 		out = append(out, entrySummary{
 			ID: e.ID, Slug: e.Slug, Title: schema.Title(c, e.Data), Image: schema.ImageOf(c, e.Data),
 			Status: e.Status, Position: e.Position, UpdatedAt: e.UpdatedAt, UpdatedBy: e.UpdatedBy, Published: e.PublishedAt,
+			Expired: schema.Expired(c, e.Data, today),
 		})
 	}
 	writeJSON(w, http.StatusOK, out)

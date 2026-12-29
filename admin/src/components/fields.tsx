@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ImageIcon, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, ExternalLink, FileText, ImageIcon, Plus, Trash2 } from "lucide-react";
 import type { Data, Field, Localized } from "../lib/types";
 import { cn, emptyValue, isLocalizedText, localeShort, localizedText } from "../lib/utils";
 import { Button, FormField, Input, Select, Textarea } from "./ui";
@@ -100,6 +100,12 @@ export function FieldEditor({ field, value, onChange, path, ctx, label }: { fiel
           <ImageInput value={(value as string) ?? ""} onChange={onChange} invalid={!!err} />
         </FormField>
       );
+    case "file":
+      return (
+        <FormField label={title} required={field.required} error={err} help={field.help}>
+          <FileInput value={(value as string) ?? ""} onChange={onChange} invalid={!!err} />
+        </FormField>
+      );
     case "group":
       return (
         <fieldset className={cn("rounded-xl border p-4", errorUnder(ctx.errors, path) ? "border-red-300" : "border-line")}>
@@ -128,7 +134,27 @@ function ImageInput({ value, onChange, invalid }: { value: string; onChange: (v:
           {value && <Button size="sm" variant="ghost" onClick={() => onChange("")}>Hapus</Button>}
         </div>
       </div>
-      <MediaPicker open={open} onClose={() => setOpen(false)} onSelect={m => { onChange(m.url); setOpen(false); }} />
+      <MediaPicker type="image" open={open} onClose={() => setOpen(false)} onSelect={m => { onChange(m.url); setOpen(false); }} />
+    </div>
+  );
+}
+
+function FileInput({ value, onChange, invalid }: { value: string; onChange: (v: string) => void; invalid?: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={cn("flex items-center gap-4 rounded-xl border bg-white p-3", invalid ? "border-red-400" : "border-line")}>
+      <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-paper ring-1 ring-line">
+        <FileText className={cn("size-6", value ? "text-forest" : "text-muted/60")} aria-hidden />
+      </div>
+      <div className="min-w-0 flex-1 space-y-2">
+        <p className="truncate text-xs text-muted" title={value}>{value ? value.split("/").pop() : "Belum ada PDF"}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>{value ? "Ganti PDF" : "Pilih PDF"}</Button>
+          {value && <Button size="sm" variant="ghost" onClick={() => onChange("")}>Hapus</Button>}
+          {value && <a href={value} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-forest underline">Buka PDF <ExternalLink className="size-3" aria-hidden /></a>}
+        </div>
+      </div>
+      <MediaPicker type="pdf" open={open} onClose={() => setOpen(false)} onSelect={m => { onChange(m.url); setOpen(false); }} />
     </div>
   );
 }

@@ -25,12 +25,14 @@ type bundleMedia struct {
 	Alt    map[string]string `json:"alt"`
 	Width  int               `json:"width"`
 	Height int               `json:"height"`
+	Size   int64             `json:"size,omitempty"` // documents only
 }
 
 type bundleCache struct {
-	mu   sync.Mutex
-	body []byte
-	etag string
+	mu      sync.Mutex
+	body    []byte
+	etag    string
+	version int64
 }
 
 func (b *bundleCache) invalidate() {
@@ -56,6 +58,7 @@ func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
 	if err != nil {
 		return b, err
 	}
+	liveFiles := map[string]bool{}
 	for _, e := range entries {
 		c, ok := schema.Find(e.Collection)
 		if !ok {
@@ -64,6 +67,9 @@ func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
 		data, slug, live := e.PublishedData()
 		if !live {
 			continue
+		}
+		for _, u := range schema.FilesIn(c.Fields, data) {
+			liveFiles[u] = true
 		}
 		data = schema.WithFallback(c.Fields, data)
 		if c.Kind == schema.KindSingleton {
@@ -80,6 +86,13 @@ func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
 		return b, err
 	}
 	for _, m := range media {
+		// This response is public, so it must not reveal documents of unpublished entries.
+		if m.Mime == pdfMime {
+			if liveFiles[m.URL] {
+				b.Media[m.URL] = bundleMedia{Alt: map[string]string{}, Size: m.Size}
+			}
+			continue
+		}
 		alt := map[string]any{}
 		for k, v := range m.Alt {
 			alt[k] = v
@@ -95,10 +108,16 @@ func (s *Server) buildBundle(ctx context.Context) (Bundle, error) {
 }
 
 func (s *Server) publicContent(w http.ResponseWriter, r *http.Request) {
+	// CLI commands (seed, import) change content from another process and log it.
+	version, err := s.store.LastAuditID(r.Context())
+	if err != nil {
+		internal(w, r, err)
+		return
+	}
 	s.bundle.mu.Lock()
-	body, etag := s.bundle.body, s.bundle.etag
+	body, etag, cached := s.bundle.body, s.bundle.etag, s.bundle.version
 	s.bundle.mu.Unlock()
-	if body == nil {
+	if body == nil || cached != version {
 		b, err := s.buildBundle(r.Context())
 		if err != nil {
 			internal(w, r, err)
@@ -112,7 +131,7 @@ func (s *Server) publicContent(w http.ResponseWriter, r *http.Request) {
 		sum := sha256.Sum256(raw)
 		body, etag = raw, `"`+hex.EncodeToString(sum[:12])+`"`
 		s.bundle.mu.Lock()
-		s.bundle.body, s.bundle.etag = body, etag
+		s.bundle.body, s.bundle.etag, s.bundle.version = body, etag, version
 		s.bundle.mu.Unlock()
 	}
 	w.Header().Set("ETag", etag)

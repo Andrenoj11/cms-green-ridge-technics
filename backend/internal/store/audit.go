@@ -48,3 +48,17 @@ func (s *Store) ListAudit(ctx context.Context, before int64, limit int) ([]Audit
 	}
 	return out, rows.Err()
 }
+
+// LastAuditID changes whenever something is logged, including by CLI commands.
+func (s *Store) LastAuditID(ctx context.Context) (int64, error) {
+	var id int64
+	err := s.DB.QueryRowContext(ctx, `SELECT COALESCE(MAX(id), 0) FROM audit_log`).Scan(&id)
+	return id, err
+}
+
+// HasAudit reports whether the action was logged for the target.
+func (s *Store) HasAudit(ctx context.Context, action, target string) (bool, error) {
+	var n int
+	err := s.DB.QueryRowContext(ctx, `SELECT COUNT(*) FROM audit_log WHERE action = ? AND target = ?`, action, target).Scan(&n)
+	return n > 0, err
+}

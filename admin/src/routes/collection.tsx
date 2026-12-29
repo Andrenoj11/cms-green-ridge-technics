@@ -77,6 +77,7 @@ export function CollectionPage() {
                       Diubah {formatDate(e.updatedAt)}{e.updatedBy && ` oleh ${e.updatedBy}`}
                     </p>
                   </Link>
+                  {e.expired && <Badge tone="red">Kedaluwarsa</Badge>}
                   <Badge tone={st.tone} className="hidden sm:inline-flex">{st.label}</Badge>
                 </li>
               );

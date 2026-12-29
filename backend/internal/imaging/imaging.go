@@ -21,7 +21,7 @@ import (
 
 const maxPixels = 50_000_000
 
-var ErrUnsupported = errors.New("format tidak didukung: gunakan JPG, PNG, WebP, atau GIF")
+var ErrUnsupported = errors.New("format tidak didukung: gunakan JPG, PNG, WebP, GIF, atau PDF")
 
 type Result struct {
 	Data   []byte

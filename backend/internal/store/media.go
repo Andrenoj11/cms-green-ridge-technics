@@ -40,10 +40,17 @@ type MediaPage struct {
 	Total int     `json:"total"`
 }
 
-func (s *Store) ListMedia(ctx context.Context, query string, limit, offset int) (MediaPage, error) {
-	where, args := "", []any{}
+// ListMedia returns the newest media first. kind is "image", "pdf" or "" for both.
+func (s *Store) ListMedia(ctx context.Context, query, kind string, limit, offset int) (MediaPage, error) {
+	where, args := ` WHERE 1`, []any{}
+	switch kind {
+	case "image":
+		where += ` AND m.mime LIKE 'image/%'`
+	case "pdf":
+		where += ` AND m.mime = 'application/pdf'`
+	}
 	if q := strings.TrimSpace(query); q != "" {
-		where = ` WHERE m.filename LIKE ? ESCAPE '\' OR m.alt LIKE ? ESCAPE '\'`
+		where += ` AND (m.filename LIKE ? ESCAPE '\' OR m.alt LIKE ? ESCAPE '\')`
 		like := "%" + likeEscape(q) + "%"
 		args = append(args, like, like)
 	}

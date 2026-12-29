@@ -26,23 +26,13 @@ for (const s of services) add("services", {
   seoDescription: m(`seo.${s.slug}.description` as never), image: s.image, scope: s.scope, deliverable: s.deliverable, guide: s.guide,
 }, s.slug);
 for (const a of articles) add("articles", { title: a.title, excerpt: a.excerpt, category: a.category, image: a.image, read: a.read, publishedAt: "", paragraphs: a.paragraphs }, a.slug);
-add("careers", { applyUrl: careers.applyUrl, datePosted: careers.datePosted, validThrough: careers.validThrough });
-for (const j of careers.jobs) add("jobs", { title: j.title, summary: j.summary, experience: j.experience, monthsOfExperience: j.monthsOfExperience, tags: j.tags, responsibilities: j.responsibilities, qualifications: j.qualifications, advantages: j.advantages }, j.slug);
+for (const j of careers.jobs) add("jobs", { title: j.title, applyUrl: j.applyUrl, datePosted: j.datePosted, validThrough: j.validThrough, summary: j.summary, experience: j.experience, monthsOfExperience: j.monthsOfExperience, tags: j.tags, responsibilities: j.responsibilities, qualifications: j.qualifications, advantages: j.advantages }, j.slug);
 for (const g of [
   { image: "/images/data-center.jpg", title: m("interactive.digital_infrastructure"), category: "facilities" },
   { image: "/images/engineering.jpg", title: m("interactive.focused_on_every_detail"), category: "engineering" },
   { image: "/images/building.jpg", title: m("interactive.a_wider_perspective"), category: "facilities" },
   { image: "/images/industrial.jpg", title: m("interactive.behind_system_performance"), category: "engineering" },
 ]) add("gallery", g);
-for (const [icon, name, detail, examples] of [
-  ["wind", "pages.airflow_measurement", "pages.instruments_for_measuring_air_velocity_and_volume", "ui.airflow_instruments"],
-  ["gauge", "pages.pressure_measurement", "pages.pressure_and_differential_pressure_measurement_to_understand", "ui.pressure_instruments"],
-  ["thermometer", "pages.thermal_measurement", "pages.temperature_and_humidity_monitoring_for_environmental_and", "ui.thermal_instruments"],
-  ["zap", "pages.electrical_measurement", "pages.instrument_categories_for_assessing_electrical_parameters_within", "ui.electrical_instruments"],
-  ["audio-lines", "pages.environmental_measurement", "pages.assessment_of_working_environments_and_equipment_response", "ui.environmental_instruments"],
-  ["scan-line", "pages.documentation_tracking", "pages.structured_records_for_tracking_findings_follow_up", "ui.documentation_instruments"],
-]) add("equipment", { icon, name: m(name as never), detail: m(detail as never), examples: m(examples as never) });
-
 const pages: Record<string, unknown> = { home: { seoTitle: m("seo.home.title"), seoDescription: m("seo.home.description") } };
 for (const [key, info] of Object.entries(pageInfo)) {
   if (key === "projects") continue;
