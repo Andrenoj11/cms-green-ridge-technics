@@ -49,7 +49,7 @@ func (s *Server) dashboard(w http.ResponseWriter, r *http.Request, u store.User)
 			st.Changed++
 		}
 	}
-	media, err := s.store.ListMedia(r.Context(), "", 1, 0)
+	media, err := s.store.ListMedia(r.Context(), "", "", 1, 0)
 	if err != nil {
 		internal(w, r, err)
 		return

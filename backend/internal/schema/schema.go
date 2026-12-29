@@ -17,6 +17,7 @@ const (
 	Date     FieldType = "date" // YYYY-MM-DD
 	Select   FieldType = "select"
 	Image    FieldType = "image" // media URL
+	File     FieldType = "file"  // media URL of a PDF
 	Boolean  FieldType = "boolean"
 	List     FieldType = "list"  // repeated values of Of
 	Group    FieldType = "group" // fixed set of Fields
@@ -62,6 +63,7 @@ type Collection struct {
 	SlugHelp    string  `json:"slugHelp,omitempty"`
 	TitleField  string  `json:"titleField,omitempty"`
 	ImageField  string  `json:"imageField,omitempty"`
+	ExpiryField string  `json:"expiryField,omitempty"` // date after which the site hides the entry
 	Fields      []Field `json:"fields"`
 }
 
@@ -93,7 +95,7 @@ func pageGroup(key, label string) Field {
 }
 
 var serviceIcons = []Option{{"settings", "Gear (Settings)"}, {"scan", "Scan"}, {"activity", "Activity"}, {"leaf", "Leaf"}}
-var equipmentIcons = []Option{{"wind", "Wind (aliran udara)"}, {"gauge", "Gauge (tekanan)"}, {"thermometer", "Thermometer"}, {"zap", "Zap (listrik)"}, {"audio-lines", "Audio lines (lingkungan)"}, {"scan-line", "Scan line (dokumentasi)"}}
+var instrumentGroups = []Option{{"airflow", "Aliran udara"}, {"water", "Aliran air"}, {"electrical", "Listrik & lainnya"}, {"leakage", "Uji kebocoran"}}
 
 // Definition is the content model of the Green Ridge Technics landing page.
 var Definition = Schema{
@@ -142,6 +144,14 @@ var Definition = Schema{
 				long("directorStatement", "Isi sambutan", true),
 				text("directorRole", "Jabatan", true),
 				{Key: "directorName", Label: "Nama direktur", Type: String, Required: true},
+				text("orgLead", "Struktur organisasi: pimpinan", false),
+				{Key: "orgDivisions", Label: "Struktur organisasi: direktorat", Type: List, MaxItems: 6, ItemLabel: "title", Of: &Field{Key: "item", Label: "Direktorat", Type: Group, Fields: []Field{
+					text("title", "Jabatan direktur", true),
+					{Key: "departments", Label: "Departemen", Type: List, MaxItems: 8, ItemLabel: "title", Of: &Field{Key: "item", Label: "Departemen", Type: Group, Fields: []Field{
+						text("title", "Jabatan kepala departemen", true),
+						textList("roles", "Posisi", String),
+					}}},
+				}}},
 			},
 		},
 		{
@@ -212,18 +222,36 @@ var Definition = Schema{
 			Fields: []Field{
 				{Key: "image", Label: "Foto", Type: Image, Required: true},
 				text("title", "Judul", true),
-				{Key: "category", Label: "Kategori", Type: Select, Required: true, Options: []Option{{"facilities", "Fasilitas"}, {"engineering", "Engineering"}}},
+				{Key: "category", Label: "Kategori", Type: Select, Required: true, Options: []Option{{"electrical", "Kelistrikan"}, {"hvac", "HVAC & mekanikal"}, {"fire", "Proteksi kebakaran"}, {"coordination", "Koordinasi & fit-out"}, {"facilities", "Fasilitas"}, {"engineering", "Engineering"}}},
 			},
 		},
 		{
-			Key: "equipment", Label: "Peralatan", Kind: KindCollection, Icon: "gauge",
-			TitleField:  "name",
-			Description: "Kategori instrumen di halaman Peralatan.",
+			Key: "instruments", Label: "Peralatan", Kind: KindCollection, Icon: "gauge",
+			TitleField: "name", ImageField: "image",
+			Description: "Alat ukur di halaman Peralatan, dikelompokkan menurut jenis pengukuran. Selama belum ada alat yang tayang, situs menampilkan ringkasan kategori bawaan.",
 			Fields: []Field{
-				{Key: "icon", Label: "Ikon", Type: Select, Required: true, Options: equipmentIcons},
-				text("name", "Nama kategori", true),
-				long("detail", "Deskripsi", true),
-				text("examples", "Contoh instrumen", true),
+				text("name", "Nama alat", true),
+				{Key: "group", Label: "Kelompok", Type: Select, Required: true, Options: instrumentGroups},
+				{Key: "image", Label: "Foto", Type: Image, Help: "Latar putih paling cocok. Alat tanpa foto tetap tampil dengan ikon."},
+				long("description", "Fungsi & penggunaan", true),
+				text("parameters", "Parameter ukur", false),
+			},
+		},
+		{
+			Key: "credentials", Label: "Sertifikat & Legalitas", Kind: KindCollection, Icon: "award", HasSlug: true,
+			SlugHelp:   "Menjadi alamat PDF: /documents/<slug>.pdf.",
+			TitleField: "name", ExpiryField: "validUntil",
+			Description: "Dokumen di halaman Mutu & Kompetensi. PDF terbuka di tab baru saat pengunjung mengkliknya. Dokumen yang melewati masa berlaku otomatis hilang dari situs. Pastikan pemegang sertifikat sudah setuju sebelum menayangkan sertifikat personel.",
+			Fields: []Field{
+				{Key: "scope", Label: "Jenis", Type: Select, Required: true, Options: []Option{{"company", "Dokumen perusahaan"}, {"personnel", "Sertifikat personel"}}},
+				text("name", "Nama dokumen", true),
+				{Key: "issuer", Label: "Penerbit", Type: String, Required: true, Help: "Sertifikat personel dikelompokkan menurut penerbit, misalnya NEBB. Tulis dengan ejaan yang sama."},
+				text("detail", "Keterangan singkat (opsional)", false),
+				{Key: "holder", Label: "Pemegang sertifikat", Type: String, Help: "Hanya untuk sertifikat personel."},
+				{Key: "number", Label: "Nomor dokumen (opsional)", Type: String, Help: "Tampil sebagai teks di situs. Jangan isi NPWP atau nomor registrasi pribadi."},
+				{Key: "issuedAt", Label: "Tanggal terbit", Type: Date},
+				{Key: "validUntil", Label: "Berlaku sampai", Type: Date, Help: "Kosongkan jika tidak ada masa berlaku."},
+				{Key: "file", Label: "File PDF (opsional)", Type: File},
 			},
 		},
 		{

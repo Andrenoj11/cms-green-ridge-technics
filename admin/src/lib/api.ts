@@ -53,7 +53,7 @@ export const qk = {
   entries: (collection: string) => ["entries", collection] as const,
   entry: (id: number) => ["entry", id] as const,
   singleton: (collection: string) => ["singleton", collection] as const,
-  media: (q: string) => ["media", q] as const,
+  media: (q: string, type: MediaType) => ["media", type, q] as const,
   users: ["users"] as const,
 };
 
@@ -75,9 +75,10 @@ export const dashboardQuery = queryOptions({ queryKey: qk.dashboard, queryFn: ()
 export const entriesQuery = (c: string) => queryOptions({ queryKey: qk.entries(c), queryFn: () => api.get<EntrySummary[]>(`/api/collections/${c}/entries`) });
 export const entryQuery = (id: number) => queryOptions({ queryKey: qk.entry(id), queryFn: () => api.get<Entry>(`/api/entries/${id}`) });
 export const singletonQuery = (c: string) => queryOptions({ queryKey: qk.singleton(c), queryFn: () => api.get<Entry>(`/api/singletons/${c}`) });
-export const mediaQuery = (q: string) => queryOptions({
-  queryKey: qk.media(q),
-  queryFn: () => api.get<{ items: Media[]; total: number }>(`/api/media?limit=200&q=${encodeURIComponent(q)}`),
+export type MediaType = "" | "image" | "pdf";
+export const mediaQuery = (q: string, type: MediaType = "") => queryOptions({
+  queryKey: qk.media(q, type),
+  queryFn: () => api.get<{ items: Media[]; total: number }>(`/api/media?limit=200&type=${type}&q=${encodeURIComponent(q)}`),
 });
 export const usersQuery = queryOptions({ queryKey: qk.users, queryFn: () => api.get<User[]>("/api/users") });
 export const auditPage = (before: number) => api.get<AuditEntry[]>(`/api/audit?before=${before}`);

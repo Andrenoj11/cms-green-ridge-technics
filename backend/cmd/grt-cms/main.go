@@ -6,6 +6,8 @@
 //	                             create a user; the password is read from CMS_NEW_PASSWORD or stdin
 //	grt-cms seed [-assets ../compro/public] [-file seed.json] [-force]
 //	                             import the landing page's current content and publish it
+//	grt-cms import -dir import/company-profile-2026 [-dry-run] [-force]
+//	                             add prepared content (import.json and files/) to an existing CMS
 //	grt-cms backup /data/backups/cms-2026-12-14.db
 //	                             write a consistent copy of the database (safe while running)
 //	grt-cms media-rebase -from https://1.2.3.4/files -to https://cms.example.com/files
@@ -86,6 +88,8 @@ func run(args []string) error {
 		return userCmd(args)
 	case "seed":
 		return seedCmd(args)
+	case "import":
+		return importCmd(args)
 	case "backup":
 		return backupCmd(args)
 	case "media-rebase":
@@ -93,7 +97,7 @@ func run(args []string) error {
 	case "healthcheck":
 		return healthcheck()
 	case "-h", "--help", "help":
-		fmt.Println("usage: grt-cms [serve | user create | seed | backup FILE | media-rebase | healthcheck]")
+		fmt.Println("usage: grt-cms [serve | user create | seed | import | backup FILE | media-rebase | healthcheck]")
 		return nil
 	}
 	return fmt.Errorf("unknown command %q", cmd)
@@ -234,16 +238,46 @@ func seedCmd(args []string) error {
 		return err
 	}
 	defer closeDB()
-	save := func(ctx context.Context, data []byte, filename string, alt map[string]string) (string, error) {
-		m, err := a.server.SaveImage(ctx, data, filename, alt, 0)
-		return m.URL, err
-	}
-	n, err := seed.Run(ctx, a.store, save, seed.Options{File: *file, AssetsDir: *assets, Force: *force})
+	n, err := seed.Run(ctx, a.store, a.saveFile, seed.Options{File: *file, AssetsDir: *assets, Force: *force})
 	if err != nil {
 		return err
 	}
 	fmt.Printf("Seeded and published %d entries.\n", n)
 	if a.cfg.RevalidateURL != "" {
+		if err := a.notify.SendNow(ctx); err != nil {
+			fmt.Fprintln(os.Stderr, "warning: landing page revalidation failed:", err)
+		}
+	}
+	return nil
+}
+
+func (a *app) saveFile(ctx context.Context, data []byte, filename string, alt map[string]string) (string, error) {
+	m, err := a.server.SaveMedia(ctx, data, filename, alt, 0)
+	return m.URL, err
+}
+
+func importCmd(args []string) error {
+	fs := flag.NewFlagSet("import", flag.ContinueOnError)
+	dir := fs.String("dir", "", "folder with import.json and its files")
+	dry := fs.Bool("dry-run", false, "check everything and print the plan without changing anything")
+	force := fs.Bool("force", false, "run again even if this import was already done")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if *dir == "" {
+		return errors.New("usage: grt-cms import -dir FOLDER [-dry-run] [-force]")
+	}
+	ctx := context.Background()
+	a, closeDB, err := setup(ctx)
+	if err != nil {
+		return err
+	}
+	defer closeDB()
+	log := func(format string, v ...any) { fmt.Printf(format+"\n", v...) }
+	if err := seed.Import(ctx, a.store, a.saveFile, seed.ImportOptions{Dir: *dir, DryRun: *dry, Force: *force, Log: log}); err != nil {
+		return err
+	}
+	if !*dry && a.cfg.RevalidateURL != "" {
 		if err := a.notify.SendNow(ctx); err != nil {
 			fmt.Fprintln(os.Stderr, "warning: landing page revalidation failed:", err)
 		}

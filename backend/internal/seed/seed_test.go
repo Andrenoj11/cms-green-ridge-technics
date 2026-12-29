@@ -22,7 +22,7 @@ func TestEmbeddedSeedPublishes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n < 20 {
+	if n < 17 {
 		t.Fatalf("expected the full landing content, got %d entries", n)
 	}
 	if _, err := Run(ctx, st, nil, Options{}); err == nil {

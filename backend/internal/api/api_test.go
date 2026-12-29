@@ -5,11 +5,13 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"mime/multipart"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 	"testing/fstest"
 
@@ -208,3 +210,81 @@ func TestSPAFallback(t *testing.T) {
 }
 
 func itoa(n int) string { return strconv.Itoa(n) }
+
+// A PDF of an unpublished certificate must never show up in the public content.
+func TestDocuments(t *testing.T) {
+	e := setup(t)
+	c := e.client("editor@test.id")
+	upload := func(name, body string) (int, store.Media) {
+		var buf bytes.Buffer
+		w := multipart.NewWriter(&buf)
+		part, _ := w.CreateFormFile("file", name)
+		_, _ = io.WriteString(part, body)
+		w.Close()
+		resp, err := c.Post(e.srv.URL+"/api/media", w.FormDataContentType(), &buf)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		var m store.Media
+		_ = json.NewDecoder(resp.Body).Decode(&m)
+		return resp.StatusCode, m
+	}
+	status, pdf := upload("Sertifikat SBU.pdf", "%PDF-1.4\n1 0 obj\n<< >>\nendobj\n%%EOF\n")
+	if status != http.StatusCreated || pdf.Mime != "application/pdf" || !strings.HasSuffix(pdf.URL, "sertifikat-sbu.pdf") {
+		t.Fatalf("upload pdf: %d %+v", status, pdf)
+	}
+	for name, body := range map[string]string{
+		"script":    "%PDF-1.4\n<< /OpenAction << /S /JavaScript /JS (app.alert(1)) >> >>\n%%EOF",
+		"truncated": "%PDF-1.4\n1 0 obj",
+		"html":      "<html>%PDF-1.4 %%EOF</html>",
+	} {
+		if status, _ := upload(name+".pdf", body); status != http.StatusUnprocessableEntity {
+			t.Errorf("%s: got %d, want 422", name, status)
+		}
+	}
+
+	resp, err := http.Get(e.srv.URL + "/files/" + strings.TrimPrefix(pdf.URL, "http://cms.test/files/"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 200 || resp.Header.Get("Content-Type") != "application/pdf" || resp.Header.Get("X-Robots-Tag") != "noindex" || strings.Contains(resp.Header.Get("Content-Security-Policy"), "sandbox") {
+		t.Errorf("serve pdf: %d %v", resp.StatusCode, resp.Header)
+	}
+
+	ctx := context.Background()
+	loc := map[string]any{"id": "SBU"}
+	entry, err := e.st.CreateEntry(ctx, "credentials", "sbu", map[string]any{"scope": "company", "name": loc, "issuer": "LPJK", "file": pdf.URL, "validUntil": "2020-01-01"}, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	public := func() string {
+		resp, err := http.Get(e.srv.URL + "/api/public/content")
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		b, _ := io.ReadAll(resp.Body)
+		return string(b)
+	}
+	if strings.Contains(public(), pdf.URL) {
+		t.Error("public content reveals the PDF of a draft")
+	}
+	if err := e.st.Publish(ctx, entry.ID, "sbu", entry.Data, 0); err != nil {
+		t.Fatal(err)
+	}
+	// Changed by "another process": the audit entry alone must refresh the cached response.
+	e.st.Audit(ctx, nil, "import", "test", "")
+	if body := public(); !strings.Contains(body, pdf.URL) || !strings.Contains(body, `"size":`) {
+		t.Error("public content lacks the published PDF")
+	}
+	resp, err = c.Get(e.srv.URL + "/api/collections/credentials/entries")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if b, _ := io.ReadAll(resp.Body); !strings.Contains(string(b), `"expired":true`) {
+		t.Errorf("expired certificate is not flagged: %s", b)
+	}
+}

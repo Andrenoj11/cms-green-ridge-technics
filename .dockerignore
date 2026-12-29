@@ -6,3 +6,4 @@ backend/data
 backend/web/dist/*
 !backend/web/dist/.gitkeep
 .git
+import/

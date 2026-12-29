@@ -83,7 +83,13 @@ func (s *Server) Handler() http.Handler {
 		files := http.StripPrefix("/files/", http.FileServer(noListing{http.Dir(dir)}))
 		mux.Handle("GET /files/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
+			if strings.HasSuffix(r.URL.Path, ".pdf") {
+				// Browsers refuse to open their PDF viewer in a sandboxed response.
+				w.Header().Set("Content-Security-Policy", "frame-ancestors 'none'")
+				w.Header().Set("X-Robots-Tag", "noindex")
+			} else {
+				w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
+			}
 			files.ServeHTTP(w, r)
 		}))
 	}
